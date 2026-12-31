@@ -746,7 +746,7 @@ public final class MainActivity extends AppCompatActivity {
         if (selectedSection == SECTION_TASKS) {
             taskSectionTitleText = title;
         }
-        title.setSingleLine(true);
+        title.setMaxLines(2);
         title.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
                 0,
@@ -952,7 +952,7 @@ public final class MainActivity extends AppCompatActivity {
         button.setBackground(createRoundedBackground(
                 getColor(R.color.icon_button_background),
                 0,
-                18
+                8
         ));
         RegstarUi.feedback(button);
         return button;
@@ -964,7 +964,7 @@ public final class MainActivity extends AppCompatActivity {
         button.setContentDescription(description);
         button.setColorFilter(getColor(R.color.text_secondary));
         button.setPadding(dp(9), dp(9), dp(9), dp(9));
-        button.setBackground(createRoundedBackground(Color.TRANSPARENT, 0, 18));
+        button.setBackground(createRoundedBackground(Color.TRANSPARENT, 0, 8));
         RegstarUi.feedback(button);
         return button;
     }
@@ -1077,7 +1077,13 @@ public final class MainActivity extends AppCompatActivity {
 
         Runnable applyInsets = () -> {
             WindowInsets insets = appRoot.getRootWindowInsets();
-            int bottomInset = insets == null ? 0 : insets.getSystemWindowInsetBottom();
+            // The decor may already have reserved the navigation bar (e.g. Android 10).
+            int[] position = new int[2];
+            appRoot.getLocationInWindow(position);
+            int reserved = Math.max(0, appRoot.getRootView().getHeight()
+                    - position[1] - appRoot.getHeight());
+            int bottomInset = insets == null ? 0
+                    : Math.max(0, insets.getSystemWindowInsetBottom() - reserved);
             int overlayHeight = Math.max(0, bottomOverlay.getHeight() - bottomOverlay.getPaddingBottom());
 
             contentRoot.setPadding(
@@ -1110,10 +1116,12 @@ public final class MainActivity extends AppCompatActivity {
             Runnable action
     ) {
         LinearLayout item = new LinearLayout(this);
-        item.setOrientation(LinearLayout.HORIZONTAL);
+        item.setOrientation(LinearLayout.VERTICAL);
         item.setGravity(android.view.Gravity.CENTER);
         item.setClickable(true);
-        item.setPadding(dp(10), 0, dp(10), 0);
+        item.setPadding(dp(4), 0, dp(4), 0);
+        item.setSelected(selected);
+        RegstarUi.feedback(item);
         item.setBackground(createRoundedBackground(
                 getColor(selected ? R.color.chip_selected_background : R.color.card_background),
                 0,
@@ -1123,8 +1131,8 @@ public final class MainActivity extends AppCompatActivity {
 
         ImageView icon = new ImageView(this);
         icon.setImageResource(iconRes);
-        icon.setColorFilter(getColor(selected ? R.color.chip_selected_text : R.color.text_secondary));
-        item.addView(icon, new LinearLayout.LayoutParams(dp(20), dp(20)));
+        icon.setColorFilter(getColor(selected ? R.color.accent : R.color.text_secondary));
+        item.addView(icon, new LinearLayout.LayoutParams(dp(24), dp(24)));
 
         TextView label = createText(
                 text,
@@ -1137,7 +1145,7 @@ public final class MainActivity extends AppCompatActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
         );
-        labelParams.setMargins(dp(6), 0, 0, 0);
+        labelParams.setMargins(0, dp(4), 0, 0);
         item.addView(label, labelParams);
         return item;
     }
