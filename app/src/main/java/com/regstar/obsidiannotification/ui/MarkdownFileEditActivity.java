@@ -108,7 +108,7 @@ public final class MarkdownFileEditActivity extends Activity {
         editor.setGravity(android.view.Gravity.START | android.view.Gravity.TOP);
         editor.setTypeface(Typeface.MONOSPACE);
         editor.setTextColor(getColor(R.color.text_primary));
-        editor.setTextSize(14);
+        RegstarUi.type(editor, 14);
         editor.setInputType(InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_FLAG_MULTI_LINE
                 | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
@@ -159,7 +159,7 @@ public final class MarkdownFileEditActivity extends Activity {
 
         ImageButton back = createIconButton(R.drawable.ic_arrow_back, getString(R.string.common_back));
         back.setOnClickListener(view -> closeOrConfirm());
-        appBar.addView(back, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        appBar.addView(back, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         LinearLayout titleColumn = new LinearLayout(this);
         titleColumn.setOrientation(LinearLayout.VERTICAL);
@@ -182,10 +182,10 @@ public final class MarkdownFileEditActivity extends Activity {
         saveButton = createIconButton(R.drawable.ic_check, getString(R.string.common_save));
         saveButton.setEnabled(document != null);
         saveButton.setOnClickListener(view -> saveMarkdown(false));
-        appBar.addView(saveButton, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        appBar.addView(saveButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         TextView overflow = createOverflowButton();
-        LinearLayout.LayoutParams overflowParams = new LinearLayout.LayoutParams(dp(40), dp(40));
+        LinearLayout.LayoutParams overflowParams = new LinearLayout.LayoutParams(dp(48), dp(48));
         overflowParams.setMargins(dp(6), 0, 0, 0);
         appBar.addView(overflow, overflowParams);
         return appBar;
@@ -261,6 +261,7 @@ public final class MarkdownFileEditActivity extends Activity {
                 0,
                 18
         ));
+        RegstarUi.feedback(button);
         button.setOnClickListener(view -> showInsertMenu(button));
         return button;
     }
@@ -432,7 +433,7 @@ public final class MarkdownFileEditActivity extends Activity {
     private LinearLayout createCardContainer() {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(14), dp(12), dp(14), dp(12));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setBackground(createRoundedBackground(
                 getColor(R.color.card_background),
                 getColor(R.color.card_stroke),
@@ -452,13 +453,14 @@ public final class MarkdownFileEditActivity extends Activity {
                 0,
                 18
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
     private TextView createText(String text, int sizeSp, int colorRes, boolean bold) {
         TextView textView = new TextView(this);
         textView.setText(text);
-        textView.setTextSize(sizeSp);
+        RegstarUi.type(textView, sizeSp);
         textView.setTextColor(getColor(colorRes));
         textView.setTypeface(Typeface.DEFAULT, bold ? Typeface.BOLD : Typeface.NORMAL);
         return textView;
@@ -467,7 +469,7 @@ public final class MarkdownFileEditActivity extends Activity {
     private GradientDrawable createRoundedBackground(int color, int strokeColor, int radiusDp) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
-        drawable.setCornerRadius(dp(radiusDp));
+        drawable.setCornerRadius(dp(RegstarUi.radius(radiusDp)));
         if (strokeColor != 0) {
             drawable.setStroke(dp(1), strokeColor);
         }

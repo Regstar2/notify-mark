@@ -291,7 +291,7 @@ public final class TaskEditActivity extends Activity {
 
         ImageButton close = createIconButton(R.drawable.ic_close, getString(R.string.common_close));
         close.setOnClickListener(view -> requestClose());
-        header.addView(close, new LinearLayout.LayoutParams(dp(42), dp(42)));
+        header.addView(close, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
@@ -321,7 +321,7 @@ public final class TaskEditActivity extends Activity {
 
         saveButton = createPrimaryIconButton(R.drawable.ic_check, getString(R.string.common_save));
         saveButton.setOnClickListener(view -> saveTask());
-        header.addView(saveButton, new LinearLayout.LayoutParams(dp(42), dp(42)));
+        header.addView(saveButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
         return header;
     }
 
@@ -900,7 +900,7 @@ public final class TaskEditActivity extends Activity {
         delete.setOnClickListener(view -> confirmDelete());
         card.addView(delete, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                dp(44)
+                dp(48)
         ));
         return card;
     }
@@ -956,7 +956,7 @@ public final class TaskEditActivity extends Activity {
         ));
         LinearLayout.LayoutParams suffixParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
-                dp(44)
+                dp(48)
         );
         suffixParams.setMargins(dp(8), 0, 0, 0);
         row.addView(suffixView, suffixParams);
@@ -2228,7 +2228,7 @@ public final class TaskEditActivity extends Activity {
     private TextView createText(String text, int sizeSp, int colorRes, boolean bold) {
         TextView textView = new TextView(this);
         textView.setText(text);
-        textView.setTextSize(sizeSp);
+        RegstarUi.type(textView, sizeSp);
         textView.setTextColor(getColor(colorRes));
         textView.setTypeface(Typeface.DEFAULT, bold ? Typeface.BOLD : Typeface.NORMAL);
         return textView;
@@ -2237,7 +2237,7 @@ public final class TaskEditActivity extends Activity {
     private LinearLayout createCardContainer() {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(12), dp(9), dp(12), dp(9));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setBackground(createRoundedBackground(
                 getColor(R.color.card_background),
                 getColor(R.color.card_stroke),
@@ -2253,6 +2253,7 @@ public final class TaskEditActivity extends Activity {
                 0,
                 18
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
@@ -2274,6 +2275,7 @@ public final class TaskEditActivity extends Activity {
                 0,
                 10
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
@@ -2286,6 +2288,7 @@ public final class TaskEditActivity extends Activity {
                 0,
                 8
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
@@ -2297,12 +2300,13 @@ public final class TaskEditActivity extends Activity {
                 getColor(R.color.card_stroke),
                 8
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
     private Button createSegmentButton(String text, boolean selected) {
         Button button = createButton(text);
-        button.setTextSize(12);
+        RegstarUi.type(button, 12);
         button.setTextColor(getColor(selected ? R.color.chip_selected_text : R.color.chip_text));
         button.setTypeface(Typeface.DEFAULT, selected ? Typeface.BOLD : Typeface.NORMAL);
         button.setBackground(createRoundedBackground(
@@ -2310,6 +2314,7 @@ public final class TaskEditActivity extends Activity {
                 getColor(selected ? R.color.chip_selected_stroke : R.color.chip_stroke),
                 8
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
@@ -2347,7 +2352,7 @@ public final class TaskEditActivity extends Activity {
                 getColor(R.color.card_stroke),
                 22
         );
-        float radius = dp(22);
+        float radius = dp(12);
         drawable.setCornerRadii(new float[]{
                 radius, radius,
                 radius, radius,
@@ -2368,7 +2373,7 @@ public final class TaskEditActivity extends Activity {
     private GradientDrawable createRoundedBackground(int color, int strokeColor, int radiusDp) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
-        drawable.setCornerRadius(dp(radiusDp));
+        drawable.setCornerRadius(dp(RegstarUi.radius(radiusDp)));
         if (strokeColor != 0) {
             drawable.setStroke(dp(1), strokeColor);
         }
@@ -2532,7 +2537,7 @@ public final class TaskEditActivity extends Activity {
 
             ImageButton close = createIconButton(R.drawable.ic_close, getString(R.string.common_close));
             close.setOnClickListener(view -> requestClose());
-            header.addView(close, new LinearLayout.LayoutParams(dp(42), dp(42)));
+            header.addView(close, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
             LinearLayout texts = new LinearLayout(TaskEditActivity.this);
             texts.setOrientation(LinearLayout.VERTICAL);

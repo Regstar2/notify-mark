@@ -137,7 +137,7 @@ public final class OnboardingActivity extends Activity {
     private LinearLayout createInfoCard(String title, String body) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(14), dp(12), dp(14), dp(12));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setBackground(createRoundedBackground(
                 getColor(R.color.card_background),
                 getColor(R.color.card_stroke),
@@ -159,6 +159,7 @@ public final class OnboardingActivity extends Activity {
                 0,
                 8
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
@@ -170,6 +171,7 @@ public final class OnboardingActivity extends Activity {
                 getColor(R.color.card_stroke),
                 8
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
@@ -186,7 +188,7 @@ public final class OnboardingActivity extends Activity {
     private TextView createText(String text, int sizeSp, int colorRes, boolean bold) {
         TextView textView = new TextView(this);
         textView.setText(text);
-        textView.setTextSize(sizeSp);
+        RegstarUi.type(textView, sizeSp);
         textView.setTextColor(getColor(colorRes));
         textView.setTypeface(Typeface.DEFAULT, bold ? Typeface.BOLD : Typeface.NORMAL);
         return textView;
@@ -195,7 +197,7 @@ public final class OnboardingActivity extends Activity {
     private GradientDrawable createRoundedBackground(int color, int strokeColor, int radiusDp) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
-        drawable.setCornerRadius(dp(radiusDp));
+        drawable.setCornerRadius(dp(RegstarUi.radius(radiusDp)));
         if (strokeColor != 0) {
             drawable.setStroke(dp(1), strokeColor);
         }
