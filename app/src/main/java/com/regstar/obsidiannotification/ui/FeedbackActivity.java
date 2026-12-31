@@ -15,7 +15,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.regstar.obsidiannotification.R;
 import com.regstar.obsidiannotification.ui.feedback.FeedbackConfig;
@@ -24,7 +23,7 @@ import com.regstar.obsidiannotification.ui.feedback.FeedbackEmailComposer;
 /**
  * Feedback screen with active email channel and prepared GitHub channels.
  */
-public final class FeedbackActivity extends AppCompatActivity {
+public final class FeedbackActivity extends ThemedCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -9,7 +9,6 @@ import com.regstar.obsidiannotification.debug.*;
 import com.regstar.obsidiannotification.prefs.*;
 import com.regstar.obsidiannotification.support.ErrorLog;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.Intent;
@@ -39,7 +38,7 @@ import java.util.List;
  * <p>The screen is intentionally about selection and labeling only. SAF
  * persistence and document IO stay in the source/store layer.</p>
  */
-public final class SourceManagementActivity extends Activity {
+public final class SourceManagementActivity extends ThemedActivity {
     private static final int REQUEST_REPLACE_NOTES = 4101;
     private static final int REQUEST_REPLACE_FOLDER = 4102;
     private static final int REQUEST_ADD_NOTES = 4103;

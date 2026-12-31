@@ -10,7 +10,6 @@ import com.regstar.obsidiannotification.prefs.*;
 import com.regstar.obsidiannotification.support.ErrorLog;
 import com.regstar.obsidiannotification.support.IoExecutor;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.os.Build;
@@ -70,7 +69,7 @@ import java.util.regex.Pattern;
  * preview/write-back content through the shared parser and writer classes
  * instead of maintaining a separate "form only" task format.</p>
  */
-public final class TaskEditActivity extends Activity {
+public final class TaskEditActivity extends ThemedActivity {
     public static final String EXTRA_TASK_KEY = "task_key";
     public static final String EXTRA_DUE_DATE = "due_date";
 

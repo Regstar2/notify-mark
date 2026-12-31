@@ -9,7 +9,6 @@ import com.regstar.obsidiannotification.debug.*;
 import com.regstar.obsidiannotification.prefs.*;
 import com.regstar.obsidiannotification.support.ErrorLog;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.Intent;
@@ -34,7 +33,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class SettingsActivity extends Activity {
+public final class SettingsActivity extends ThemedActivity {
     private static final String EXTRA_SECTION = "section";
     private static final String SECTION_BASIC = "basic";
     private static final String SECTION_SOURCES = "sources";

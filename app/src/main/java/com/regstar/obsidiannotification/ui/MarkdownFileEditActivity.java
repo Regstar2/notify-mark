@@ -8,7 +8,6 @@ import com.regstar.obsidiannotification.core.tasks.TaskEditResult;
 import com.regstar.obsidiannotification.prefs.ThemePreferences;
 import com.regstar.obsidiannotification.support.ErrorLog;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -35,7 +34,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public final class MarkdownFileEditActivity extends Activity {
+public final class MarkdownFileEditActivity extends ThemedActivity {
     public static final String EXTRA_TASK_KEY = "task_key";
 
     private static final DateTimeFormatter DUE_FORMAT =

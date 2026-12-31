@@ -10,7 +10,6 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.regstar.obsidiannotification.R;
 import com.regstar.obsidiannotification.core.source.TaskSourceManager;
@@ -19,7 +18,7 @@ import com.regstar.obsidiannotification.prefs.ThemePreferences;
 /**
  * Full about screen with product overview and technical information.
  */
-public final class AboutActivity extends AppCompatActivity {
+public final class AboutActivity extends ThemedCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

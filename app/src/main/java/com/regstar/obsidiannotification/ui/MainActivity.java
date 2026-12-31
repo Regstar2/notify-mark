@@ -44,7 +44,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GestureDetectorCompat;
 import androidx.core.widget.NestedScrollView;
 import com.google.android.material.snackbar.Snackbar;
@@ -79,7 +78,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * by task interactions. It intentionally sits above parser, storage, and
  * reminder layers and should coordinate them rather than re-implement them.</p>
  */
-public final class MainActivity extends AppCompatActivity {
+public final class MainActivity extends ThemedCompatActivity {
     private static final int SECTION_TASKS = 0;
     private static final int SECTION_CALENDAR = 1;
     private static final int SECTION_STATS = 2;

@@ -7,7 +7,6 @@ import com.regstar.obsidiannotification.prefs.OnboardingPreferences;
 import com.regstar.obsidiannotification.prefs.ThemePreferences;
 import com.regstar.obsidiannotification.support.ErrorLog;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -22,7 +21,7 @@ import android.widget.Toast;
 
 import java.io.IOException;
 
-public final class OnboardingActivity extends Activity {
+public final class OnboardingActivity extends ThemedActivity {
     private static final int REQUEST_SOURCE_MANAGEMENT = 5101;
 
     @Override

@@ -21,7 +21,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -32,7 +31,7 @@ import java.time.ZoneId;
  * Lightweight chooser opened from a notification action to snooze a reminder until a chosen
  * wall-clock time, without opening {@link MainActivity}.
  */
-public final class ReminderTimePickerActivity extends AppCompatActivity {
+public final class ReminderTimePickerActivity extends ThemedCompatActivity {
     private static final int REQUEST_CODE_MASK = 0x5F000000;
 
     @Override

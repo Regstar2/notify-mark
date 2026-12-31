@@ -12,14 +12,13 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.regstar.obsidiannotification.R;
 
 /**
  * Structured help screen with compact expandable sections.
  */
-public final class HelpActivity extends AppCompatActivity {
+public final class HelpActivity extends ThemedCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
