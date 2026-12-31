@@ -29,7 +29,7 @@
     <color name="calendar_indicator_skipped">#8A6418</color>
     <color name="calendar_indicator_overdue">#B83232</color>
     <color name="error_text">#B83232</color>
-    <color name="launcher_icon_background">#0F0E18</color>
+    <color name="launcher_icon_background">#000000</color>
     <color name="text_primary">#172322</color>
     <color name="text_secondary">#526361</color>
     <color name="text_tertiary">#526361</color>
