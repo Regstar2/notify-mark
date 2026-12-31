@@ -9,7 +9,6 @@ import com.regstar.obsidiannotification.debug.*;
 import com.regstar.obsidiannotification.prefs.*;
 import com.regstar.obsidiannotification.support.ErrorLog;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.Intent;
@@ -34,7 +33,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class SettingsActivity extends Activity {
+public final class SettingsActivity extends ThemedActivity {
     private static final String EXTRA_SECTION = "section";
     private static final String SECTION_BASIC = "basic";
     private static final String SECTION_SOURCES = "sources";
@@ -160,7 +159,7 @@ public final class SettingsActivity extends Activity {
 
         TextView title = new TextView(this);
         title.setText(titleText);
-        title.setTextSize(22);
+        RegstarUi.type(title, 28);
         title.setTextColor(getColor(R.color.text_primary));
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         row.addView(title, new LinearLayout.LayoutParams(
@@ -413,12 +412,12 @@ public final class SettingsActivity extends Activity {
         LinearLayout summaryCard = createSettingsCard();
         TextView summaryTitle = new TextView(this);
         summaryTitle.setText(getString(R.string.settings_state_title));
-        summaryTitle.setTextSize(15);
+        RegstarUi.type(summaryTitle, 14);
         summaryTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         summaryTitle.setTextColor(getColor(R.color.text_primary));
         summaryCard.addView(summaryTitle, fullWidth());
         statusText = new TextView(this);
-        statusText.setTextSize(13);
+        RegstarUi.type(statusText, 14);
         statusText.setTextColor(getColor(R.color.text_secondary));
         statusText.setPadding(0, dp(6), 0, 0);
         summaryCard.addView(statusText, fullWidth());
@@ -429,14 +428,14 @@ public final class SettingsActivity extends Activity {
     private void addEditingSettings(LinearLayout root) {
         TextView editTitle = new TextView(this);
         editTitle.setText(getString(R.string.settings_behavior_title));
-        editTitle.setTextSize(18);
+        RegstarUi.type(editTitle, 20);
         editTitle.setTextColor(getColor(R.color.text_primary));
         editTitle.setPadding(0, dp(12), 0, dp(6));
         root.addView(editTitle, fullWidth());
 
         TextView editDescription = new TextView(this);
         editDescription.setText(getString(R.string.settings_behavior_description));
-        editDescription.setTextSize(14);
+        RegstarUi.type(editDescription, 14);
         editDescription.setTextColor(getColor(R.color.text_secondary));
         editDescription.setPadding(0, 0, 0, dp(8));
         root.addView(editDescription, fullWidth());
@@ -496,14 +495,14 @@ public final class SettingsActivity extends Activity {
     private void addAppearanceSettings(LinearLayout root) {
         TextView appearanceTitle = new TextView(this);
         appearanceTitle.setText(getString(R.string.settings_appearance_title));
-        appearanceTitle.setTextSize(18);
+        RegstarUi.type(appearanceTitle, 20);
         appearanceTitle.setTextColor(getColor(R.color.text_primary));
         appearanceTitle.setPadding(0, dp(12), 0, dp(6));
         root.addView(appearanceTitle, fullWidth());
 
         TextView appearanceDescription = new TextView(this);
         appearanceDescription.setText(getString(R.string.settings_appearance_description));
-        appearanceDescription.setTextSize(14);
+        RegstarUi.type(appearanceDescription, 14);
         appearanceDescription.setTextColor(getColor(R.color.text_secondary));
         appearanceDescription.setPadding(0, 0, 0, dp(8));
         root.addView(appearanceDescription, fullWidth());
@@ -532,7 +531,7 @@ public final class SettingsActivity extends Activity {
     private void addFormatSettings(LinearLayout root) {
         TextView formatTitle = new TextView(this);
         formatTitle.setText(getString(R.string.settings_task_format_title));
-        formatTitle.setTextSize(18);
+        RegstarUi.type(formatTitle, 20);
         formatTitle.setTextColor(getColor(R.color.text_primary));
         formatTitle.setPadding(0, dp(12), 0, dp(6));
         root.addView(formatTitle, fullWidth());
@@ -540,14 +539,14 @@ public final class SettingsActivity extends Activity {
         TaskFormatCompatibilityMode compat = TaskFormatSettings.load(this).getCompatibilityMode();
         TextView compatTitle = new TextView(this);
         compatTitle.setText(getString(R.string.settings_task_compat_title));
-        compatTitle.setTextSize(16);
+        RegstarUi.type(compatTitle, 16);
         compatTitle.setTextColor(getColor(R.color.text_primary));
         compatTitle.setPadding(0, dp(4), 0, dp(4));
         root.addView(compatTitle, fullWidth());
 
         TextView compatDescription = new TextView(this);
         compatDescription.setText(getString(R.string.settings_task_compat_description));
-        compatDescription.setTextSize(14);
+        RegstarUi.type(compatDescription, 14);
         compatDescription.setTextColor(getColor(R.color.text_secondary));
         compatDescription.setPadding(0, 0, 0, dp(8));
         root.addView(compatDescription, fullWidth());
@@ -599,7 +598,7 @@ public final class SettingsActivity extends Activity {
     private EditText addKeywordInput(LinearLayout root, String label, String value) {
         TextView labelView = new TextView(this);
         labelView.setText(label);
-        labelView.setTextSize(14);
+        RegstarUi.type(labelView, 14);
         labelView.setTextColor(getColor(R.color.text_secondary));
         root.addView(labelView, fullWidth());
 
@@ -615,7 +614,7 @@ public final class SettingsActivity extends Activity {
     private void addScanSettings(LinearLayout root) {
         TextView scanTitle = new TextView(this);
         scanTitle.setText(getString(R.string.settings_scan_title));
-        scanTitle.setTextSize(18);
+        RegstarUi.type(scanTitle, 20);
         scanTitle.setTextColor(getColor(R.color.text_primary));
         scanTitle.setPadding(0, dp(12), 0, dp(6));
         root.addView(scanTitle, fullWidth());
@@ -650,7 +649,7 @@ public final class SettingsActivity extends Activity {
     private void addNotificationActionSettings(LinearLayout root) {
         TextView actionTitle = new TextView(this);
         actionTitle.setText(getString(R.string.settings_notification_actions_title));
-        actionTitle.setTextSize(18);
+        RegstarUi.type(actionTitle, 20);
         actionTitle.setTextColor(getColor(R.color.text_primary));
         actionTitle.setPadding(0, dp(12), 0, dp(6));
         root.addView(actionTitle, fullWidth());
@@ -715,14 +714,14 @@ public final class SettingsActivity extends Activity {
     private void addDebugSettings(LinearLayout root) {
         TextView debugTitle = new TextView(this);
         debugTitle.setText(getString(R.string.settings_debug_title));
-        debugTitle.setTextSize(18);
+        RegstarUi.type(debugTitle, 20);
         debugTitle.setTextColor(getColor(R.color.text_primary));
         debugTitle.setPadding(0, dp(12), 0, dp(6));
         root.addView(debugTitle, fullWidth());
 
         TextView debugDescription = new TextView(this);
         debugDescription.setText(getString(R.string.settings_debug_description));
-        debugDescription.setTextSize(14);
+        RegstarUi.type(debugDescription, 14);
         debugDescription.setTextColor(getColor(R.color.text_secondary));
         debugDescription.setPadding(0, 0, 0, dp(8));
         root.addView(debugDescription, fullWidth());
@@ -1170,7 +1169,7 @@ public final class SettingsActivity extends Activity {
     private void addSectionTitle(LinearLayout root, String text) {
         TextView title = new TextView(this);
         title.setText(text);
-        title.setTextSize(18);
+        RegstarUi.type(title, 20);
         title.setTextColor(getColor(R.color.text_primary));
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         title.setPadding(0, dp(12), 0, dp(6));
@@ -1180,7 +1179,7 @@ public final class SettingsActivity extends Activity {
     private TextView createSubsectionLabel(String text) {
         TextView label = new TextView(this);
         label.setText(text);
-        label.setTextSize(14);
+        RegstarUi.type(label, 14);
         label.setTextColor(getColor(R.color.text_secondary));
         label.setPadding(0, 0, 0, dp(6));
         return label;
@@ -1189,7 +1188,7 @@ public final class SettingsActivity extends Activity {
     private LinearLayout createSettingsCard() {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(14), dp(12), dp(14), dp(12));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setBackground(createRoundedBackground(
                 getColor(R.color.card_background),
                 getColor(R.color.card_stroke),
@@ -1202,7 +1201,7 @@ public final class SettingsActivity extends Activity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        card.setPadding(dp(14), dp(12), dp(14), dp(12));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setBackground(createRoundedBackground(
                 getColor(R.color.card_background),
                 getColor(R.color.card_stroke),
@@ -1215,14 +1214,14 @@ public final class SettingsActivity extends Activity {
 
         TextView titleView = new TextView(this);
         titleView.setText(title);
-        titleView.setTextSize(15);
+        RegstarUi.type(titleView, 14);
         titleView.setTextColor(getColor(R.color.text_primary));
         titleView.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         textColumn.addView(titleView, fullWidth());
 
         TextView subtitleView = new TextView(this);
         subtitleView.setText(subtitle);
-        subtitleView.setTextSize(13);
+        RegstarUi.type(subtitleView, 14);
         subtitleView.setTextColor(getColor(R.color.text_secondary));
         subtitleView.setPadding(0, dp(3), 0, 0);
         textColumn.addView(subtitleView, fullWidth());
@@ -1253,7 +1252,7 @@ public final class SettingsActivity extends Activity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        card.setPadding(dp(14), dp(12), dp(14), dp(12));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setBackground(createRoundedBackground(
                 getColor(selected ? R.color.chip_selected_background : R.color.card_background),
                 getColor(selected ? R.color.chip_selected_stroke : R.color.card_stroke),
@@ -1266,14 +1265,14 @@ public final class SettingsActivity extends Activity {
 
         TextView titleView = new TextView(this);
         titleView.setText(title);
-        titleView.setTextSize(15);
+        RegstarUi.type(titleView, 14);
         titleView.setTypeface(Typeface.DEFAULT, selected ? Typeface.BOLD : Typeface.NORMAL);
         titleView.setTextColor(getColor(R.color.text_primary));
         textColumn.addView(titleView, fullWidth());
 
         TextView subtitleView = new TextView(this);
         subtitleView.setText(subtitle);
-        subtitleView.setTextSize(13);
+        RegstarUi.type(subtitleView, 14);
         subtitleView.setTextColor(getColor(R.color.text_secondary));
         subtitleView.setPadding(0, dp(3), 0, 0);
         textColumn.addView(subtitleView, fullWidth());
@@ -1286,7 +1285,7 @@ public final class SettingsActivity extends Activity {
 
         TextView state = new TextView(this);
         state.setText(selected ? getString(R.string.common_active) : "");
-        state.setTextSize(12);
+        RegstarUi.type(state, 12);
         state.setTextColor(getColor(R.color.chip_selected_text));
         state.setPadding(dp(10), 0, 0, 0);
         card.addView(state, new LinearLayout.LayoutParams(
@@ -1307,6 +1306,7 @@ public final class SettingsActivity extends Activity {
                 getColor(R.color.card_stroke),
                 8
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
@@ -1322,7 +1322,7 @@ public final class SettingsActivity extends Activity {
     private TextView createDescription(String text) {
         TextView description = new TextView(this);
         description.setText(text);
-        description.setTextSize(14);
+        RegstarUi.type(description, 14);
         description.setTextColor(getColor(R.color.text_secondary));
         description.setPadding(0, 0, 0, dp(2));
         return description;
@@ -1331,7 +1331,7 @@ public final class SettingsActivity extends Activity {
     private CheckBox createCheckBox(String text, boolean checked) {
         CheckBox checkBox = new CheckBox(this);
         checkBox.setText(text);
-        checkBox.setTextSize(14);
+        RegstarUi.type(checkBox, 14);
         checkBox.setTextColor(getColor(R.color.text_secondary));
         checkBox.setChecked(checked);
         return checkBox;
@@ -1340,7 +1340,7 @@ public final class SettingsActivity extends Activity {
     private GradientDrawable createRoundedBackground(int color, int strokeColor, int radiusDp) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
-        drawable.setCornerRadius(dp(radiusDp));
+        drawable.setCornerRadius(dp(RegstarUi.radius(radiusDp)));
         if (strokeColor != 0) {
             drawable.setStroke(dp(1), strokeColor);
         }

@@ -44,7 +44,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GestureDetectorCompat;
 import androidx.core.widget.NestedScrollView;
 import com.google.android.material.snackbar.Snackbar;
@@ -79,7 +78,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * by task interactions. It intentionally sits above parser, storage, and
  * reminder layers and should coordinate them rather than re-implement them.</p>
  */
-public final class MainActivity extends AppCompatActivity {
+public final class MainActivity extends ThemedCompatActivity {
     private static final int SECTION_TASKS = 0;
     private static final int SECTION_CALENDAR = 1;
     private static final int SECTION_STATS = 2;
@@ -469,7 +468,7 @@ public final class MainActivity extends AppCompatActivity {
         TextView title = new TextView(this);
         title.setText(getString(R.string.app_name));
         title.setTextColor(getColor(R.color.text_primary));
-        title.setTextSize(24);
+        RegstarUi.type(title, 28);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         header.addView(title, new LinearLayout.LayoutParams(
                 0,
@@ -492,7 +491,7 @@ public final class MainActivity extends AppCompatActivity {
         TextView subtitle = new TextView(this);
         subtitle.setText(getString(R.string.main_hero_subtitle));
         subtitle.setTextColor(getColor(R.color.text_secondary));
-        subtitle.setTextSize(15);
+        RegstarUi.type(subtitle, 14);
         subtitle.setPadding(0, dp(8), 0, dp(16));
         root.addView(subtitle, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -582,7 +581,7 @@ public final class MainActivity extends AppCompatActivity {
 
         statusText = new TextView(this);
         statusText.setTextColor(getColor(R.color.text_secondary));
-        statusText.setTextSize(14);
+        RegstarUi.type(statusText, 14);
         statusText.setPadding(0, 0, 0, dp(8));
         root.addView(statusText, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -591,7 +590,7 @@ public final class MainActivity extends AppCompatActivity {
 
         nextReminderText = new TextView(this);
         nextReminderText.setTextColor(getColor(R.color.text_primary));
-        nextReminderText.setTextSize(15);
+        RegstarUi.type(nextReminderText, 14);
         nextReminderText.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         nextReminderText.setPadding(0, 0, 0, dp(12));
         root.addView(nextReminderText, new LinearLayout.LayoutParams(
@@ -732,7 +731,7 @@ public final class MainActivity extends AppCompatActivity {
     private void populateDefaultTopAppBar(LinearLayout appBar) {
         ImageButton menuButton = createPlainIconButton(R.drawable.ic_menu, getString(R.string.main_cd_open_menu));
         menuButton.setOnClickListener(view -> openDrawer());
-        appBar.addView(menuButton, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        appBar.addView(menuButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         String sectionTitle = selectedSection == SECTION_CALENDAR
                 ? getString(R.string.main_calendar_title)
@@ -746,7 +745,7 @@ public final class MainActivity extends AppCompatActivity {
         if (selectedSection == SECTION_TASKS) {
             taskSectionTitleText = title;
         }
-        title.setSingleLine(true);
+        title.setMaxLines(2);
         title.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
                 0,
@@ -760,14 +759,14 @@ public final class MainActivity extends AppCompatActivity {
         topRefreshButton.setEnabled(noteUri != null);
         topRefreshButton.setOnClickListener(view -> refreshFromTopBar());
         refreshButton = topRefreshButton;
-        appBar.addView(topRefreshButton, new LinearLayout.LayoutParams(dp(40), dp(40)));
-        appBar.addView(createTaskFilterButton(), new LinearLayout.LayoutParams(dp(40), dp(40)));
+        appBar.addView(topRefreshButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        appBar.addView(createTaskFilterButton(), new LinearLayout.LayoutParams(dp(48), dp(48)));
     }
 
     private void populateSelectionTopAppBar(LinearLayout appBar) {
         ImageButton closeButton = createPlainIconButton(R.drawable.ic_close, getString(R.string.main_cd_clear_selection));
         closeButton.setOnClickListener(view -> exitSelectionMode());
-        appBar.addView(closeButton, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        appBar.addView(closeButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         TextView title = createText(getString(R.string.main_selected_count, selectedTaskKeys.size()),
                 19,
@@ -785,19 +784,19 @@ public final class MainActivity extends AppCompatActivity {
 
         ImageButton doneButton = createPlainIconButton(R.drawable.ic_check, getString(R.string.common_done_mark));
         doneButton.setOnClickListener(view -> bulkMarkSelectedDone());
-        appBar.addView(doneButton, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        appBar.addView(doneButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         ImageButton skipButton = createPlainIconButton(R.drawable.ic_skip, getString(R.string.common_skip));
         skipButton.setOnClickListener(view -> bulkSkipSelected());
-        appBar.addView(skipButton, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        appBar.addView(skipButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         ImageButton snoozeButton = createPlainIconButton(R.drawable.ic_clock, getString(R.string.common_snooze));
         snoozeButton.setOnClickListener(view -> bulkSnoozeSelected());
-        appBar.addView(snoozeButton, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        appBar.addView(snoozeButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         ImageButton deleteButton = createPlainIconButton(R.drawable.ic_delete, getString(R.string.main_cd_delete));
         deleteButton.setOnClickListener(view -> confirmBulkDeleteSelected());
-        appBar.addView(deleteButton, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        appBar.addView(deleteButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
     }
 
     private void addTaskScreenContent(LinearLayout root) {
@@ -838,7 +837,7 @@ public final class MainActivity extends AppCompatActivity {
         notificationPermissionButton.setOnClickListener(view -> requestNotificationPermission());
         LinearLayout.LayoutParams permissionParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                dp(44)
+                dp(48)
         );
         permissionParams.setMargins(0, 0, 0, dp(10));
         root.addView(notificationPermissionButton, permissionParams);
@@ -847,7 +846,7 @@ public final class MainActivity extends AppCompatActivity {
         exactAlarmPermissionButton.setOnClickListener(view -> requestExactAlarmPermission());
         LinearLayout.LayoutParams exactAlarmParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                dp(44)
+                dp(48)
         );
         exactAlarmParams.setMargins(0, 0, 0, dp(10));
         root.addView(exactAlarmPermissionButton, exactAlarmParams);
@@ -929,8 +928,8 @@ public final class MainActivity extends AppCompatActivity {
         Button button = new Button(this);
         button.setText(text);
         button.setAllCaps(false);
-        button.setTextSize(14);
-        button.setTypeface(Typeface.DEFAULT, primary ? Typeface.BOLD : Typeface.NORMAL);
+        RegstarUi.type(button, 14);
+        button.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
         button.setTextColor(getColor(primary
                 ? R.color.primary_button_text
                 : R.color.secondary_button_text));
@@ -939,6 +938,7 @@ public final class MainActivity extends AppCompatActivity {
                 primary ? 0 : getColor(R.color.card_stroke),
                 8
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
@@ -951,8 +951,9 @@ public final class MainActivity extends AppCompatActivity {
         button.setBackground(createRoundedBackground(
                 getColor(R.color.icon_button_background),
                 0,
-                18
+                8
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
@@ -962,7 +963,8 @@ public final class MainActivity extends AppCompatActivity {
         button.setContentDescription(description);
         button.setColorFilter(getColor(R.color.text_secondary));
         button.setPadding(dp(9), dp(9), dp(9), dp(9));
-        button.setBackground(createRoundedBackground(Color.TRANSPARENT, 0, 18));
+        button.setBackground(createRoundedBackground(Color.TRANSPARENT, 0, 8));
+        RegstarUi.feedback(button);
         return button;
     }
 
@@ -1074,7 +1076,13 @@ public final class MainActivity extends AppCompatActivity {
 
         Runnable applyInsets = () -> {
             WindowInsets insets = appRoot.getRootWindowInsets();
-            int bottomInset = insets == null ? 0 : insets.getSystemWindowInsetBottom();
+            // The decor may already have reserved the navigation bar (e.g. Android 10).
+            int[] position = new int[2];
+            appRoot.getLocationInWindow(position);
+            int reserved = Math.max(0, appRoot.getRootView().getHeight()
+                    - position[1] - appRoot.getHeight());
+            int bottomInset = insets == null ? 0
+                    : Math.max(0, insets.getSystemWindowInsetBottom() - reserved);
             int overlayHeight = Math.max(0, bottomOverlay.getHeight() - bottomOverlay.getPaddingBottom());
 
             contentRoot.setPadding(
@@ -1107,10 +1115,12 @@ public final class MainActivity extends AppCompatActivity {
             Runnable action
     ) {
         LinearLayout item = new LinearLayout(this);
-        item.setOrientation(LinearLayout.HORIZONTAL);
+        item.setOrientation(LinearLayout.VERTICAL);
         item.setGravity(android.view.Gravity.CENTER);
         item.setClickable(true);
-        item.setPadding(dp(10), 0, dp(10), 0);
+        item.setPadding(dp(4), 0, dp(4), 0);
+        item.setSelected(selected);
+        RegstarUi.feedback(item);
         item.setBackground(createRoundedBackground(
                 getColor(selected ? R.color.chip_selected_background : R.color.card_background),
                 0,
@@ -1120,8 +1130,8 @@ public final class MainActivity extends AppCompatActivity {
 
         ImageView icon = new ImageView(this);
         icon.setImageResource(iconRes);
-        icon.setColorFilter(getColor(selected ? R.color.chip_selected_text : R.color.text_secondary));
-        item.addView(icon, new LinearLayout.LayoutParams(dp(20), dp(20)));
+        icon.setColorFilter(getColor(selected ? R.color.accent : R.color.text_secondary));
+        item.addView(icon, new LinearLayout.LayoutParams(dp(24), dp(24)));
 
         TextView label = createText(
                 text,
@@ -1134,7 +1144,7 @@ public final class MainActivity extends AppCompatActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
         );
-        labelParams.setMargins(dp(6), 0, 0, 0);
+        labelParams.setMargins(0, dp(4), 0, 0);
         item.addView(label, labelParams);
         return item;
     }
@@ -1434,7 +1444,7 @@ public final class MainActivity extends AppCompatActivity {
                         : getString(R.string.main_filter_close)
         );
         closeButton.setOnClickListener(view -> closeTaskFilterSheet());
-        header.addView(closeButton, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        header.addView(closeButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
         panel.addView(header, fullWidth());
 
         filterSheetOptions = new LinearLayout(this);
@@ -1656,7 +1666,7 @@ public final class MainActivity extends AppCompatActivity {
         chip.setText(label);
         chip.setAllCaps(false);
         chip.setSingleLine(true);
-        chip.setTextSize(12);
+        RegstarUi.type(chip, 12);
         chip.setMinHeight(0);
         chip.setMinWidth(0);
         chip.setMinimumWidth(0);
@@ -1706,7 +1716,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private LinearLayout createSourceCard() {
         LinearLayout card = createCardContainer();
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setOnClickListener(view -> openSourceManagement());
 
         LinearLayout row = new LinearLayout(this);
@@ -1738,7 +1748,7 @@ public final class MainActivity extends AppCompatActivity {
 
         ImageButton manageButton = createPlainIconButton(R.drawable.ic_settings, getString(R.string.main_manage_sources));
         manageButton.setOnClickListener(view -> openSourceManagement());
-        row.addView(manageButton, new LinearLayout.LayoutParams(dp(36), dp(36)));
+        row.addView(manageButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         ImageView chevron = new ImageView(this);
         chevron.setImageResource(R.drawable.ic_chevron_right);
@@ -1801,7 +1811,7 @@ public final class MainActivity extends AppCompatActivity {
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setClickable(true);
         card.setBackground(createRoundedBackground(
                 getColor(currentMonth ? R.color.calendar_today_background : R.color.card_background),
@@ -1884,7 +1894,7 @@ public final class MainActivity extends AppCompatActivity {
         Button chip = new Button(this);
         chip.setText(text);
         chip.setAllCaps(false);
-        chip.setTextSize(12);
+        RegstarUi.type(chip, 12);
         chip.setSingleLine(true);
         chip.setMinHeight(0);
         chip.setMinWidth(0);
@@ -1961,7 +1971,7 @@ public final class MainActivity extends AppCompatActivity {
     private LinearLayout createCardContainer() {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(14), dp(12), dp(14), dp(12));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setBackground(createCardBackground());
         return card;
     }
@@ -1969,7 +1979,7 @@ public final class MainActivity extends AppCompatActivity {
     private TextView createText(String text, int sizeSp, int colorRes, boolean bold) {
         TextView textView = new TextView(this);
         textView.setText(text);
-        textView.setTextSize(sizeSp);
+        RegstarUi.type(textView, sizeSp);
         textView.setTextColor(getColor(colorRes));
         textView.setTypeface(Typeface.DEFAULT, bold ? Typeface.BOLD : Typeface.NORMAL);
         return textView;
@@ -3201,7 +3211,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private LinearLayout createStatisticsPeriodSelector() {
         LinearLayout card = createCardContainer();
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
 
         TextView title = createText(getString(R.string.stats_period_title), 16, R.color.text_primary, true);
         card.addView(title, fullWidth());
@@ -3235,7 +3245,7 @@ public final class MainActivity extends AppCompatActivity {
         chip.setText(label);
         chip.setAllCaps(false);
         chip.setSingleLine(true);
-        chip.setTextSize(12);
+        RegstarUi.type(chip, 12);
         chip.setMinHeight(0);
         chip.setMinWidth(0);
         chip.setMinimumWidth(0);
@@ -3262,7 +3272,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private LinearLayout createStatisticsSummaryCard(StatisticsReport report) {
         LinearLayout card = createCardContainer();
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
 
         card.addView(createText(getString(R.string.stats_section_summary), 16, R.color.text_primary, true), fullWidth());
 
@@ -3352,7 +3362,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private LinearLayout createStatisticsTimelineCard(StatisticsReport report) {
         LinearLayout card = createCardContainer();
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.addView(createText(getString(R.string.stats_section_timeline), 16, R.color.text_primary, true), fullWidth());
 
         if (report.getTimeline().isEmpty()) {
@@ -3420,6 +3430,7 @@ public final class MainActivity extends AppCompatActivity {
                 getColor(R.color.chip_stroke),
                 8
         ));
+        RegstarUi.feedback(chip);
 
         View dot = new View(this);
         dot.setBackground(createCircleBackground(getColor(colorRes)));
@@ -3521,7 +3532,7 @@ public final class MainActivity extends AppCompatActivity {
     private LinearLayout createStatisticsStatusCard(StatisticsReport report) {
         StatisticsReport.StatusBreakdown breakdown = report.getStatusBreakdown();
         LinearLayout card = createCardContainer();
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.addView(createText(getString(R.string.stats_section_status), 16, R.color.text_primary, true), fullWidth());
 
         card.addView(createStatisticsStatusRow(
@@ -3628,7 +3639,7 @@ public final class MainActivity extends AppCompatActivity {
             StatisticsBreakdownDimension dimension
     ) {
         LinearLayout card = createCardContainer();
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.addView(createText(title, 16, R.color.text_primary, true), fullWidth());
 
         if (rows.isEmpty()) {
@@ -3758,7 +3769,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private LinearLayout createStatisticsInsightsCard(StatisticsReport report) {
         LinearLayout card = createCardContainer();
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.addView(createText(getString(R.string.stats_section_insights), 16, R.color.text_primary, true), fullWidth());
         for (StatisticsInsight insight : report.getInsights()) {
             TextView line = createText(formatStatisticsInsight(insight), 13, R.color.text_primary, false);
@@ -3770,7 +3781,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private LinearLayout createStatisticsSubtaskCard(StatisticsReport report) {
         LinearLayout card = createCardContainer();
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.addView(createText(getString(R.string.stats_section_subtasks), 16, R.color.text_primary, true), fullWidth());
 
         StatisticsReport.SubtaskSummary summary = report.getSubtaskSummary();
@@ -3925,7 +3936,7 @@ public final class MainActivity extends AppCompatActivity {
         Button button = new Button(this);
         button.setText(label);
         button.setAllCaps(false);
-        button.setTextSize(13);
+        RegstarUi.type(button, 14);
         button.setMinHeight(0);
         button.setMinimumWidth(0);
         button.setPadding(dp(12), 0, dp(12), 0);
@@ -3946,7 +3957,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private LinearLayout createCalendarPeriodHeader(Map<LocalDate, List<TaskVisibleOccurrence>> tasksByDate) {
         LinearLayout card = createCardContainer();
-        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
 
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -3958,7 +3969,7 @@ public final class MainActivity extends AppCompatActivity {
                         ? getString(R.string.main_calendar_prev_week)
                         : getString(R.string.main_calendar_prev_month));
         previous.setOnClickListener(view -> moveCalendarPeriod(-1));
-        row.addView(previous, new LinearLayout.LayoutParams(dp(42), dp(42)));
+        row.addView(previous, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         TextView title = createText(calendarPeriodTitle(),
                 17,
@@ -3977,7 +3988,7 @@ public final class MainActivity extends AppCompatActivity {
                         ? getString(R.string.main_calendar_next_week)
                         : getString(R.string.main_calendar_next_month));
         next.setOnClickListener(view -> moveCalendarPeriod(1));
-        row.addView(next, new LinearLayout.LayoutParams(dp(42), dp(42)));
+        row.addView(next, new LinearLayout.LayoutParams(dp(48), dp(48)));
         card.addView(row, fullWidth());
 
         int taskCount = periodTaskCount(tasksByDate);
@@ -4007,6 +4018,7 @@ public final class MainActivity extends AppCompatActivity {
                 0,
                 8
         ));
+        RegstarUi.feedback(button);
         return button;
     }
 
@@ -4147,7 +4159,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private LinearLayout createSelectedDayTaskList(Map<LocalDate, List<TaskVisibleOccurrence>> tasksByDate) {
         LinearLayout card = createCardContainer();
-        card.setPadding(dp(14), dp(12), dp(14), dp(14));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
 
         LocalDate date = selectedCalendarDate == null ? LocalDate.now() : selectedCalendarDate;
         List<TaskVisibleOccurrence> dayTasks = new ArrayList<>();
@@ -4778,7 +4790,7 @@ public final class MainActivity extends AppCompatActivity {
         Button chip = new Button(this);
         chip.setText(label);
         chip.setAllCaps(false);
-        chip.setTextSize(12);
+        RegstarUi.type(chip, 12);
         chip.setSingleLine(true);
         chip.setMinHeight(0);
         chip.setMinimumWidth(0);
@@ -4850,7 +4862,7 @@ public final class MainActivity extends AppCompatActivity {
         header.setText(sourceName == null || sourceName.isEmpty()
                 ? getString(R.string.task_file_name_fallback)
                 : compactName(sourceName));
-        header.setTextSize(16);
+        RegstarUi.type(header, 16);
         header.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         header.setPadding(0, dp(14), 0, dp(8));
         return header;
@@ -4869,7 +4881,7 @@ public final class MainActivity extends AppCompatActivity {
         TextView title = new TextView(this);
         title.setText(task.getTitle());
         title.setTextColor(getColor(R.color.text_primary));
-        title.setTextSize(17);
+        RegstarUi.type(title, 16);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         titleRow.addView(title, new LinearLayout.LayoutParams(
                 0,
@@ -4885,7 +4897,7 @@ public final class MainActivity extends AppCompatActivity {
         TextView meta = new TextView(this);
         meta.setText(formatMeta(task));
         meta.setTextColor(getColor(R.color.text_secondary));
-        meta.setTextSize(14);
+        RegstarUi.type(meta, 14);
         meta.setPadding(0, dp(6), 0, 0);
         item.addView(meta, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -5631,6 +5643,7 @@ public final class MainActivity extends AppCompatActivity {
         chip.setGravity(android.view.Gravity.CENTER);
         chip.setPadding(dp(7), 0, dp(7), 0);
         chip.setBackground(createRoundedBackground(getColor(background), 0, 8));
+        RegstarUi.feedback(chip);
         return chip;
     }
 
@@ -6163,7 +6176,7 @@ public final class MainActivity extends AppCompatActivity {
         TextView empty = new TextView(this);
         empty.setText(message);
         empty.setTextColor(getColor(R.color.text_secondary));
-        empty.setTextSize(15);
+        RegstarUi.type(empty, 14);
         empty.setPadding(0, dp(12), 0, 0);
         taskList.addView(empty, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -6256,6 +6269,7 @@ public final class MainActivity extends AppCompatActivity {
                 getColor(selected ? R.color.chip_selected_stroke : R.color.chip_stroke),
                 8
         ));
+        RegstarUi.feedback(chip);
     }
 
     private LinearLayout.LayoutParams fullWidth() {
@@ -6293,7 +6307,7 @@ public final class MainActivity extends AppCompatActivity {
     private GradientDrawable createRoundedBackground(int color, int strokeColor, int radiusDp) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
-        drawable.setCornerRadius(dp(radiusDp));
+        drawable.setCornerRadius(dp(RegstarUi.radius(radiusDp)));
         if (strokeColor != 0) {
             drawable.setStroke(dp(1), strokeColor);
         }
@@ -6303,7 +6317,7 @@ public final class MainActivity extends AppCompatActivity {
     private GradientDrawable createTopRoundedBackground(int color, int strokeColor, int radiusDp) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
-        float radius = dp(radiusDp);
+        float radius = dp(RegstarUi.radius(radiusDp));
         drawable.setCornerRadii(new float[]{
                 radius, radius,
                 radius, radius,
@@ -6319,7 +6333,7 @@ public final class MainActivity extends AppCompatActivity {
     private GradientDrawable createRightRoundedBackground(int color, int radiusDp) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
-        float radius = dp(radiusDp);
+        float radius = dp(RegstarUi.radius(radiusDp));
         drawable.setCornerRadii(new float[]{
                 0f, 0f,
                 radius, radius,

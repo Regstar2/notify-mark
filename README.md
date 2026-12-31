@@ -62,7 +62,7 @@ adb install -r ".\app\build\outputs\apk\debug\app-debug.apk"
 
 После запуска выберите встроенное хранилище либо подключите Markdown-файл/папку и выдайте необходимые Android-разрешения.
 
-Для обычной установки используйте подписанный APK из [GitHub Releases](../../releases/tag/v0.10.1-beta.1), а не debug-сборку.
+Для обычной установки используйте подписанный APK из [GitHub Releases](../../releases/tag/v0.11.0-beta.1), а не debug-сборку.
 
 ## Требования
 
@@ -77,10 +77,10 @@ adb install -r ".\app\build\outputs\apk\debug\app-debug.apk"
 
 ### Публичная beta
 
-Для установки опубликованного `v0.10.1-beta.1`:
+Для установки опубликованного `v0.11.0-beta.1`:
 
-1. Откройте [GitHub Releases](../../releases/tag/v0.10.1-beta.1).
-2. Скачайте `NotifyMark-v0.10.1-beta.1.apk` и файл `NotifyMark-v0.10.1-beta.1.apk.sha256`.
+1. Откройте [GitHub Releases](../../releases/tag/v0.11.0-beta.1).
+2. Скачайте `NotifyMark-v0.11.0-beta.1.apk` и файл `NotifyMark-v0.11.0-beta.1.apk.sha256`.
 3. Проверьте SHA-256 APK по опубликованному checksum-файлу.
 4. Разрешите установку APK из выбранного источника, если Android запросит это.
 5. Установите APK и откройте NotifyMark.
@@ -88,8 +88,8 @@ adb install -r ".\app\build\outputs\apk\debug\app-debug.apk"
 PowerShell-проверка checksum:
 
 ```powershell
-$Expected = ((Get-Content ".\NotifyMark-v0.10.1-beta.1.apk.sha256" -Raw).Trim() -split "\s+")[0]
-$Actual = (Get-FileHash ".\NotifyMark-v0.10.1-beta.1.apk" -Algorithm SHA256).Hash
+$Expected = ((Get-Content ".\NotifyMark-v0.11.0-beta.1.apk.sha256" -Raw).Trim() -split "\s+")[0]
+$Actual = (Get-FileHash ".\NotifyMark-v0.11.0-beta.1.apk" -Algorithm SHA256).Hash
 $Actual.ToLowerInvariant() -eq $Expected.ToLowerInvariant()
 ```
 
@@ -184,7 +184,7 @@ app/build/outputs/apk/debug/app-debug.apk
 | Система уведомлений | [docs/notification-system.md](docs/notification-system.md) |
 | Совместимость с Obsidian Tasks | [docs/versions/v0.10.0-obsidian-tasks-plugin-compatibility.md](docs/versions/v0.10.0-obsidian-tasks-plugin-compatibility.md) |
 | Подпись и публикация APK | [docs/release-signing.md](docs/release-signing.md) |
-| Release notes `v0.10.1-beta.1` | [docs/releases/v0.10.1-beta.1.md](docs/releases/v0.10.1-beta.1.md) |
+| Release notes `v0.11.0-beta.1` | [docs/releases/v0.11.0-beta.1.md](docs/releases/v0.11.0-beta.1.md) |
 | История изменений | [CHANGELOG.md](CHANGELOG.md) |
 | Roadmap | [docs/roadmap.md](docs/roadmap.md) |
 
@@ -207,7 +207,7 @@ app/build/outputs/apk/debug/app-debug.apk
 - работа внешних файлов зависит от SAF и document provider;
 - точность напоминаний зависит от Android permissions и фоновых ограничений;
 - `applicationId` пока остаётся `com.regstar.obsidiannotification` для сохранения Android identity;
-- интерфейс приложения в `v0.10.1-beta.1` доступен на русском языке; английские README и release notes не означают наличие английской локализации UI.
+- интерфейс приложения в `v0.11.0-beta.1` доступен на русском языке; английские README и release notes не означают наличие английской локализации UI.
 
 ## Лицензия
 

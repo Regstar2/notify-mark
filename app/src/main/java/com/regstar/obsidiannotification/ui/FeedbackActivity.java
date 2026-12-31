@@ -15,7 +15,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.regstar.obsidiannotification.R;
 import com.regstar.obsidiannotification.ui.feedback.FeedbackConfig;
@@ -24,7 +23,7 @@ import com.regstar.obsidiannotification.ui.feedback.FeedbackEmailComposer;
 /**
  * Feedback screen with active email channel and prepared GitHub channels.
  */
-public final class FeedbackActivity extends AppCompatActivity {
+public final class FeedbackActivity extends ThemedCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -104,7 +103,7 @@ public final class FeedbackActivity extends AppCompatActivity {
         back.setContentDescription(getString(R.string.feedback_back));
         back.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         back.setOnClickListener(view -> finish());
-        bar.addView(back, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        bar.addView(back, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         TextView title = createText(getString(R.string.feedback_title), 21, R.color.text_primary, true);
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
@@ -200,14 +199,14 @@ public final class FeedbackActivity extends AppCompatActivity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(createRoundedBackground(getColor(R.color.card_background), getColor(R.color.card_stroke), 16));
-        card.setPadding(dp(14), dp(12), dp(14), dp(12));
+        card.setPadding(dp(16), dp(16), dp(16), dp(16));
         return card;
     }
 
     private TextView createText(String text, int sizeSp, int colorRes, boolean bold) {
         TextView view = new TextView(this);
         view.setText(text);
-        view.setTextSize(sizeSp);
+        RegstarUi.type(view, sizeSp);
         view.setTextColor(getColor(colorRes));
         view.setTypeface(Typeface.DEFAULT, bold ? Typeface.BOLD : Typeface.NORMAL);
         return view;
@@ -216,7 +215,7 @@ public final class FeedbackActivity extends AppCompatActivity {
     private GradientDrawable createRoundedBackground(int fillColor, int strokeColor, int radiusDp) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(fillColor);
-        drawable.setCornerRadius(dp(radiusDp));
+        drawable.setCornerRadius(dp(RegstarUi.radius(radiusDp)));
         if (strokeColor != 0) {
             drawable.setStroke(dp(1), strokeColor);
         }
