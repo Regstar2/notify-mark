@@ -64,7 +64,7 @@ public final class ObsidianTasksParser {
                     + Pattern.quote(E_ID) + "|"
                     + Pattern.quote(E_DEP) + "|"
                     + "\\uD83D\\uDD3A|\\u23EB|\\uD83D\\uDD3C|\\uD83D\\uDD3D|\\u23EC"
-                    + ")\\s)|$)"
+                    + ")\\s)|\\s+(?:#\\S|@[\\p{L}\\w]+\\()|$)"
     );
 
     private ObsidianTasksParser() {
@@ -224,6 +224,8 @@ public final class ObsidianTasksParser {
         if (repeatNext.find(from) && repeatNext.start() < end) {
             end = repeatNext.start();
         }
+        Matcher metadata = Pattern.compile("\\s+(?:#\\S|@[\\p{L}\\w]+\\()").matcher(body);
+        if (metadata.find(from)) end = Math.min(end, metadata.start());
         return end;
     }
 
@@ -311,15 +313,7 @@ public final class ObsidianTasksParser {
             LocalDate anchorDate,
             LocalTime defaultReminderTime
     ) {
-        int end = body.length();
-        Matcher next = VALUE_SEGMENT_HEAD.matcher(body);
-        if (next.find(start)) {
-            end = next.start();
-        }
-        Matcher repeatNext = Pattern.compile(Pattern.quote(E_REPEAT)).matcher(body);
-        if (repeatNext.find(start) && repeatNext.start() < end) {
-            end = repeatNext.start();
-        }
+        int end = boundaryBeforeNextServiceOrRepeat(body, start);
         String chunk = body.substring(start, end).trim();
         if (chunk.isEmpty()) {
             return new ReminderParse(null, false);

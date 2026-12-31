@@ -2,7 +2,7 @@
     <string name="task_edit_load_task_missing">Задача не найдена. Возможно, заметка уже синхронизировалась.</string>
     <string name="task_edit_open_error">Не удалось открыть редактор задачи</string>
     <string name="task_edit_title_new">Новая задача</string>
-    <string name="task_edit_title_edit">Редактирование задачи</string>
+    <string name="task_edit_title_edit">Изменить задачу</string>
     <string name="task_edit_title_hint">Что нужно сделать</string>
     <string name="task_edit_section_basic">Основное</string>
     <string name="task_edit_field_title">Задача</string>
@@ -20,7 +20,7 @@
     <string name="task_edit_checkbox_task">Сохранять как checkbox-задачу</string>
     <string name="task_edit_section_subtasks">Подзадачи</string>
     <string name="task_edit_add_subtask">Добавить подзадачу</string>
-    <string name="task_edit_section_preview">Markdown preview</string>
+    <string name="task_edit_section_preview">Предпросмотр Markdown</string>
     <string name="task_edit_section_danger">Удаление</string>
     <string name="task_edit_section_danger_body">Задача и ее вложенные строки будут удалены из markdown-файла.</string>
     <string name="task_edit_delete_task">Удалить задачу</string>
@@ -51,7 +51,7 @@
     <string name="task_edit_more_errors">Еще ошибок: %1$d</string>
     <string name="task_edit_subtasks_collapse">Свернуть подзадачи</string>
     <string name="task_edit_subtasks_expand">Показать подзадачи</string>
-    <string name="task_edit_subtask_title_edit">Редактирование подзадачи</string>
+    <string name="task_edit_subtask_title_edit">Изменить подзадачу</string>
     <string name="task_edit_subtask_title_new">Новая подзадача</string>
     <string name="task_edit_subtask_subtitle">Внутри текущей задачи</string>
     <string name="task_edit_subtask_completed">выполнена</string>

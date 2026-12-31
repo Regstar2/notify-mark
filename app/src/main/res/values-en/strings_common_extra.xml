@@ -1,0 +1,10 @@
+<resources>
+  <string name="common_close">Close</string>
+  <string name="common_save">Save</string>
+  <string name="common_delete">Delete</string>
+  <string name="common_exit">Exit</string>
+  <string name="common_stay">Stay</string>
+  <string name="common_overwrite">Overwrite</string>
+  <string name="common_back">Back</string>
+  <string name="common_unknown_error">unknown error</string>
+</resources>

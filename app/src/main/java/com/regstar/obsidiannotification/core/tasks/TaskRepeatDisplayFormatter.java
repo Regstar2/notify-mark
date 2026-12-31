@@ -10,11 +10,15 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * User-facing Russian strings for repeat information: compact lines for task cards and
+ * Localized strings for repeat information: compact lines for task cards and
  * longer text for editor/details when needed.
  */
 public final class TaskRepeatDisplayFormatter {
     private static final String SEP = " \u00b7 ";
+
+    private static String label(String ru, String en) {
+        return "en".equals(java.util.Locale.getDefault().getLanguage()) ? en : ru;
+    }
 
     private TaskRepeatDisplayFormatter() {
     }
@@ -56,10 +60,10 @@ public final class TaskRepeatDisplayFormatter {
             return "";
         }
         if (task.getLineMetadata().isRecurrenceWhenDone()) {
-            return "\u043f\u043e\u0441\u043b\u0435 \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f \u043d\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0430\u043d";
+            return label("после выполнения не поддержан", "after completion unsupported");
         }
         if (task.getLineMetadata().isRecurrenceUnsupported()) {
-            return "\u043f\u043e\u0432\u0442\u043e\u0440 \u043d\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0430\u043d";
+            return label("повтор не поддержан", "unsupported repeat");
         }
         return raw;
     }
@@ -80,10 +84,10 @@ public final class TaskRepeatDisplayFormatter {
             return "";
         }
         if (task.getLineMetadata().isRecurrenceWhenDone()) {
-            return "\u26A0 \u043f\u043e\u0432\u0442\u043e\u0440 \u043f\u043e\u0441\u043b\u0435 \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f \u043d\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044f: " + raw;
+            return label("\u26A0 повтор после выполнения не поддерживается: ", "⚠ repeat after completion unsupported: ") + raw;
         }
         if (task.getLineMetadata().isRecurrenceUnsupported()) {
-            return "\u26A0 \u043f\u043e\u0432\u0442\u043e\u0440 \u043d\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f: " + raw;
+            return label("\u26A0 повтор не используется: ", "⚠ repeat ignored: ") + raw;
         }
         return raw;
     }
@@ -131,16 +135,16 @@ public final class TaskRepeatDisplayFormatter {
             totalMin = Math.max(1L, duration.getSeconds() / 60L);
         }
         if (totalMin < 60L) {
-            return "\u0434\u043e \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f " + totalMin + " \u043c\u0438\u043d.";
+            return label("до выполнения ", "until done ") + totalMin + label(" мин.", " min");
         }
         if (totalMin % 60L == 0L) {
             long h = totalMin / 60L;
             if (h == 1L) {
-                return "\u0434\u043e \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f 1 \u0447";
+                return label("до выполнения 1 ч", "until done 1 h");
             }
-            return "\u0434\u043e \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f " + h + " \u0447";
+            return label("до выполнения ", "until done ") + h + label(" ч", " h");
         }
-        return "\u0434\u043e \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f " + totalMin + " \u043c\u0438\u043d.";
+        return label("до выполнения ", "until done ") + totalMin + label(" мин.", " min");
     }
 
     static String formatShortMappedRule(RepeatRule rule) {
@@ -151,30 +155,30 @@ public final class TaskRepeatDisplayFormatter {
         int n = rule.getAmount();
         if (unit == RepeatRule.Unit.MINUTES) {
             if (n == 1) {
-                return "\u043a\u0430\u0436\u0434\u0443\u044e \u043c\u0438\u043d\u0443\u0442\u0443";
+                return label("каждую минуту", "every minute");
             }
-            return "\u043a\u0430\u0436\u0434\u044b\u0435 " + n + " \u043c\u0438\u043d.";
+            return label("каждые ", "every ") + n + label(" мин.", " min");
         }
         if (unit == RepeatRule.Unit.HOURS) {
             if (n == 1) {
-                return "\u043a\u0430\u0436\u0434\u044b\u0439 \u0447\u0430\u0441";
+                return label("каждый час", "hourly");
             }
-            return "\u043a\u0430\u0436\u0434\u044b\u0435 " + n + " \u0447";
+            return label("каждые ", "every ") + n + label(" ч", " h");
         }
         if (unit == RepeatRule.Unit.DAYS) {
             if (n == 1) {
-                return "\u0435\u0436\u0435\u0434\u043d\u0435\u0432\u043d\u043e";
+                return label("ежедневно", "daily");
             }
-            return "\u043a\u0430\u0436\u0434\u044b\u0435 " + n + " \u0434\u043d.";
+            return label("каждые ", "every ") + n + label(" дн.", " d");
         }
         if (unit == RepeatRule.Unit.WEEKS) {
             return formatShortWeeks(rule);
         }
         if (unit == RepeatRule.Unit.MONTHS) {
             if (n == 1) {
-                return "\u0435\u0436\u0435\u043c\u0435\u0441\u044f\u0447\u043d\u043e";
+                return label("ежемесячно", "monthly");
             }
-            return "\u043a\u0430\u0436\u0434\u044b\u0435 " + n + " \u043c\u0435\u0441.";
+            return label("каждые ", "every ") + n + label(" мес.", " mo");
         }
         return rule.formatForUi();
     }
@@ -183,25 +187,25 @@ public final class TaskRepeatDisplayFormatter {
         int n = rule.getAmount();
         if (!rule.hasDaySelector()) {
             if (n == 1) {
-                return "\u0435\u0436\u0435\u043d\u0435\u043b\u044c\u043d\u043e";
+                return label("еженедельно", "weekly");
             }
-            return "\u043a\u0430\u0436\u0434\u044b\u0435 " + n + " \u043d\u0435\u0434.";
+            return label("каждые ", "every ") + n + label(" нед.", " wk");
         }
         Set<DayOfWeek> days = rule.getDaysOfWeek();
         String weeklyCore = n == 1
-                ? "\u0435\u0436\u0435\u043d\u0435\u043b\u044c\u043d\u043e"
-                : ("\u043a\u0430\u0436\u0434\u044b\u0435 " + n + " \u043d\u0435\u0434.");
+                ? label("еженедельно", "weekly")
+                : (label("каждые ", "every ") + n + label(" нед.", " wk"));
         if (days.equals(weekdays())) {
             if (n == 1) {
-                return "\u043f\u043e \u0431\u0443\u0434\u043d\u044f\u043c";
+                return label("по будням", "weekdays");
             }
-            return weeklyCore + SEP + "\u043f\u043e \u0431\u0443\u0434\u043d\u044f\u043c";
+            return weeklyCore + SEP + label("по будням", "weekdays");
         }
         if (days.equals(EnumSet.of(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY))) {
             if (n == 1) {
-                return "\u043f\u043e \u0432\u044b\u0445\u043e\u0434\u043d\u044b\u043c";
+                return label("по выходным", "weekends");
             }
-            return weeklyCore + SEP + "\u043f\u043e \u0432\u044b\u0445\u043e\u0434\u043d\u044b\u043c";
+            return weeklyCore + SEP + label("по выходным", "weekends");
         }
         if (days.size() == 1) {
             return weeklyCore + SEP + dayShortAbbr(days.iterator().next());
@@ -209,7 +213,7 @@ public final class TaskRepeatDisplayFormatter {
         if (days.size() >= 2 && days.size() <= 3) {
             return weeklyCore + SEP + joinDayShortAbbrs(days);
         }
-        return weeklyCore + SEP + "\u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0435 \u0434\u043d\u0438";
+        return weeklyCore + SEP + label("выбранные дни", "selected days");
     }
 
     private static String joinDayShortAbbrs(Set<DayOfWeek> days) {
@@ -228,20 +232,20 @@ public final class TaskRepeatDisplayFormatter {
     private static String dayShortAbbr(DayOfWeek d) {
         switch (d) {
             case MONDAY:
-                return "\u043f\u043d";
+                return label("пн", "Mo");
             case TUESDAY:
-                return "\u0432\u0442";
+                return label("вт", "Tu");
             case WEDNESDAY:
-                return "\u0441\u0440";
+                return label("ср", "We");
             case THURSDAY:
-                return "\u0447\u0442";
+                return label("чт", "Th");
             case FRIDAY:
-                return "\u043f\u0442";
+                return label("пт", "Fr");
             case SATURDAY:
-                return "\u0441\u0431";
+                return label("сб", "Sa");
             case SUNDAY:
             default:
-                return "\u0432\u0441";
+                return label("вс", "Su");
         }
     }
 
@@ -256,38 +260,38 @@ public final class TaskRepeatDisplayFormatter {
         }
         if (unit == RepeatRule.Unit.DAYS) {
             if (n == 1) {
-                return "\u043a\u0430\u0436\u0434\u044b\u0439 \u0434\u0435\u043d\u044c";
+                return label("каждый день", "every day");
             }
-            return "\u043a\u0430\u0436\u0434\u044b\u0435 " + n + " \u0434\u043d\u044f";
+            return label("каждые ", "every ") + n + label(" дня", " days");
         }
         if (unit == RepeatRule.Unit.WEEKS) {
             if (rule.hasDaySelector()) {
                 Set<DayOfWeek> days = rule.getDaysOfWeek();
                 if (days.equals(weekdays())) {
-                    return "\u043f\u043e \u0431\u0443\u0434\u043d\u044f\u043c";
+                    return label("по будням", "weekdays");
                 }
                 if (days.equals(EnumSet.of(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY))) {
-                    return "\u043f\u043e \u0432\u044b\u0445\u043e\u0434\u043d\u044b\u043c";
+                    return label("по выходным", "weekends");
                 }
                 if (rule.getAmount() == 1 && days.size() == 1) {
                     return weekdayPhraseFull(days.iterator().next());
                 }
-                return "\u043a\u0430\u0436\u0434\u044b\u0435 " + rule.getAmount()
-                        + " \u043d\u0435\u0434. (\u043d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0434\u043d\u0435\u0439)";
+                return label("каждые ", "every ") + rule.getAmount()
+                        + label(" нед. (несколько дней)", " wk (multiple days)");
             }
             if (n == 1) {
-                return "\u043a\u0430\u0436\u0434\u0443\u044e \u043d\u0435\u0434\u0435\u043b\u044e";
+                return label("каждую неделю", "every week");
             }
-            return "\u043a\u0430\u0436\u0434\u044b\u0435 " + n + " \u043d\u0435\u0434\u0435\u043b\u0438";
+            return label("каждые ", "every ") + n + label(" недели", " weeks");
         }
         if (unit == RepeatRule.Unit.MONTHS) {
             if (rule.hasMonthDaySelector()) {
-                return "\u043a\u0430\u0436\u0434\u044b\u0435 " + n + " \u043c\u0435\u0441. (\u0434\u0435\u043d\u044c \u043c\u0435\u0441\u044f\u0446\u0430)";
+                return label("каждые ", "every ") + n + label(" мес. (день месяца)", " mo (day of month)");
             }
             if (n == 1) {
-                return "\u043a\u0430\u0436\u0434\u044b\u0439 \u043c\u0435\u0441\u044f\u0446";
+                return label("каждый месяц", "every month");
             }
-            return "\u043a\u0430\u0436\u0434\u044b\u0435 " + n + " \u043c\u0435\u0441\u044f\u0446\u0430";
+            return label("каждые ", "every ") + n + label(" месяца", " months");
         }
         return rule.formatForUi();
     }
@@ -305,20 +309,20 @@ public final class TaskRepeatDisplayFormatter {
     private static String weekdayPhraseFull(DayOfWeek d) {
         switch (d) {
             case MONDAY:
-                return "\u043a\u0430\u0436\u0434\u044b\u0439 \u043f\u043e\u043d\u0435\u0434\u0435\u043b\u044c\u043d\u0438\u043a";
+                return label("каждый понедельник", "every Monday");
             case TUESDAY:
-                return "\u043a\u0430\u0436\u0434\u044b\u0439 \u0432\u0442\u043e\u0440\u043d\u0438\u043a";
+                return label("каждый вторник", "every Tuesday");
             case WEDNESDAY:
-                return "\u043a\u0430\u0436\u0434\u0443\u044e \u0441\u0440\u0435\u0434\u0443";
+                return label("каждую среду", "every Wednesday");
             case THURSDAY:
-                return "\u043a\u0430\u0436\u0434\u044b\u0439 \u0447\u0435\u0442\u0432\u0435\u0440\u0433";
+                return label("каждый четверг", "every Thursday");
             case FRIDAY:
-                return "\u043a\u0430\u0436\u0434\u0443\u044e \u043f\u044f\u0442\u043d\u0438\u0446\u0443";
+                return label("каждую пятницу", "every Friday");
             case SATURDAY:
-                return "\u043a\u0430\u0436\u0434\u0443\u044e \u0441\u0443\u0431\u0431\u043e\u0442\u0443";
+                return label("каждую субботу", "every Saturday");
             case SUNDAY:
             default:
-                return "\u043a\u0430\u0436\u0434\u043e\u0435 \u0432\u043e\u0441\u043a\u0440\u0435\u0441\u0435\u043d\u044c\u0435";
+                return label("каждое воскресенье", "every Sunday");
         }
     }
 }

@@ -261,4 +261,42 @@ public final class ObsidianTasksCompatibilityTest {
         TaskParseResult r = TaskParser.parseDocument(md, LocalDate.of(2026, 5, 1), "t.md", auto());
         assertEquals("\u0417\u0430\u0434\u0430\u0447\u0430 \u0431\u0435\u0437 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f", r.getTasks().get(0).getTitle());
     }
+
+    @Test public void recurrenceRoundTripWithTrailingTags() {
+        for (String phrase : new String[]{"every 2 weeks on Monday, Wednesday", "every 2 months",
+                "every month on the 31st", "every 3 months on the last day", "every 2 weeks on Monday, Tuesday, Wednesday, Thursday, Friday"}) {
+            String md = "- [ ] Example 📅 2027-01-04 🔁 " + phrase + " #work";
+            TaskParseResult result = TaskParser.parseDocument(md, LocalDate.of(2027, 1, 1), "tasks.md", auto());
+            assertTrue(phrase, result.getErrors().isEmpty());
+            RepeatRule rule = result.getTasks().get(0).getRepeatRule();
+            assertNotNull(phrase, rule);
+            assertEquals(phrase, ObsidianTasksLineAuthoring.repeatUiToObsidianPhrase(rule.formatForUi()));
+        }
+    }
+
+    @Test public void multipleDaysAndLeapMonth() {
+        RepeatRule weekly = ObsidianTasksRecurrenceMapper.mapOrNull("every week on Monday and Wednesday", null);
+        assertEquals(2, weekly.getDaysOfWeek().size());
+        assertEquals(LocalDateTime.of(2027, 1, 6, 9, 0), weekly.nextDueAfter(LocalDateTime.of(2027, 1, 4, 9, 0)));
+        RepeatRule last = ObsidianTasksRecurrenceMapper.mapOrNull("every month on the last day", null);
+        assertEquals(LocalDateTime.of(2028, 2, 29, 9, 0), last.nextDueAfter(LocalDateTime.of(2028, 1, 31, 9, 0)));
+    }
+
+    @Test public void doNotApproximateUnsupportedRules() {
+        for (String phrase : new String[]{"every week on Monday, nonsense", "every week on Monday when done",
+                "every 0 weeks on Mon", "every month on the 32nd", "every month on the last Friday"}) {
+            boolean[] unsupported = {false};
+            assertNull(phrase, ObsidianTasksRecurrenceMapper.mapOrNull(phrase, unsupported));
+            assertTrue(phrase, unsupported[0]);
+        }
+    }
+
+    @Test public void reminderBeforeTagsAndNativeFields() {
+        for (String end : new String[]{" #study", " @tag(study)"}) {
+            TaskParseResult result = TaskParser.parseDocument("- [ ] Report ⏰ 2027-01-03 14:30" + end,
+                    LocalDate.of(2027, 1, 1), "tasks.md", auto());
+            assertTrue(result.getErrors().isEmpty());
+            assertEquals(LocalDateTime.of(2027, 1, 3, 14, 30), result.getTasks().get(0).getReminderAt());
+        }
+    }
 }

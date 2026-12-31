@@ -124,10 +124,19 @@ public final class ObsidianTasksLineAuthoring {
             return null;
         }
         if (rule.getUnit() == RepeatRule.Unit.MONTHS) {
-            if (rule.hasMonthDaySelector()) {
-                return null;
+            String phrase = rule.getAmount() == 1 ? "every month" : "every " + rule.getAmount() + " months";
+            if (rule.getMonthDaySelector() == RepeatRule.MonthDaySelector.LAST_DAY) {
+                return phrase + " on the last day";
             }
-            return rule.getAmount() == 1 ? "every month" : null;
+            Integer day = rule.getDayOfMonth();
+            if (day == null) return phrase;
+            String suffix = "th";
+            if (day < 11 || day > 13) {
+                if (day % 10 == 1) suffix = "st";
+                if (day % 10 == 2) suffix = "nd";
+                if (day % 10 == 3) suffix = "rd";
+            }
+            return phrase + " on the " + day + suffix;
         }
         if (rule.getUnit() == RepeatRule.Unit.DAYS) {
             int a = rule.getAmount();
@@ -139,14 +148,13 @@ public final class ObsidianTasksLineAuthoring {
         if (rule.getUnit() == RepeatRule.Unit.WEEKS) {
             if (rule.hasDaySelector()) {
                 Set<DayOfWeek> days = rule.getDaysOfWeek();
-                if (days.equals(weekdays())) {
-                    return "every weekday";
+                if (rule.getAmount() == 1 && days.equals(weekdays())) return "every weekday";
+                java.util.StringJoiner names = new java.util.StringJoiner(", ");
+                for (DayOfWeek day : DayOfWeek.values()) {
+                    if (days.contains(day)) names.add(englishDayName(day));
                 }
-                if (rule.getAmount() == 1 && days.size() == 1) {
-                    DayOfWeek d = days.iterator().next();
-                    return "every week on " + englishDayName(d);
-                }
-                return null;
+                String prefix = rule.getAmount() == 1 ? "every week" : "every " + rule.getAmount() + " weeks";
+                return prefix + " on " + names;
             }
             int a = rule.getAmount();
             if (a == 1) {

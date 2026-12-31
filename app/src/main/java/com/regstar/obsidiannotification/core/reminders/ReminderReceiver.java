@@ -297,12 +297,12 @@ public final class ReminderReceiver extends BroadcastReceiver {
                 : duration;
         long minutes = safeDuration.toMinutes();
         if (minutes >= 1440L && minutes % 1440L == 0L) {
-            return "+" + (minutes / 1440L) + "д";
+            return "+" + (minutes / 1440L) + ("en".equals(java.util.Locale.getDefault().getLanguage()) ? "d" : "д");
         }
         if (minutes >= 60L && minutes % 60L == 0L) {
-            return "+" + (minutes / 60L) + "ч";
+            return "+" + (minutes / 60L) + ("en".equals(java.util.Locale.getDefault().getLanguage()) ? "h" : "ч");
         }
-        return "+" + minutes + "м";
+        return "+" + minutes + ("en".equals(java.util.Locale.getDefault().getLanguage()) ? "m" : "м");
     }
 
     private PendingIntent createOpenAppIntent(Context context) {

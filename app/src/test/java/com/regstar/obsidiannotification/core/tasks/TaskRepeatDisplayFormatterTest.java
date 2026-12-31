@@ -10,6 +10,24 @@ import java.time.Duration;
 import java.time.LocalDate;
 
 public final class TaskRepeatDisplayFormatterTest {
+    private java.util.Locale previous;
+
+    @org.junit.Before public void setRussian() {
+        previous = java.util.Locale.getDefault();
+        java.util.Locale.setDefault(new java.util.Locale("ru"));
+    }
+
+    @org.junit.After public void restoreLocale() {
+        java.util.Locale.setDefault(previous);
+    }
+
+    @Test public void englishSchedule() {
+        java.util.Locale.setDefault(java.util.Locale.ENGLISH);
+        assertEquals("weekly", TaskRepeatDisplayFormatter.formatShortMappedRule(
+                RepeatRule.interval(1, RepeatRule.Unit.WEEKS)));
+        assertEquals("until done 5 min", TaskRepeatDisplayFormatter.formatShortUntilDonePhrase(Duration.ofMinutes(5)));
+    }
+
     private static TaskFormatSettings auto() {
         return TaskFormatSettings.defaults();
     }
@@ -29,7 +47,7 @@ public final class TaskRepeatDisplayFormatterTest {
     public void short_daysAndWeeksAndMonths() {
         assertEquals("\u0435\u0436\u0435\u0434\u043d\u0435\u0432\u043d\u043e", TaskRepeatDisplayFormatter.formatShortMappedRule(RepeatRule.interval(1, RepeatRule.Unit.DAYS)));
         assertEquals("\u043a\u0430\u0436\u0434\u044b\u0435 2 \u0434\u043d.", TaskRepeatDisplayFormatter.formatShortMappedRule(RepeatRule.interval(2, RepeatRule.Unit.DAYS)));
-        assertEquals("\u0435\u0436\u0435\u043d\u0435\u043b\u044c\u043d\u043e", TaskRepeatDisplayFormatter.formatShortMappedRule(RepeatRule.interval(1, RepeatRule.Unit.WEEKS)));
+        assertEquals("еженедельно", TaskRepeatDisplayFormatter.formatShortMappedRule(RepeatRule.interval(1, RepeatRule.Unit.WEEKS)));
         assertEquals("\u043a\u0430\u0436\u0434\u044b\u0435 3 \u043d\u0435\u0434.", TaskRepeatDisplayFormatter.formatShortMappedRule(RepeatRule.interval(3, RepeatRule.Unit.WEEKS)));
         assertEquals("\u0435\u0436\u0435\u043c\u0435\u0441\u044f\u0447\u043d\u043e", TaskRepeatDisplayFormatter.formatShortMappedRule(RepeatRule.interval(1, RepeatRule.Unit.MONTHS)));
         assertEquals("\u043a\u0430\u0436\u0434\u044b\u0435 2 \u043c\u0435\u0441.", TaskRepeatDisplayFormatter.formatShortMappedRule(RepeatRule.interval(2, RepeatRule.Unit.MONTHS)));
@@ -52,9 +70,9 @@ public final class TaskRepeatDisplayFormatterTest {
 
     @Test
     public void short_weeklyMondayAndThreeDays() {
-        assertEquals("\u0435\u0436\u0435\u043d\u0435\u043b\u044c\u043d\u043e \u00b7 \u043f\u043d", TaskRepeatDisplayFormatter.formatShortMappedRule(
+        assertEquals("еженедельно \u00b7 \u043f\u043d", TaskRepeatDisplayFormatter.formatShortMappedRule(
                 RepeatRule.weekly(1, RepeatRule.parseDaysValue("mon"))));
-        assertEquals("\u0435\u0436\u0435\u043d\u0435\u043b\u044c\u043d\u043e \u00b7 \u043f\u043d, \u0441\u0440, \u043f\u0442", TaskRepeatDisplayFormatter.formatShortMappedRule(
+        assertEquals("еженедельно \u00b7 \u043f\u043d, \u0441\u0440, \u043f\u0442", TaskRepeatDisplayFormatter.formatShortMappedRule(
                 RepeatRule.weekly(1, RepeatRule.parseDaysValue("mon,wed,fri"))));
     }
 
@@ -85,7 +103,7 @@ public final class TaskRepeatDisplayFormatterTest {
     @Test
     public void short_card_weeklyDaysAndUntilDone() {
         String md = "- [ ] T @due(2026-05-01 08:00) @repeat(1w) @days(mon,wed,fri) @repeatUntilDone(5m)\n";
-        assertEquals("\u0435\u0436\u0435\u043d\u0435\u043b\u044c\u043d\u043e \u00b7 \u043f\u043d, \u0441\u0440, \u043f\u0442 \u00b7 \u0434\u043e \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f 5 \u043c\u0438\u043d.",
+        assertEquals("еженедельно \u00b7 \u043f\u043d, \u0441\u0440, \u043f\u0442 \u00b7 \u0434\u043e \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f 5 \u043c\u0438\u043d.",
                 TaskRepeatDisplayFormatter.formatShortCardLine(parse(md)));
     }
 
@@ -98,7 +116,7 @@ public final class TaskRepeatDisplayFormatterTest {
     @Test
     public void mapped_monday_shortCore() {
         String md = "- [ ] B \uD83D\uDD01 every week on Monday \uD83D\uDCC5 2026-05-13";
-        assertEquals("\u0435\u0436\u0435\u043d\u0435\u043b\u044c\u043d\u043e \u00b7 \u043f\u043d", TaskRepeatDisplayFormatter.formatShortRepeatCore(parse(md)));
+        assertEquals("еженедельно \u00b7 \u043f\u043d", TaskRepeatDisplayFormatter.formatShortRepeatCore(parse(md)));
     }
 
     @Test

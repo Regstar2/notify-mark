@@ -1,0 +1,13 @@
+<resources>
+  <string name="reminder_action_remind_at">Time</string>
+  <string name="reminder_remind_at_title">Reminder</string>
+  <string name="remind_at_time_only">Choose time</string>
+  <string name="remind_at_date_time">Choose date and time</string>
+  <string name="remind_at_past_error">Choose a future time</string>
+  <string name="reminder_title_fallback">Untitled task</string>
+  <string name="reminder_due_at">Due: %1$s</string>
+  <string name="reminder_snooze_label_error">Could not determine snooze label</string>
+  <string name="reminder_repeat_lookup_error">Could not check task before repeating</string>
+  <string name="test_notification_title">Test reminder</string>
+  <string name="test_notification_text">If you see and hear this, the notification channel works.</string>
+</resources>

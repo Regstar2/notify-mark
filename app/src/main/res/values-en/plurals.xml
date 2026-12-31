@@ -1,0 +1,18 @@
+<resources>
+  <plurals name="task_count_word">
+    <item quantity="one">task</item>
+    <item quantity="other">tasks</item>
+  </plurals>
+  <plurals name="source_count_label">
+    <item quantity="one">%d source</item>
+    <item quantity="other">%d sources</item>
+  </plurals>
+  <plurals name="external_source_count_label">
+    <item quantity="one">%d external source</item>
+    <item quantity="other">%d external sources</item>
+  </plurals>
+  <plurals name="markdown_file_count_label">
+    <item quantity="one">%d Markdown file</item>
+    <item quantity="other">%d Markdown files</item>
+  </plurals>
+</resources>

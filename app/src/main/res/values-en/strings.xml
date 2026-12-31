@@ -1,0 +1,7 @@
+<resources>
+  <string name="app_name">NotifyMark</string>
+  <string name="choose_note">Choose note</string>
+  <string name="refresh_note">Refresh</string>
+  <string name="reminder_channel_name">Persistent task reminders</string>
+  <string name="reminder_channel_description">Recurring local reminders from Markdown tasks.</string>
+</resources>

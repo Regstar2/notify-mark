@@ -1,0 +1,25 @@
+<resources>
+  <string name="edit_repeat_title">Repeat</string>
+  <string name="edit_repeat_helper">Examples: 15m, 2h, 1d, 2w, 1mo. Select Week to choose specific days.</string>
+  <string name="edit_weekday_mon">Mo</string>
+  <string name="edit_weekday_tue">Tu</string>
+  <string name="edit_weekday_wed">We</string>
+  <string name="edit_weekday_thu">Th</string>
+  <string name="edit_weekday_fri">Fr</string>
+  <string name="edit_weekday_sat">Sa</string>
+  <string name="edit_weekday_sun">Su</string>
+  <string name="edit_repeat_mode_none">None</string>
+  <string name="edit_repeat_mode_interval">Interval</string>
+  <string name="edit_repeat_mode_weekly">Week</string>
+  <string name="edit_repeat_mode_monthly">Month</string>
+  <string name="edit_repeat_mode_custom">Text</string>
+  <string name="edit_repeat_none">Does not repeat</string>
+  <string name="edit_repeat_interval_label">Interval</string>
+  <string name="edit_repeat_week_suffix">wk</string>
+  <string name="edit_repeat_month_suffix">mo</string>
+  <string name="edit_repeat_month_mode_same_day">As due</string>
+  <string name="edit_repeat_month_mode_fixed_day">Day</string>
+  <string name="edit_repeat_month_mode_last_day">Last</string>
+  <string name="edit_repeat_month_day">Day of month</string>
+  <string name="edit_repeat_custom_rule">Custom rule</string>
+</resources>

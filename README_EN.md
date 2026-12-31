@@ -6,7 +6,7 @@
 
 Turn Markdown tasks into local Android reminders. NotifyMark reads your notes, sends notifications and saves changes back to the original file.
 
-[Download APK · v0.11.0-beta.1](https://github.com/Regstar2/notify-mark/releases/download/v0.11.0-beta.1/NotifyMark-v0.11.0-beta.1.apk)
+[Download APK · v0.12.0-beta.1](https://github.com/Regstar2/notify-mark/releases/download/v0.12.0-beta.1/NotifyMark-v0.12.0-beta.1.apk)
 
 [![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-247E78?style=for-the-badge&logo=android&logoColor=white)](#requirements)
 
@@ -35,20 +35,22 @@ Select a screenshot to view it at full resolution.
 | [![Active tasks and due dates, light theme](docs/assets/screenshots/tasks.png)](docs/assets/screenshots/tasks.png) | [![Monthly calendar, light theme](docs/assets/screenshots/calendar.png)](docs/assets/screenshots/calendar.png) | [![Setting a weekly reminder, light theme](docs/assets/screenshots/editor.png)](docs/assets/screenshots/editor.png) |
 | [![Active tasks and due dates, dark theme](docs/assets/screenshots/tasks-dark.png)](docs/assets/screenshots/tasks-dark.png) | [![Weekly schedule, dark theme](docs/assets/screenshots/week-dark.png)](docs/assets/screenshots/week-dark.png) | [![Setting a weekly reminder, dark theme](docs/assets/screenshots/editor-dark.png)](docs/assets/screenshots/editor-dark.png) |
 
-*NotifyMark v0.11.0-beta.1 on Android 10 with sample Markdown tasks. The app interface is in Russian.*
+*NotifyMark v0.11.0-beta.1 on Android 10 with sample Markdown tasks. These screenshots show the Russian interface.*
 
 ## Project status
 
 | Area | Status |
 |---|---|
 | Main Android client | **Beta** |
-| Current version | [v0.11.0-beta.1](https://github.com/Regstar2/notify-mark/releases/tag/v0.11.0-beta.1) |
+| Current version | [v0.12.0-beta.1](https://github.com/Regstar2/notify-mark/releases/tag/v0.12.0-beta.1) |
 | Native NotifyMark format | Implemented |
 | Obsidian Tasks compatibility | Partial, with documented limitations |
 | Release pipeline | Signed APK, security audit, signature verification, and SHA-256 are automated |
-| UI language | Russian; English UI localization is not part of this beta |
+| UI languages | Russian and English, selected through Android settings. |
 
 Back up important notes before connecting them. This beta writes changes directly to your files.
+
+[UI audit](docs/ui-audit-0.12.md)
 
 ## Features
 
@@ -74,7 +76,7 @@ adb install -r ".\app\build\outputs\apk\debug\app-debug.apk"
 
 After launch, use app-owned storage or connect a Markdown file/folder and grant the required Android permissions.
 
-For normal installation, use the signed APK from [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.11.0-beta.1), not a debug build.
+For normal installation, use the signed APK from [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.12.0-beta.1), not a debug build.
 
 ## Requirements
 
@@ -89,10 +91,10 @@ Building from source requires JDK 17 and Android SDK 35.
 
 ### Public beta
 
-To install the published `v0.11.0-beta.1`:
+To install the published `v0.12.0-beta.1`:
 
-1. Open [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.11.0-beta.1).
-2. Download `NotifyMark-v0.11.0-beta.1.apk` and `NotifyMark-v0.11.0-beta.1.apk.sha256`.
+1. Open [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.12.0-beta.1).
+2. Download `NotifyMark-v0.12.0-beta.1.apk` and `NotifyMark-v0.12.0-beta.1.apk.sha256`.
 3. Verify the APK SHA-256 against the published checksum file.
 4. Allow APK installation from the selected source if Android requests it.
 5. Install the APK and open NotifyMark.
@@ -100,8 +102,8 @@ To install the published `v0.11.0-beta.1`:
 PowerShell checksum verification:
 
 ```powershell
-$Expected = ((Get-Content ".\NotifyMark-v0.11.0-beta.1.apk.sha256" -Raw).Trim() -split "\s+")[0]
-$Actual = (Get-FileHash ".\NotifyMark-v0.11.0-beta.1.apk" -Algorithm SHA256).Hash
+$Expected = ((Get-Content ".\NotifyMark-v0.12.0-beta.1.apk.sha256" -Raw).Trim() -split "\s+")[0]
+$Actual = (Get-FileHash ".\NotifyMark-v0.12.0-beta.1.apk" -Algorithm SHA256).Hash
 $Actual.ToLowerInvariant() -eq $Expected.ToLowerInvariant()
 ```
 
@@ -136,6 +138,16 @@ Native NotifyMark syntax:
 Implemented metadata includes `@due(...)`, `@repeat(...)`, `@repeatUntilDone(...)`, `@grace(...)`, `@snooze(...)`, `@group(...)`, `@priority(...)`, `@tag(...)`, `#tags`, and the legacy `@YYYY-MM-DD` form.
 
 Obsidian Tasks support is limited to a subset of emoji metadata. Exact behavior is documented in [v0.10.0 compatibility notes](docs/versions/v0.10.0-obsidian-tasks-plugin-compatibility.md).
+
+### Obsidian Tasks recurrence
+
+Examples for multiple weekdays, month intervals and month-end reminders.
+
+~~~md
+- [ ] Training 🔁 every week on Monday, Wednesday 📅 2027-01-04
+- [ ] Review 🔁 every 2 months on the 15th 📅 2027-01-15
+- [ ] Report 🔁 every month on the last day 📅 2027-01-31
+~~~
 
 ## Privacy
 
@@ -196,7 +208,7 @@ The script builds the debug APK, runs unit tests, and executes the security audi
 | Notification system | [docs/notification-system.md](docs/notification-system.md) |
 | Obsidian Tasks compatibility | [docs/versions/v0.10.0-obsidian-tasks-plugin-compatibility.md](docs/versions/v0.10.0-obsidian-tasks-plugin-compatibility.md) |
 | APK signing and publishing | [docs/release-signing.md](docs/release-signing.md) |
-| `v0.11.0-beta.1` release notes | [docs/releases/v0.11.0-beta.1_EN.md](docs/releases/v0.11.0-beta.1_EN.md) |
+| `v0.12.0-beta.1` release notes | [docs/releases/v0.12.0-beta.1_EN.md](docs/releases/v0.12.0-beta.1_EN.md) |
 | Change history | [CHANGELOG.md](CHANGELOG.md) |
 | Roadmap | [docs/roadmap.md](docs/roadmap.md) |
 
@@ -219,7 +231,6 @@ Do not attach private notes in full. Remove personal data and unrelated Markdown
 - external-file behavior depends on SAF and the selected document provider;
 - reminder timing depends on Android permissions and background restrictions;
 - `applicationId` remains `com.regstar.obsidiannotification` to preserve Android application identity;
-- the app UI in `v0.11.0-beta.1` is Russian-only; the English README and release notes do not imply an English-localized UI.
 
 ## License
 

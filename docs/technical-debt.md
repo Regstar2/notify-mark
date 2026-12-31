@@ -11,7 +11,7 @@
 
 **Where:** `app/src/main/java/com/regstar/obsidiannotification/ui/MainActivity.java`, `app/src/main/java/com/regstar/obsidiannotification/ui/TaskEditActivity.java`, `app/src/main/java/com/regstar/obsidiannotification/ui/SettingsActivity.java`  
 **Problem:** Activity classes still own a lot of rendering and orchestration logic directly.  
-**Why not fixed now:** The goal of this step was structure, branding, and documentation without behavior changes.  
+**Progress in 0.12:** ScreenViews, DashboardViews, TaskEditorViews and SettingsViews now handle view construction. The activities still own state, navigation and storage operations.
 **What to do later:** Extract screen-specific helpers or controllers in small safe steps, backed by more tests.
 
 ### Broad wildcard imports after package split

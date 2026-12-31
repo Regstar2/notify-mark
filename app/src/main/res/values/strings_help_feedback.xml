@@ -40,16 +40,16 @@
 
     <string name="feedback_title">Обратная связь</string>
     <string name="feedback_back">Назад</string>
-    <string name="feedback_intro">Если вы нашли ошибку, хотите предложить улучшение или сообщить о проблеме, здесь можно выбрать удобный способ связи. Сейчас доступен временный email, а GitHub Issues будут подключены позже.</string>
+    <string name="feedback_intro">Сообщите об ошибке или предложите улучшение через GitHub Issues.</string>
     <string name="feedback_email_title">Написать на email</string>
-    <string name="feedback_email_subtitle">Временный канал обратной связи</string>
+    <string name="feedback_email_subtitle">Электронная почта</string>
     <string name="feedback_github_issues_title">Открыть GitHub Issues</string>
-    <string name="feedback_github_issues_subtitle">Будет доступно после открытия репозитория</string>
+    <string name="feedback_github_issues_subtitle">Посмотреть открытые обращения</string>
     <string name="feedback_bug_title">Сообщить об ошибке</string>
-    <string name="feedback_bug_subtitle">Через GitHub Issues позже</string>
+    <string name="feedback_bug_subtitle">Описать проблему на GitHub</string>
     <string name="feedback_feature_title">Предложить идею</string>
-    <string name="feedback_feature_subtitle">Через GitHub Issues позже</string>
-    <string name="feedback_channel_unavailable">Скоро будет доступно</string>
+    <string name="feedback_feature_subtitle">Предложить улучшение на GitHub</string>
+    <string name="feedback_channel_unavailable">Недоступно</string>
     <string name="feedback_github_not_ready">GitHub Issues будут доступны после открытия репозитория</string>
     <string name="feedback_open_link_failed">Не удалось открыть ссылку</string>
     <string name="feedback_no_email_app">Не найдено приложение для отправки email</string>

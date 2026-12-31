@@ -70,6 +70,7 @@ import java.util.regex.Pattern;
  * instead of maintaining a separate "form only" task format.</p>
  */
 public final class TaskEditActivity extends ThemedActivity {
+    private final TaskEditorViews screenViews = new TaskEditorViews(this);
     public static final String EXTRA_TASK_KEY = "task_key";
     public static final String EXTRA_DUE_DATE = "due_date";
 
@@ -230,11 +231,11 @@ public final class TaskEditActivity extends ThemedActivity {
         sheetContainer = new LinearLayout(this);
         sheetContainer.setOrientation(LinearLayout.VERTICAL);
         sheetContainer.setClickable(true);
-        sheetContainer.setBackground(createSheetBackground());
+        sheetContainer.setBackground(screenViews.createSheetBackground());
         sheetContainer.setPadding(dp(12), dp(8), dp(12), dp(8));
 
         View handle = new View(this);
-        handle.setBackground(createRoundedBackground(getColor(R.color.card_stroke), 0, 99));
+        handle.setBackground(screenViews.createRoundedBackground(getColor(R.color.card_stroke), 0, 99));
         LinearLayout.LayoutParams handleParams = new LinearLayout.LayoutParams(dp(44), dp(4));
         handleParams.gravity = Gravity.CENTER_HORIZONTAL;
         handleParams.setMargins(0, 0, 0, dp(4));
@@ -249,10 +250,10 @@ public final class TaskEditActivity extends ThemedActivity {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(0, 0, 0, dp(18));
 
-        statusText = createText("", 13, R.color.error_text, false);
+        statusText = screenViews.createText("", 13, R.color.error_text, false);
         statusText.setPadding(dp(2), 0, dp(2), dp(6));
         statusText.setVisibility(View.GONE);
-        content.addView(statusText, fullWidth());
+        content.addView(statusText, screenViews.fullWidth());
         content.addView(createBasicSection(), fullWidthWithBottomMargin(dp(8)));
         content.addView(createSubtasksSection(), fullWidthWithBottomMargin(dp(8)));
         content.addView(createExtraSection(), fullWidthWithBottomMargin(dp(8)));
@@ -288,13 +289,13 @@ public final class TaskEditActivity extends ThemedActivity {
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setPadding(0, 0, 0, dp(2));
 
-        ImageButton close = createIconButton(R.drawable.ic_close, getString(R.string.common_close));
+        ImageButton close = screenViews.createIconButton(R.drawable.ic_close, getString(R.string.common_close));
         close.setOnClickListener(view -> requestClose());
         header.addView(close, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView title = createText(
+        TextView title = screenViews.createText(
                 task == null
                         ? getString(R.string.task_edit_title_new)
                         : getString(R.string.task_edit_title_edit),
@@ -304,8 +305,8 @@ public final class TaskEditActivity extends ThemedActivity {
         );
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
-        texts.addView(title, fullWidth());
-        TextView subtitle = createText(sourceLabel(), 12, R.color.text_secondary, false);
+        texts.addView(title, screenViews.fullWidth());
+        TextView subtitle = screenViews.createText(sourceLabel(), 12, R.color.text_secondary, false);
         subtitle.setSingleLine(true);
         subtitle.setEllipsize(TextUtils.TruncateAt.END);
         texts.addView(subtitle, fullWidthWithTopMargin(dp(1)));
@@ -318,7 +319,7 @@ public final class TaskEditActivity extends ThemedActivity {
         textParams.setMargins(dp(10), 0, dp(8), 0);
         header.addView(texts, textParams);
 
-        saveButton = createPrimaryIconButton(R.drawable.ic_check, getString(R.string.common_save));
+        saveButton = screenViews.createPrimaryIconButton(R.drawable.ic_check, getString(R.string.common_save));
         saveButton.setOnClickListener(view -> saveTask());
         header.addView(saveButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
         return header;
@@ -412,7 +413,7 @@ public final class TaskEditActivity extends ThemedActivity {
                 getString(R.string.task_edit_overdue_grace_label),
                 overdueGraceInput
         );
-        card.addView(overdueGraceRow, fullWidth());
+        card.addView(overdueGraceRow, screenViews.fullWidth());
 
         taskEditAutoSkipEnabledInput = new CheckBox(this);
         taskEditAutoSkipEnabledInput.setText(getString(R.string.settings_auto_skip_enabled));
@@ -441,7 +442,7 @@ public final class TaskEditActivity extends ThemedActivity {
                 fullWidthWithBottomMargin(dp(4))
         );
 
-        card.addView(taskEditAutoSkipDetails, fullWidth());
+        card.addView(taskEditAutoSkipDetails, screenViews.fullWidth());
 
         updateTaskEditAutoSkipUi();
 
@@ -450,7 +451,7 @@ public final class TaskEditActivity extends ThemedActivity {
         return card;
     }
     private LinearLayout createExtraSection() {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
@@ -461,15 +462,15 @@ public final class TaskEditActivity extends ThemedActivity {
         });
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        texts.addView(createText(getString(R.string.task_edit_section_extra), 15, R.color.text_primary, true), fullWidth());
-        extraSummaryText = createText("", 12, R.color.text_secondary, false);
+        texts.addView(screenViews.createText(getString(R.string.task_edit_section_extra), 15, R.color.text_primary, true), screenViews.fullWidth());
+        extraSummaryText = screenViews.createText("", 12, R.color.text_secondary, false);
         texts.addView(extraSummaryText, fullWidthWithTopMargin(dp(2)));
         header.addView(texts, new LinearLayout.LayoutParams(
                 0,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 1
         ));
-        extraChevron = createText("", 18, R.color.text_secondary, true);
+        extraChevron = screenViews.createText("", 18, R.color.text_secondary, true);
         extraChevron.setGravity(Gravity.CENTER);
         header.addView(extraChevron, new LinearLayout.LayoutParams(dp(28), dp(28)));
         card.addView(header, fullWidthWithBottomMargin(dp(8)));
@@ -488,7 +489,7 @@ public final class TaskEditActivity extends ThemedActivity {
                 createGroupSuggestionChipRow(groupSuggestions),
                 fullWidthWithBottomMargin(dp(8))
         );
-        extraContent.addView(createLabel(getString(R.string.task_edit_field_priority)), fullWidthWithBottomMargin(dp(4)));
+        extraContent.addView(screenViews.createLabel(getString(R.string.task_edit_field_priority)), fullWidthWithBottomMargin(dp(4)));
         LinearLayout priorityRow = new LinearLayout(this);
         priorityRow.setOrientation(LinearLayout.HORIZONTAL);
         rebuildPriorityRow(priorityRow);
@@ -510,13 +511,13 @@ public final class TaskEditActivity extends ThemedActivity {
         checkboxTaskInput.setTextColor(getColor(R.color.text_secondary));
         checkboxTaskInput.setChecked(task == null || isCheckboxTask(task.getRawLine()));
         checkboxTaskInput.setOnCheckedChangeListener((button, checked) -> updatePreview());
-        extraContent.addView(checkboxTaskInput, fullWidth());
-        card.addView(extraContent, fullWidth());
+        extraContent.addView(checkboxTaskInput, screenViews.fullWidth());
+        card.addView(extraContent, screenViews.fullWidth());
         updateExtraSection();
         return card;
     }
     private LinearLayout createSubtasksSection() {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
 
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
@@ -524,8 +525,8 @@ public final class TaskEditActivity extends ThemedActivity {
 
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        texts.addView(createText(getString(R.string.task_edit_section_subtasks), 15, R.color.text_primary, true), fullWidth());
-        subtaskSummaryText = createText("", 12, R.color.text_secondary, false);
+        texts.addView(screenViews.createText(getString(R.string.task_edit_section_subtasks), 15, R.color.text_primary, true), screenViews.fullWidth());
+        subtaskSummaryText = screenViews.createText("", 12, R.color.text_secondary, false);
         texts.addView(subtaskSummaryText, fullWidthWithTopMargin(dp(2)));
         header.addView(texts, new LinearLayout.LayoutParams(
                 0,
@@ -533,7 +534,7 @@ public final class TaskEditActivity extends ThemedActivity {
                 1
         ));
 
-        Button add = createPrimaryButton("+");
+        Button add = screenViews.createPrimaryButton("+");
         add.setTextSize(22);
         add.setGravity(Gravity.CENTER);
         add.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -547,13 +548,13 @@ public final class TaskEditActivity extends ThemedActivity {
 
         subtaskList = new LinearLayout(this);
         subtaskList.setOrientation(LinearLayout.VERTICAL);
-        card.addView(subtaskList, fullWidth());
+        card.addView(subtaskList, screenViews.fullWidth());
         renderSubtasks();
         return card;
     }
 
     private LinearLayout createPreviewSection() {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setOnClickListener(view -> {
             previewExpanded = !previewExpanded;
             updatePreview();
@@ -562,21 +563,21 @@ public final class TaskEditActivity extends ThemedActivity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView previewTitle = createText(getString(R.string.task_edit_section_preview), 14, R.color.text_primary, true);
+        TextView previewTitle = screenViews.createText(getString(R.string.task_edit_section_preview), 14, R.color.text_primary, true);
         row.addView(previewTitle, new LinearLayout.LayoutParams(
                 0,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 1
         ));
-        previewChevron = createText("", 18, R.color.text_secondary, true);
+        previewChevron = screenViews.createText("", 18, R.color.text_secondary, true);
         previewChevron.setGravity(Gravity.CENTER);
         row.addView(previewChevron, new LinearLayout.LayoutParams(dp(28), dp(28)));
-        card.addView(row, fullWidth());
+        card.addView(row, screenViews.fullWidth());
 
         HorizontalScrollView previewScroll = new HorizontalScrollView(this);
         previewScroll.setFillViewport(true);
         previewScroll.setHorizontalScrollBarEnabled(true);
-        previewText = createText("", 13, R.color.text_primary, false);
+        previewText = screenViews.createText("", 13, R.color.text_primary, false);
         previewText.setTypeface(Typeface.MONOSPACE);
         previewText.setSingleLine(true);
         previewText.setHorizontallyScrolling(true);
@@ -589,7 +590,7 @@ public final class TaskEditActivity extends ThemedActivity {
                         ViewGroup.LayoutParams.WRAP_CONTENT
                 )
         );
-        card.addView(previewScroll, fullWidth());
+        card.addView(previewScroll, screenViews.fullWidth());
         return card;
     }
 
@@ -894,7 +895,7 @@ public final class TaskEditActivity extends ThemedActivity {
                 getString(R.string.task_edit_section_danger),
                 getString(R.string.task_edit_section_danger_body)
         );
-        Button delete = createSecondaryButton(getString(R.string.task_edit_delete_task));
+        Button delete = screenViews.createSecondaryButton(getString(R.string.task_edit_delete_task));
         delete.setTextColor(getColor(R.color.error_text));
         delete.setOnClickListener(view -> confirmDelete());
         card.addView(delete, new LinearLayout.LayoutParams(
@@ -905,12 +906,12 @@ public final class TaskEditActivity extends ThemedActivity {
     }
 
     private LinearLayout createSectionCard(String title, String subtitle) {
-        LinearLayout card = createCardContainer();
-        card.addView(createText(title, 15, R.color.text_primary, true), fullWidth());
+        LinearLayout card = screenViews.createCardContainer();
+        card.addView(screenViews.createText(title, 15, R.color.text_primary, true), screenViews.fullWidth());
         if (subtitle != null && !subtitle.trim().isEmpty()) {
-            TextView subtitleView = createText(subtitle, 12, R.color.text_secondary, false);
+            TextView subtitleView = screenViews.createText(subtitle, 12, R.color.text_secondary, false);
             subtitleView.setPadding(0, dp(2), 0, dp(8));
-            card.addView(subtitleView, fullWidth());
+            card.addView(subtitleView, screenViews.fullWidth());
         }
         return card;
     }
@@ -918,10 +919,10 @@ public final class TaskEditActivity extends ThemedActivity {
     private LinearLayout createInputBlock(String label, EditText input) {
         LinearLayout block = new LinearLayout(this);
         block.setOrientation(LinearLayout.VERTICAL);
-        block.addView(createLabel(label), fullWidthWithBottomMargin(dp(3)));
+        block.addView(screenViews.createLabel(label), fullWidthWithBottomMargin(dp(3)));
         int inputHeight = input != null && input.getMinLines() > 1
                 ? ViewGroup.LayoutParams.WRAP_CONTENT
-                : dp(44);
+                : dp(48);
         block.addView(input, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 inputHeight
@@ -932,7 +933,7 @@ public final class TaskEditActivity extends ThemedActivity {
     private LinearLayout createInputBlockWithSuffix(String label, EditText input, String suffix) {
         LinearLayout block = new LinearLayout(this);
         block.setOrientation(LinearLayout.VERTICAL);
-        block.addView(createLabel(label), fullWidthWithBottomMargin(dp(3)));
+        block.addView(screenViews.createLabel(label), fullWidthWithBottomMargin(dp(3)));
 
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -940,15 +941,15 @@ public final class TaskEditActivity extends ThemedActivity {
 
         LinearLayout.LayoutParams inputParams = new LinearLayout.LayoutParams(
                 0,
-                dp(44),
+                dp(48),
                 1
         );
         row.addView(input, inputParams);
 
-        TextView suffixView = createText(suffix, 13, R.color.text_tertiary, true);
+        TextView suffixView = screenViews.createText(suffix, 13, R.color.text_tertiary, true);
         suffixView.setGravity(Gravity.CENTER);
         suffixView.setPadding(dp(12), 0, dp(12), 0);
-        suffixView.setBackground(createRoundedBackground(
+        suffixView.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.background),
                 getColor(R.color.card_stroke),
                 8
@@ -960,16 +961,12 @@ public final class TaskEditActivity extends ThemedActivity {
         suffixParams.setMargins(dp(8), 0, 0, 0);
         row.addView(suffixView, suffixParams);
 
-        block.addView(row, fullWidth());
+        block.addView(row, screenViews.fullWidth());
         return block;
     }
 
-    private TextView createLabel(String text) {
-        return createText(text, 12, R.color.text_secondary, false);
-    }
-
     private void addSmallValueButton(LinearLayout row, String label, String value, int leftMargin) {
-        Button button = createSegmentButton(label, value.equals(valueOf(repeatInput)));
+        Button button = screenViews.createSegmentButton(label, value.equals(valueOf(repeatInput)));
         button.setOnClickListener(view -> {
             repeatInput.setText(value);
             updatePreview();
@@ -978,7 +975,7 @@ public final class TaskEditActivity extends ThemedActivity {
     }
 
     private void addPriorityButton(LinearLayout row, String label, TaskPriority priority, int leftMargin) {
-        Button button = createSegmentButton(label, selectedPriority == priority);
+        Button button = screenViews.createSegmentButton(label, selectedPriority == priority);
         button.setOnClickListener(view -> {
             selectedPriority = priority == null ? TaskPriority.NONE : priority;
             rebuildPriorityRow(row);
@@ -998,7 +995,7 @@ public final class TaskEditActivity extends ThemedActivity {
     private void addCompactButton(LinearLayout row, Button button, int leftMargin) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 0,
-                dp(36),
+                dp(48),
                 1
         );
         params.setMargins(leftMargin, 0, 0, 0);
@@ -1085,7 +1082,7 @@ public final class TaskEditActivity extends ThemedActivity {
         private LinearLayout createView() {
             LinearLayout block = new LinearLayout(TaskEditActivity.this);
             block.setOrientation(LinearLayout.VERTICAL);
-            block.addView(createLabel(getString(R.string.edit_repeat_title)), fullWidthWithBottomMargin(dp(3)));
+            block.addView(screenViews.createLabel(getString(R.string.edit_repeat_title)), fullWidthWithBottomMargin(dp(3)));
 
             modeRow = new LinearLayout(TaskEditActivity.this);
             modeRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -1093,7 +1090,7 @@ public final class TaskEditActivity extends ThemedActivity {
 
             contentContainer = new LinearLayout(TaskEditActivity.this);
             contentContainer.setOrientation(LinearLayout.VERTICAL);
-            block.addView(contentContainer, fullWidth());
+            block.addView(contentContainer, screenViews.fullWidth());
 
             rebuildModeRow();
             rebuildContent();
@@ -1153,7 +1150,7 @@ public final class TaskEditActivity extends ThemedActivity {
         }
 
         private Button createModeButton(String text, RepeatEditorMode targetMode) {
-            Button button = createSegmentButton(text, mode == targetMode);
+            Button button = screenViews.createSegmentButton(text, mode == targetMode);
             button.setOnClickListener(view -> selectMode(targetMode));
             return button;
         }
@@ -1188,8 +1185,8 @@ public final class TaskEditActivity extends ThemedActivity {
             switch (mode) {
                 case NONE:
                     contentContainer.addView(
-                            createText(getString(R.string.edit_repeat_none), 12, R.color.text_secondary, false),
-                            fullWidth()
+                            screenViews.createText(getString(R.string.edit_repeat_none), 12, R.color.text_secondary, false),
+                            screenViews.fullWidth()
                     );
                     break;
                 case INTERVAL:
@@ -1226,11 +1223,11 @@ public final class TaskEditActivity extends ThemedActivity {
             addCompactButton(unitsRow, createIntervalUnitButton("d", RepeatRule.Unit.DAYS), dp(6));
             addCompactButton(unitsRow, createIntervalUnitButton("w", RepeatRule.Unit.WEEKS), dp(6));
             addCompactButton(unitsRow, createIntervalUnitButton("mo", RepeatRule.Unit.MONTHS), dp(6));
-            contentContainer.addView(unitsRow, fullWidth());
+            contentContainer.addView(unitsRow, screenViews.fullWidth());
         }
 
         private Button createIntervalUnitButton(String label, RepeatRule.Unit unit) {
-            Button button = createSegmentButton(label, intervalUnit == unit);
+            Button button = screenViews.createSegmentButton(label, intervalUnit == unit);
             button.setOnClickListener(view -> {
                 intervalUnit = unit;
                 pushValue();
@@ -1271,11 +1268,11 @@ public final class TaskEditActivity extends ThemedActivity {
             addCompactButton(secondRow, createWeekdayButton(DayOfWeek.FRIDAY), 0);
             addCompactButton(secondRow, createWeekdayButton(DayOfWeek.SATURDAY), dp(6));
             addCompactButton(secondRow, createWeekdayButton(DayOfWeek.SUNDAY), dp(6));
-            contentContainer.addView(secondRow, fullWidth());
+            contentContainer.addView(secondRow, screenViews.fullWidth());
         }
 
         private Button createWeekdayButton(DayOfWeek dayOfWeek) {
-            Button button = createSegmentButton(dayLabel(dayOfWeek), weeklyDays.contains(dayOfWeek));
+            Button button = screenViews.createSegmentButton(dayLabel(dayOfWeek), weeklyDays.contains(dayOfWeek));
             button.setOnClickListener(view -> {
                 if (weeklyDays.contains(dayOfWeek)) {
                     if (weeklyDays.size() == 1) {
@@ -1321,13 +1318,13 @@ public final class TaskEditActivity extends ThemedActivity {
                 }));
                 contentContainer.addView(
                         createInputBlock(getString(R.string.edit_repeat_month_day), monthlyDayInput),
-                        fullWidth()
+                        screenViews.fullWidth()
                     );
             }
         }
 
         private Button createMonthModeButton(String label, MonthRepeatMode targetMode) {
-            Button button = createSegmentButton(label, monthMode == targetMode);
+            Button button = screenViews.createSegmentButton(label, monthMode == targetMode);
             button.setOnClickListener(view -> {
                 monthMode = targetMode;
                 if (monthMode == MonthRepeatMode.FIXED_DAY
@@ -1349,7 +1346,7 @@ public final class TaskEditActivity extends ThemedActivity {
             }));
             contentContainer.addView(
                     createInputBlock(getString(R.string.edit_repeat_custom_rule), customInput),
-                    fullWidth()
+                    screenViews.fullWidth()
             );
         }
 
@@ -1459,14 +1456,14 @@ public final class TaskEditActivity extends ThemedActivity {
             empty.setGravity(Gravity.CENTER_HORIZONTAL);
             empty.setPadding(dp(8), dp(10), dp(8), dp(4));
 
-            TextView title = createText(getString(R.string.task_edit_subtasks_empty_title), 13, R.color.text_primary, true);
+            TextView title = screenViews.createText(getString(R.string.task_edit_subtasks_empty_title), 13, R.color.text_primary, true);
             title.setGravity(Gravity.CENTER_HORIZONTAL);
-            empty.addView(title, fullWidth());
+            empty.addView(title, screenViews.fullWidth());
 
-            TextView body = createText(getString(R.string.task_edit_subtasks_empty_body), 12, R.color.text_secondary, false);
+            TextView body = screenViews.createText(getString(R.string.task_edit_subtasks_empty_body), 12, R.color.text_secondary, false);
             body.setGravity(Gravity.CENTER_HORIZONTAL);
             empty.addView(body, fullWidthWithTopMargin(dp(3)));
-            subtaskList.addView(empty, fullWidth());
+            subtaskList.addView(empty, screenViews.fullWidth());
             return;
         }
 
@@ -1494,7 +1491,7 @@ public final class TaskEditActivity extends ThemedActivity {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(10), dp(7), dp(8), dp(7));
-        row.setBackground(createRoundedBackground(
+        row.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.background),
                 getColor(R.color.chip_stroke),
                 8
@@ -1509,9 +1506,9 @@ public final class TaskEditActivity extends ThemedActivity {
         int statusBackground = draft.completed
                 ? R.color.status_completed_background
                 : draft.skipped ? R.color.status_skipped_background : android.R.color.transparent;
-        TextView status = createText(statusSymbol, 13, statusTextColor, true);
+        TextView status = screenViews.createText(statusSymbol, 13, statusTextColor, true);
         status.setGravity(Gravity.CENTER);
-        status.setBackground(createCircleOutlineBackground(
+        status.setBackground(screenViews.createCircleOutlineBackground(
                 getColor(statusBackground),
                 getColor(statusTextColor)
         ));
@@ -1530,7 +1527,7 @@ public final class TaskEditActivity extends ThemedActivity {
 
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView title = createText(
+        TextView title = screenViews.createText(
                 draft.title.isEmpty() ? getString(R.string.task_edit_subtask_default_title) : draft.title,
                 13,
                 R.color.text_primary,
@@ -1538,10 +1535,10 @@ public final class TaskEditActivity extends ThemedActivity {
         );
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
-        texts.addView(title, fullWidth());
+        texts.addView(title, screenViews.fullWidth());
         String meta = draft.meta(this);
         if (!meta.isEmpty()) {
-            TextView metaView = createText(meta, 11, R.color.text_secondary, false);
+            TextView metaView = screenViews.createText(meta, 11, R.color.text_secondary, false);
             metaView.setSingleLine(true);
             metaView.setEllipsize(TextUtils.TruncateAt.END);
             texts.addView(metaView, fullWidthWithTopMargin(dp(1)));
@@ -1554,11 +1551,11 @@ public final class TaskEditActivity extends ThemedActivity {
         textParams.setMargins(dp(10), 0, dp(6), 0);
         row.addView(texts, textParams);
 
-        TextView chevron = createText("\u203a", 18, R.color.text_secondary, true);
+        TextView chevron = screenViews.createText("\u203a", 18, R.color.text_secondary, true);
         chevron.setGravity(Gravity.CENTER);
         row.addView(chevron, new LinearLayout.LayoutParams(dp(18), dp(18)));
 
-        ImageButton delete = createPlainIconButton(
+        ImageButton delete = screenViews.createPlainIconButton(
                 R.drawable.ic_delete,
                 getString(R.string.task_edit_delete_subtask)
         );
@@ -1567,7 +1564,7 @@ public final class TaskEditActivity extends ThemedActivity {
             renderSubtasks();
             updatePreview();
         });
-        row.addView(delete, new LinearLayout.LayoutParams(dp(34), dp(34)));
+        row.addView(delete, new LinearLayout.LayoutParams(dp(48), dp(48)));
         return row;
     }
 
@@ -2140,7 +2137,7 @@ public final class TaskEditActivity extends ThemedActivity {
         input.setTextColor(getColor(R.color.text_primary));
         input.setHintTextColor(getColor(R.color.text_tertiary));
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        input.setBackground(createRoundedBackground(
+        input.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.background),
                 getColor(R.color.card_stroke),
                 8
@@ -2204,7 +2201,7 @@ public final class TaskEditActivity extends ThemedActivity {
             }
             first = false;
 
-            Button chip = createSegmentButton(group, current != null && current.equals(group));
+            Button chip = screenViews.createSegmentButton(group, current != null && current.equals(group));
             chip.setMaxLines(1);
             chip.setEllipsize(TextUtils.TruncateAt.END);
             chip.setMaxWidth(dp(220));
@@ -2224,109 +2221,6 @@ public final class TaskEditActivity extends ThemedActivity {
         return scroll;
     }
 
-    private TextView createText(String text, int sizeSp, int colorRes, boolean bold) {
-        TextView textView = new TextView(this);
-        textView.setText(text);
-        RegstarUi.type(textView, sizeSp);
-        textView.setTextColor(getColor(colorRes));
-        textView.setTypeface(Typeface.DEFAULT, bold ? Typeface.BOLD : Typeface.NORMAL);
-        return textView;
-    }
-
-    private LinearLayout createCardContainer() {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(16), dp(16), dp(16), dp(16));
-        card.setBackground(createRoundedBackground(
-                getColor(R.color.card_background),
-                getColor(R.color.card_stroke),
-                8
-        ));
-        return card;
-    }
-
-    private ImageButton createIconButton(int iconRes, String description) {
-        ImageButton button = createPlainIconButton(iconRes, description);
-        button.setBackground(createRoundedBackground(
-                getColor(R.color.icon_button_background),
-                0,
-                18
-        ));
-        RegstarUi.feedback(button);
-        return button;
-    }
-
-    private ImageButton createPlainIconButton(int iconRes, String description) {
-        ImageButton button = new ImageButton(this);
-        button.setImageResource(iconRes);
-        button.setContentDescription(description);
-        button.setColorFilter(getColor(R.color.text_primary));
-        button.setPadding(dp(9), dp(9), dp(9), dp(9));
-        button.setBackgroundColor(Color.TRANSPARENT);
-        return button;
-    }
-
-    private ImageButton createPrimaryIconButton(int iconRes, String description) {
-        ImageButton button = createPlainIconButton(iconRes, description);
-        button.setColorFilter(getColor(R.color.primary_button_text));
-        button.setBackground(createRoundedBackground(
-                getColor(R.color.primary_button_background),
-                0,
-                10
-        ));
-        RegstarUi.feedback(button);
-        return button;
-    }
-
-    private Button createPrimaryButton(String text) {
-        Button button = createButton(text);
-        button.setTextColor(getColor(R.color.primary_button_text));
-        button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        button.setBackground(createRoundedBackground(
-                getColor(R.color.primary_button_background),
-                0,
-                8
-        ));
-        RegstarUi.feedback(button);
-        return button;
-    }
-
-    private Button createSecondaryButton(String text) {
-        Button button = createButton(text);
-        button.setTextColor(getColor(R.color.secondary_button_text));
-        button.setBackground(createRoundedBackground(
-                getColor(R.color.secondary_button_background),
-                getColor(R.color.card_stroke),
-                8
-        ));
-        RegstarUi.feedback(button);
-        return button;
-    }
-
-    private Button createSegmentButton(String text, boolean selected) {
-        Button button = createButton(text);
-        RegstarUi.type(button, 12);
-        button.setTextColor(getColor(selected ? R.color.chip_selected_text : R.color.chip_text));
-        button.setTypeface(Typeface.DEFAULT, selected ? Typeface.BOLD : Typeface.NORMAL);
-        button.setBackground(createRoundedBackground(
-                getColor(selected ? R.color.chip_selected_background : R.color.chip_background),
-                getColor(selected ? R.color.chip_selected_stroke : R.color.chip_stroke),
-                8
-        ));
-        RegstarUi.feedback(button);
-        return button;
-    }
-
-    private Button createButton(String text) {
-        Button button = new Button(this);
-        button.setText(text);
-        button.setAllCaps(false);
-        button.setMinHeight(0);
-        button.setMinWidth(0);
-        button.setMinimumWidth(0);
-        return button;
-    }
-
     private void tintDialogButtons(AlertDialog dialog) {
         if (dialog == null) {
             return;
@@ -2343,40 +2237,6 @@ public final class TaskEditActivity extends ThemedActivity {
         if (neutral != null) {
             neutral.setTextColor(getColor(R.color.text_secondary));
         }
-    }
-
-    private GradientDrawable createSheetBackground() {
-        GradientDrawable drawable = createRoundedBackground(
-                getColor(R.color.background),
-                getColor(R.color.card_stroke),
-                22
-        );
-        float radius = dp(12);
-        drawable.setCornerRadii(new float[]{
-                radius, radius,
-                radius, radius,
-                0f, 0f,
-                0f, 0f
-        });
-        return drawable;
-    }
-
-    private GradientDrawable createCircleOutlineBackground(int color, int strokeColor) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setShape(GradientDrawable.OVAL);
-        drawable.setColor(color);
-        drawable.setStroke(dp(1), strokeColor);
-        return drawable;
-    }
-
-    private GradientDrawable createRoundedBackground(int color, int strokeColor, int radiusDp) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(RegstarUi.radius(radiusDp)));
-        if (strokeColor != 0) {
-            drawable.setStroke(dp(1), strokeColor);
-        }
-        return drawable;
     }
 
     private String compactName(String rawName) {
@@ -2404,21 +2264,14 @@ public final class TaskEditActivity extends ThemedActivity {
         return value.isEmpty() ? rawName : value;
     }
 
-    private LinearLayout.LayoutParams fullWidth() {
-        return new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-        );
-    }
-
     private LinearLayout.LayoutParams fullWidthWithBottomMargin(int bottomMargin) {
-        LinearLayout.LayoutParams params = fullWidth();
+        LinearLayout.LayoutParams params = screenViews.fullWidth();
         params.setMargins(0, 0, 0, bottomMargin);
         return params;
     }
 
     private LinearLayout.LayoutParams fullWidthWithTopMargin(int topMargin) {
-        LinearLayout.LayoutParams params = fullWidth();
+        LinearLayout.LayoutParams params = screenViews.fullWidth();
         params.setMargins(0, topMargin, 0, 0);
         return params;
     }
@@ -2478,11 +2331,11 @@ public final class TaskEditActivity extends ThemedActivity {
             sheet = new LinearLayout(TaskEditActivity.this);
             sheet.setOrientation(LinearLayout.VERTICAL);
             sheet.setClickable(true);
-            sheet.setBackground(createSheetBackground());
+            sheet.setBackground(screenViews.createSheetBackground());
             sheet.setPadding(dp(12), dp(8), dp(12), dp(8));
 
             View handle = new View(TaskEditActivity.this);
-            handle.setBackground(createRoundedBackground(getColor(R.color.card_stroke), 0, 99));
+            handle.setBackground(screenViews.createRoundedBackground(getColor(R.color.card_stroke), 0, 99));
             LinearLayout.LayoutParams handleParams = new LinearLayout.LayoutParams(dp(44), dp(4));
             handleParams.gravity = Gravity.CENTER_HORIZONTAL;
             handleParams.setMargins(0, 0, 0, dp(4));
@@ -2497,9 +2350,9 @@ public final class TaskEditActivity extends ThemedActivity {
             content.setOrientation(LinearLayout.VERTICAL);
             content.setPadding(0, 0, 0, dp(16));
 
-            statusView = createText("", 13, R.color.error_text, false);
+            statusView = screenViews.createText("", 13, R.color.error_text, false);
             statusView.setVisibility(View.GONE);
-            content.addView(statusView, fullWidth());
+            content.addView(statusView, screenViews.fullWidth());
             content.addView(createBasicSection(), fullWidthWithBottomMargin(dp(8)));
             content.addView(createExtraSection(), fullWidthWithBottomMargin(dp(8)));
             content.addView(createPreviewSection(), fullWidthWithBottomMargin(dp(8)));
@@ -2534,19 +2387,19 @@ public final class TaskEditActivity extends ThemedActivity {
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(Gravity.CENTER_VERTICAL);
 
-            ImageButton close = createIconButton(R.drawable.ic_close, getString(R.string.common_close));
+            ImageButton close = screenViews.createIconButton(R.drawable.ic_close, getString(R.string.common_close));
             close.setOnClickListener(view -> requestClose());
             header.addView(close, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
             LinearLayout texts = new LinearLayout(TaskEditActivity.this);
             texts.setOrientation(LinearLayout.VERTICAL);
-            TextView title = createText(index >= 0
+            TextView title = screenViews.createText(index >= 0
                     ? getString(R.string.task_edit_subtask_title_edit)
                     : getString(R.string.task_edit_subtask_title_new), 17, R.color.text_primary, true);
             title.setSingleLine(true);
             title.setEllipsize(TextUtils.TruncateAt.END);
-            texts.addView(title, fullWidth());
-            TextView subtitle = createText(getString(R.string.task_edit_subtask_subtitle), 12, R.color.text_secondary, false);
+            texts.addView(title, screenViews.fullWidth());
+            TextView subtitle = screenViews.createText(getString(R.string.task_edit_subtask_subtitle), 12, R.color.text_secondary, false);
             subtitle.setSingleLine(true);
             texts.addView(subtitle, fullWidthWithTopMargin(dp(1)));
             header.addView(texts, new LinearLayout.LayoutParams(
@@ -2555,11 +2408,11 @@ public final class TaskEditActivity extends ThemedActivity {
                     1
             ));
 
-            saveView = createPrimaryIconButton(R.drawable.ic_check, getString(R.string.common_save));
+            saveView = screenViews.createPrimaryIconButton(R.drawable.ic_check, getString(R.string.common_save));
             saveView.setOnClickListener(view -> save());
             header.addView(saveView, new LinearLayout.LayoutParams(
-                    dp(42),
-                    dp(42)
+                    dp(48),
+                    dp(48)
             ));
             return header;
         }
@@ -2651,14 +2504,14 @@ public final class TaskEditActivity extends ThemedActivity {
                     getString(R.string.task_edit_overdue_grace_label),
                     overdueGraceView
             );
-            card.addView(overdueGraceRowView, fullWidth());
+            card.addView(overdueGraceRowView, screenViews.fullWidth());
             updateRepeatUntilDoneSection();
             updateOverdueGraceSection();
             return card;
         }
 
         private LinearLayout createExtraSection() {
-            LinearLayout card = createCardContainer();
+            LinearLayout card = screenViews.createCardContainer();
             LinearLayout header = new LinearLayout(TaskEditActivity.this);
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(Gravity.CENTER_VERTICAL);
@@ -2670,8 +2523,8 @@ public final class TaskEditActivity extends ThemedActivity {
 
             LinearLayout texts = new LinearLayout(TaskEditActivity.this);
             texts.setOrientation(LinearLayout.VERTICAL);
-            texts.addView(createText(getString(R.string.task_edit_section_extra), 15, R.color.text_primary, true), fullWidth());
-            extraSummaryView = createText("", 12, R.color.text_secondary, false);
+            texts.addView(screenViews.createText(getString(R.string.task_edit_section_extra), 15, R.color.text_primary, true), screenViews.fullWidth());
+            extraSummaryView = screenViews.createText("", 12, R.color.text_secondary, false);
             texts.addView(extraSummaryView, fullWidthWithTopMargin(dp(2)));
             header.addView(texts, new LinearLayout.LayoutParams(
                     0,
@@ -2679,14 +2532,14 @@ public final class TaskEditActivity extends ThemedActivity {
                     1
             ));
 
-            extraChevronView = createText("", 18, R.color.text_secondary, true);
+            extraChevronView = screenViews.createText("", 18, R.color.text_secondary, true);
             extraChevronView.setGravity(Gravity.CENTER);
             header.addView(extraChevronView, new LinearLayout.LayoutParams(dp(28), dp(28)));
             card.addView(header, fullWidthWithBottomMargin(dp(8)));
 
             extraContentView = new LinearLayout(TaskEditActivity.this);
             extraContentView.setOrientation(LinearLayout.VERTICAL);
-            extraContentView.addView(createLabel(getString(R.string.task_edit_field_priority)), fullWidthWithBottomMargin(dp(4)));
+            extraContentView.addView(screenViews.createLabel(getString(R.string.task_edit_field_priority)), fullWidthWithBottomMargin(dp(4)));
             LinearLayout priorityRow = new LinearLayout(TaskEditActivity.this);
             priorityRow.setOrientation(LinearLayout.HORIZONTAL);
             rebuildPriorityRow(priorityRow);
@@ -2716,15 +2569,15 @@ public final class TaskEditActivity extends ThemedActivity {
                 }
                 updatePreview();
             });
-            extraContentView.addView(completedView, fullWidth());
+            extraContentView.addView(completedView, screenViews.fullWidth());
 
-            card.addView(extraContentView, fullWidth());
+            card.addView(extraContentView, screenViews.fullWidth());
             updateExtraSection();
             return card;
         }
 
         private LinearLayout createPreviewSection() {
-            LinearLayout card = createCardContainer();
+            LinearLayout card = screenViews.createCardContainer();
             card.setOnClickListener(view -> {
                 previewExpanded = !previewExpanded;
                 updatePreview();
@@ -2733,20 +2586,20 @@ public final class TaskEditActivity extends ThemedActivity {
             LinearLayout row = new LinearLayout(TaskEditActivity.this);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.addView(createText(getString(R.string.task_edit_section_preview), 14, R.color.text_primary, true), new LinearLayout.LayoutParams(
+            row.addView(screenViews.createText(getString(R.string.task_edit_section_preview), 14, R.color.text_primary, true), new LinearLayout.LayoutParams(
                     0,
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     1
             ));
-            previewChevronView = createText("", 18, R.color.text_secondary, true);
+            previewChevronView = screenViews.createText("", 18, R.color.text_secondary, true);
             previewChevronView.setGravity(Gravity.CENTER);
             row.addView(previewChevronView, new LinearLayout.LayoutParams(dp(28), dp(28)));
-            card.addView(row, fullWidth());
+            card.addView(row, screenViews.fullWidth());
 
             HorizontalScrollView previewScroll = new HorizontalScrollView(TaskEditActivity.this);
             previewScroll.setFillViewport(true);
             previewScroll.setHorizontalScrollBarEnabled(true);
-            previewView = createText("", 13, R.color.text_primary, false);
+            previewView = screenViews.createText("", 13, R.color.text_primary, false);
             previewView.setTypeface(Typeface.MONOSPACE);
             previewView.setSingleLine(true);
             previewView.setHorizontallyScrolling(true);
@@ -2759,12 +2612,12 @@ public final class TaskEditActivity extends ThemedActivity {
                             ViewGroup.LayoutParams.WRAP_CONTENT
                     )
             );
-            card.addView(previewScroll, fullWidth());
+            card.addView(previewScroll, screenViews.fullWidth());
             return card;
         }
 
         private void addQuickIntervalButton(LinearLayout row, String value, int leftMargin) {
-            Button button = createSegmentButton(value, value.equals(localValue(repeatView)));
+            Button button = screenViews.createSegmentButton(value, value.equals(localValue(repeatView)));
             button.setOnClickListener(view -> {
                 repeatView.setText(value);
                 updatePreview();
@@ -2781,7 +2634,7 @@ public final class TaskEditActivity extends ThemedActivity {
         }
 
         private void addPriorityButton(LinearLayout row, String label, TaskPriority value, int leftMargin) {
-            Button button = createSegmentButton(label, priority == value);
+            Button button = screenViews.createSegmentButton(label, priority == value);
             button.setOnClickListener(view -> {
                 priority = value == null ? TaskPriority.NONE : value;
                 rebuildPriorityRow(row);
@@ -3407,7 +3260,6 @@ public final class TaskEditActivity extends ThemedActivity {
             return durationToTokenStatic(duration);
         }
 
-
         private static String extractFunctionValueStatic(String body, List<String> keywords) {
             if (body == null || body.trim().isEmpty() || keywords == null) {
                 return "";
@@ -3432,7 +3284,4 @@ public final class TaskEditActivity extends ThemedActivity {
         }
     }
 }
-
-
-
 

@@ -1,0 +1,4 @@
+<resources>
+  <string name="main_subtasks_collapse">Collapse subtasks</string>
+  <string name="main_subtasks_expand">Show subtasks</string>
+</resources>

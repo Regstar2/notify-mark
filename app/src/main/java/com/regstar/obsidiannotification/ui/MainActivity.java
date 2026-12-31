@@ -25,7 +25,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
-import android.text.Layout;
 import android.text.TextUtils;
 import android.view.MotionEvent;
 import android.view.GestureDetector;
@@ -79,6 +78,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * reminder layers and should coordinate them rather than re-implement them.</p>
  */
 public final class MainActivity extends ThemedCompatActivity {
+    private final DashboardViews screenViews = new DashboardViews(this);
     private static final int SECTION_TASKS = 0;
     private static final int SECTION_CALENDAR = 1;
     private static final int SECTION_STATS = 2;
@@ -650,7 +650,7 @@ public final class MainActivity extends ThemedCompatActivity {
         root.setPadding(dp(16), dp(14), dp(16), dp(16));
         root.setBackgroundColor(getColor(R.color.background));
 
-        root.addView(createTopAppBar(), fullWidth());
+        root.addView(createTopAppBar(), screenViews.fullWidth());
         if (selectedSection == SECTION_CALENDAR) {
             addCalendarScreenContent(root);
         } else if (selectedSection == SECTION_STATS) {
@@ -729,7 +729,7 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private void populateDefaultTopAppBar(LinearLayout appBar) {
-        ImageButton menuButton = createPlainIconButton(R.drawable.ic_menu, getString(R.string.main_cd_open_menu));
+        ImageButton menuButton = screenViews.createPlainIconButton(R.drawable.ic_menu, getString(R.string.main_cd_open_menu));
         menuButton.setOnClickListener(view -> openDrawer());
         appBar.addView(menuButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
@@ -738,7 +738,7 @@ public final class MainActivity extends ThemedCompatActivity {
                 : selectedSection == SECTION_STATS
                 ? getString(R.string.stats_title)
                 : getString(R.string.main_tasks_title);
-        TextView title = createText(sectionTitle,
+        TextView title = screenViews.createText(sectionTitle,
                 selectedSection == SECTION_TASKS ? 19 : 21,
                 R.color.text_primary,
                 true);
@@ -755,7 +755,7 @@ public final class MainActivity extends ThemedCompatActivity {
         titleParams.setMargins(dp(8), 0, dp(8), 0);
         appBar.addView(title, titleParams);
 
-        ImageButton topRefreshButton = createPlainIconButton(R.drawable.ic_refresh, getString(R.string.main_cd_refresh));
+        ImageButton topRefreshButton = screenViews.createPlainIconButton(R.drawable.ic_refresh, getString(R.string.main_cd_refresh));
         topRefreshButton.setEnabled(noteUri != null);
         topRefreshButton.setOnClickListener(view -> refreshFromTopBar());
         refreshButton = topRefreshButton;
@@ -764,14 +764,13 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private void populateSelectionTopAppBar(LinearLayout appBar) {
-        ImageButton closeButton = createPlainIconButton(R.drawable.ic_close, getString(R.string.main_cd_clear_selection));
+        ImageButton closeButton = screenViews.createPlainIconButton(R.drawable.ic_close, getString(R.string.main_cd_clear_selection));
         closeButton.setOnClickListener(view -> exitSelectionMode());
         appBar.addView(closeButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
-        TextView title = createText(getString(R.string.main_selected_count, selectedTaskKeys.size()),
-                19,
-                R.color.text_primary,
-                true);
+        TextView title = screenViews.createText(String.valueOf(selectedTaskKeys.size()),
+                20, R.color.text_primary, true);
+        title.setContentDescription(getString(R.string.main_selected_count, selectedTaskKeys.size()));
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
@@ -782,19 +781,19 @@ public final class MainActivity extends ThemedCompatActivity {
         titleParams.setMargins(dp(8), 0, dp(8), 0);
         appBar.addView(title, titleParams);
 
-        ImageButton doneButton = createPlainIconButton(R.drawable.ic_check, getString(R.string.common_done_mark));
+        ImageButton doneButton = screenViews.createPlainIconButton(R.drawable.ic_check, getString(R.string.common_done_mark));
         doneButton.setOnClickListener(view -> bulkMarkSelectedDone());
         appBar.addView(doneButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
-        ImageButton skipButton = createPlainIconButton(R.drawable.ic_skip, getString(R.string.common_skip));
+        ImageButton skipButton = screenViews.createPlainIconButton(R.drawable.ic_skip, getString(R.string.common_skip));
         skipButton.setOnClickListener(view -> bulkSkipSelected());
         appBar.addView(skipButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
-        ImageButton snoozeButton = createPlainIconButton(R.drawable.ic_clock, getString(R.string.common_snooze));
+        ImageButton snoozeButton = screenViews.createPlainIconButton(R.drawable.ic_clock, getString(R.string.common_snooze));
         snoozeButton.setOnClickListener(view -> bulkSnoozeSelected());
         appBar.addView(snoozeButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
-        ImageButton deleteButton = createPlainIconButton(R.drawable.ic_delete, getString(R.string.main_cd_delete));
+        ImageButton deleteButton = screenViews.createPlainIconButton(R.drawable.ic_delete, getString(R.string.main_cd_delete));
         deleteButton.setOnClickListener(view -> confirmBulkDeleteSelected());
         appBar.addView(deleteButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
     }
@@ -929,41 +928,15 @@ public final class MainActivity extends ThemedCompatActivity {
         button.setText(text);
         button.setAllCaps(false);
         RegstarUi.type(button, 14);
-        button.setTypeface(android.graphics.Typeface.create("sans-serif-medium", 0));
+        button.setTypeface(android.graphics.Typeface.create("sans-serif-medium", Typeface.NORMAL));
         button.setTextColor(getColor(primary
                 ? R.color.primary_button_text
                 : R.color.secondary_button_text));
-        button.setBackground(createRoundedBackground(
+        button.setBackground(screenViews.createRoundedBackground(
                 getColor(primary ? R.color.primary_button_background : R.color.secondary_button_background),
                 primary ? 0 : getColor(R.color.card_stroke),
                 8
         ));
-        RegstarUi.feedback(button);
-        return button;
-    }
-
-    private ImageButton createIconButton(int iconRes, String description) {
-        ImageButton button = new ImageButton(this);
-        button.setImageResource(iconRes);
-        button.setContentDescription(description);
-        button.setColorFilter(getColor(R.color.text_primary));
-        button.setPadding(dp(10), dp(10), dp(10), dp(10));
-        button.setBackground(createRoundedBackground(
-                getColor(R.color.icon_button_background),
-                0,
-                8
-        ));
-        RegstarUi.feedback(button);
-        return button;
-    }
-
-    private ImageButton createPlainIconButton(int iconRes, String description) {
-        ImageButton button = new ImageButton(this);
-        button.setImageResource(iconRes);
-        button.setContentDescription(description);
-        button.setColorFilter(getColor(R.color.text_secondary));
-        button.setPadding(dp(9), dp(9), dp(9), dp(9));
-        button.setBackground(createRoundedBackground(Color.TRANSPARENT, 0, 8));
         RegstarUi.feedback(button);
         return button;
     }
@@ -976,7 +949,7 @@ public final class MainActivity extends ThemedCompatActivity {
         button.setMinimumWidth(0);
         button.setMinimumHeight(0);
         button.setPadding(0, 0, 0, dp(2));
-        button.setBackground(createCircleBackground(getColor(R.color.primary_button_background)));
+        button.setBackground(screenViews.createCircleBackground(getColor(R.color.primary_button_background)));
         return button;
     }
 
@@ -1009,7 +982,7 @@ public final class MainActivity extends ThemedCompatActivity {
         bottomBar.setOrientation(LinearLayout.HORIZONTAL);
         bottomBar.setGravity(android.view.Gravity.CENTER_VERTICAL);
         bottomBar.setPadding(0, 0, 0, 0);
-        bottomBar.setBackground(createRoundedBackground(
+        bottomBar.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.card_background),
                 0,
                 0
@@ -1121,7 +1094,7 @@ public final class MainActivity extends ThemedCompatActivity {
         item.setPadding(dp(4), 0, dp(4), 0);
         item.setSelected(selected);
         RegstarUi.feedback(item);
-        item.setBackground(createRoundedBackground(
+        item.setBackground(screenViews.createRoundedBackground(
                 getColor(selected ? R.color.chip_selected_background : R.color.card_background),
                 0,
                 0
@@ -1133,7 +1106,7 @@ public final class MainActivity extends ThemedCompatActivity {
         icon.setColorFilter(getColor(selected ? R.color.accent : R.color.text_secondary));
         item.addView(icon, new LinearLayout.LayoutParams(dp(24), dp(24)));
 
-        TextView label = createText(
+        TextView label = screenViews.createText(
                 text,
                 12,
                 selected ? R.color.chip_selected_text : R.color.text_secondary,
@@ -1167,7 +1140,7 @@ public final class MainActivity extends ThemedCompatActivity {
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(14), dp(18), dp(14), dp(14));
-        panel.setBackground(createRightRoundedBackground(getColor(R.color.card_background), 24));
+        panel.setBackground(screenViews.createRightRoundedBackground(getColor(R.color.card_background), 24));
         panel.setTranslationX(-drawerWidth);
 
         panel.addView(createDrawerHeader(), fullWidthWithBottomMargin());
@@ -1263,7 +1236,7 @@ public final class MainActivity extends ThemedCompatActivity {
                 0,
                 1
         ));
-        panel.addView(createDrawerFooter(), fullWidth());
+        panel.addView(createDrawerFooter(), screenViews.fullWidth());
 
         drawerPanel = panel;
         FrameLayout.LayoutParams panelParams = new FrameLayout.LayoutParams(
@@ -1287,10 +1260,10 @@ public final class MainActivity extends ThemedCompatActivity {
 
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView title = createText(getString(R.string.app_name), 20, R.color.text_primary, true);
+        TextView title = screenViews.createText(getString(R.string.app_name), 20, R.color.text_primary, true);
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
-        texts.addView(title, fullWidth());
+        texts.addView(title, screenViews.fullWidth());
 
         LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
                 0,
@@ -1303,7 +1276,7 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private TextView createDrawerFooter() {
-        TextView footer = createText("v" + appVersionName(), 12, R.color.text_secondary, false);
+        TextView footer = screenViews.createText("v" + appVersionName(), 12, R.color.text_secondary, false);
         footer.setGravity(android.view.Gravity.CENTER);
         footer.setPadding(0, dp(10), 0, dp(2));
         return footer;
@@ -1328,7 +1301,7 @@ public final class MainActivity extends ThemedCompatActivity {
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
         row.setClickable(true);
         row.setPadding(dp(12), dp(9), dp(12), dp(9));
-        row.setBackground(createRoundedBackground(
+        row.setBackground(screenViews.createRoundedBackground(
                 getColor(selected ? R.color.chip_selected_background : android.R.color.transparent),
                 0,
                 24
@@ -1342,11 +1315,11 @@ public final class MainActivity extends ThemedCompatActivity {
 
         LinearLayout textColumn = new LinearLayout(this);
         textColumn.setOrientation(LinearLayout.VERTICAL);
-        TextView titleView = createText(title,
+        TextView titleView = screenViews.createText(title,
                 15,
                 selected ? R.color.chip_selected_text : R.color.text_primary,
                 selected);
-        textColumn.addView(titleView, fullWidth());
+        textColumn.addView(titleView, screenViews.fullWidth());
 
         LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
                 0,
@@ -1409,11 +1382,11 @@ public final class MainActivity extends ThemedCompatActivity {
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(16), dp(10), dp(16), dp(18));
-        panel.setBackground(createTopRoundedBackground(getColor(R.color.card_background), 0, 24));
+        panel.setBackground(screenViews.createTopRoundedBackground(getColor(R.color.card_background), 0, 24));
         panel.setTranslationY(dp(360));
 
         View handle = new View(this);
-        handle.setBackground(createRoundedBackground(getColor(R.color.card_stroke), 0, 4));
+        handle.setBackground(screenViews.createRoundedBackground(getColor(R.color.card_stroke), 0, 4));
         LinearLayout.LayoutParams handleParams = new LinearLayout.LayoutParams(dp(42), dp(4));
         handleParams.gravity = android.view.Gravity.CENTER_HORIZONTAL;
         handleParams.setMargins(0, 0, 0, dp(14));
@@ -1423,7 +1396,7 @@ public final class MainActivity extends ThemedCompatActivity {
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
-        filterSheetTitleText = createText(
+        filterSheetTitleText = screenViews.createText(
                 selectedSection == SECTION_STATS
                         ? getString(R.string.stats_filter_title)
                         : getString(R.string.main_filter_title),
@@ -1437,7 +1410,7 @@ public final class MainActivity extends ThemedCompatActivity {
                 1
         ));
 
-        ImageButton closeButton = createPlainIconButton(
+        ImageButton closeButton = screenViews.createPlainIconButton(
                 R.drawable.ic_close,
                 selectedSection == SECTION_STATS
                         ? getString(R.string.stats_filter_close)
@@ -1445,7 +1418,7 @@ public final class MainActivity extends ThemedCompatActivity {
         );
         closeButton.setOnClickListener(view -> closeTaskFilterSheet());
         header.addView(closeButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        panel.addView(header, fullWidth());
+        panel.addView(header, screenViews.fullWidth());
 
         filterSheetOptions = new LinearLayout(this);
         filterSheetOptions.setOrientation(LinearLayout.VERTICAL);
@@ -1527,7 +1500,7 @@ public final class MainActivity extends ThemedCompatActivity {
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
         row.setClickable(true);
         row.setPadding(dp(14), 0, dp(12), 0);
-        row.setBackground(createRoundedBackground(
+        row.setBackground(screenViews.createRoundedBackground(
                 getColor(selected ? R.color.chip_selected_background : R.color.card_background),
                 0,
                 10
@@ -1540,7 +1513,7 @@ public final class MainActivity extends ThemedCompatActivity {
             readAndRenderNote();
         });
 
-        TextView text = createText(
+        TextView text = screenViews.createText(
                 label,
                 15,
                 selected ? R.color.chip_selected_text : R.color.text_primary,
@@ -1634,7 +1607,7 @@ public final class MainActivity extends ThemedCompatActivity {
             List<String> values,
             StatisticsFilterValueHandler handler
     ) {
-        TextView sectionTitle = createText(title, 13, R.color.text_secondary, true);
+        TextView sectionTitle = screenViews.createText(title, 13, R.color.text_secondary, true);
         filterSheetOptions.addView(sectionTitle, fullWidthWithTopMargin(dp(8)));
 
         HorizontalScrollView scroll = new HorizontalScrollView(this);
@@ -1715,7 +1688,7 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private LinearLayout createSourceCard() {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setOnClickListener(view -> openSourceManagement());
 
@@ -1730,13 +1703,13 @@ public final class MainActivity extends ThemedCompatActivity {
 
         LinearLayout textColumn = new LinearLayout(this);
         textColumn.setOrientation(LinearLayout.VERTICAL);
-        sourceTitleText = createText(getString(R.string.source_title), 15, R.color.text_primary, true);
-        sourceMetaText = createText(getString(R.string.source_not_selected), 13, R.color.text_secondary, false);
+        sourceTitleText = screenViews.createText(getString(R.string.source_title), 15, R.color.text_primary, true);
+        sourceMetaText = screenViews.createText(getString(R.string.source_not_selected), 13, R.color.text_secondary, false);
         sourceTitleText.setSingleLine(true);
         sourceTitleText.setEllipsize(TextUtils.TruncateAt.END);
         sourceMetaText.setSingleLine(true);
         sourceMetaText.setEllipsize(TextUtils.TruncateAt.END);
-        textColumn.addView(sourceTitleText, fullWidth());
+        textColumn.addView(sourceTitleText, screenViews.fullWidth());
         textColumn.addView(sourceMetaText, fullWidthWithTopMargin(dp(2)));
         LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
                 0,
@@ -1746,7 +1719,7 @@ public final class MainActivity extends ThemedCompatActivity {
         textParams.setMargins(dp(12), 0, dp(8), 0);
         row.addView(textColumn, textParams);
 
-        ImageButton manageButton = createPlainIconButton(R.drawable.ic_settings, getString(R.string.main_manage_sources));
+        ImageButton manageButton = screenViews.createPlainIconButton(R.drawable.ic_settings, getString(R.string.main_manage_sources));
         manageButton.setOnClickListener(view -> openSourceManagement());
         row.addView(manageButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
@@ -1754,12 +1727,12 @@ public final class MainActivity extends ThemedCompatActivity {
         chevron.setImageResource(R.drawable.ic_chevron_right);
         chevron.setColorFilter(getColor(R.color.text_secondary));
         row.addView(chevron, new LinearLayout.LayoutParams(dp(24), dp(24)));
-        card.addView(row, fullWidth());
+        card.addView(row, screenViews.fullWidth());
 
         sourceStatsRow = new LinearLayout(this);
-        sourceStatsText = createText("", 13, R.color.text_secondary, false);
+        sourceStatsText = screenViews.createText("", 13, R.color.text_secondary, false);
         sourceStatsText.setVisibility(View.GONE);
-        sourceErrorText = createText("", 13, R.color.error_text, false);
+        sourceErrorText = screenViews.createText("", 13, R.color.error_text, false);
         sourceErrorText.setVisibility(View.GONE);
         card.addView(sourceErrorText, fullWidthWithTopMargin(dp(8)));
         statusText = sourceMetaText;
@@ -1813,22 +1786,22 @@ public final class MainActivity extends ThemedCompatActivity {
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
         card.setClickable(true);
-        card.setBackground(createRoundedBackground(
+        card.setBackground(screenViews.createRoundedBackground(
                 getColor(currentMonth ? R.color.calendar_today_background : R.color.card_background),
                 currentMonth ? getColor(R.color.chip_selected_stroke) : getColor(R.color.card_stroke),
                 8
         ));
         card.setOnClickListener(view -> openMonthFromYear(month));
 
-        TextView title = createText(capitalize(CALENDAR_MONTH_NAME_FORMAT.format(month.atDay(1))),
+        TextView title = screenViews.createText(capitalize(CALENDAR_MONTH_NAME_FORMAT.format(month.atDay(1))),
                 15,
                 R.color.text_primary,
                 true);
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
-        card.addView(title, fullWidth());
+        card.addView(title, screenViews.fullWidth());
 
-        TextView total = createText(summary.totalTaskCount + " " + taskCountWord(summary.totalTaskCount),
+        TextView total = screenViews.createText(summary.totalTaskCount + " " + taskCountWord(summary.totalTaskCount),
                 13,
                 summary.totalTaskCount > 0 ? R.color.text_primary : R.color.text_secondary,
                 summary.totalTaskCount > 0);
@@ -1851,12 +1824,12 @@ public final class MainActivity extends ThemedCompatActivity {
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
         View dot = new View(this);
-        dot.setBackground(createCircleBackground(getColor(count > 0
+        dot.setBackground(screenViews.createCircleBackground(getColor(count > 0
                 ? colorRes
                 : R.color.calendar_indicator_inactive)));
         row.addView(dot, new LinearLayout.LayoutParams(dp(7), dp(7)));
 
-        TextView text = createText(count + " " + label,
+        TextView text = screenViews.createText(count + " " + label,
                 12,
                 count > 0 ? R.color.text_primary : R.color.text_secondary,
                 false);
@@ -1873,20 +1846,20 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private LinearLayout createCalendarYearEmptyState() {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
 
-        TextView title = createText(getString(R.string.main_calendar_year_empty_title), 15, R.color.text_primary, true);
+        TextView title = screenViews.createText(getString(R.string.main_calendar_year_empty_title), 15, R.color.text_primary, true);
         title.setGravity(android.view.Gravity.CENTER);
-        card.addView(title, fullWidth());
+        card.addView(title, screenViews.fullWidth());
 
-        TextView body = createText(getString(R.string.main_calendar_year_empty_body),
+        TextView body = screenViews.createText(getString(R.string.main_calendar_year_empty_body),
                 13,
                 R.color.text_secondary,
                 false);
         body.setGravity(android.view.Gravity.CENTER);
         body.setPadding(0, dp(5), 0, 0);
-        card.addView(body, fullWidth());
+        card.addView(body, screenViews.fullWidth());
         return card;
     }
 
@@ -1909,7 +1882,7 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private ImageButton createTaskFilterButton() {
-        ImageButton filterButton = createPlainIconButton(
+        ImageButton filterButton = screenViews.createPlainIconButton(
                 R.drawable.ic_filter_list,
                 selectedSection == SECTION_STATS
                         ? getString(R.string.stats_filter_title)
@@ -1939,7 +1912,7 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private TextView createInfoChip(String text) {
-        TextView chip = createText(text, 12, R.color.chip_text, false);
+        TextView chip = screenViews.createText(text, 12, R.color.chip_text, false);
         chip.setSingleLine(true);
         chip.setGravity(android.view.Gravity.CENTER);
         chip.setClickable(false);
@@ -1951,7 +1924,7 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private GradientDrawable createStatisticsInnerSurfaceBackground() {
-        return createRoundedBackground(
+        return screenViews.createRoundedBackground(
                 getColor(R.color.background),
                 getColor(R.color.card_stroke),
                 8
@@ -1966,23 +1939,6 @@ public final class MainActivity extends ThemedCompatActivity {
         );
         params.setMargins(leftMargin, 0, 0, 0);
         row.addView(chip, params);
-    }
-
-    private LinearLayout createCardContainer() {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(16), dp(16), dp(16), dp(16));
-        card.setBackground(createCardBackground());
-        return card;
-    }
-
-    private TextView createText(String text, int sizeSp, int colorRes, boolean bold) {
-        TextView textView = new TextView(this);
-        textView.setText(text);
-        RegstarUi.type(textView, sizeSp);
-        textView.setTextColor(getColor(colorRes));
-        textView.setTypeface(Typeface.DEFAULT, bold ? Typeface.BOLD : Typeface.NORMAL);
-        return textView;
     }
 
     private void showSnackbar(String message, String actionLabel, Runnable action) {
@@ -2922,9 +2878,9 @@ public final class MainActivity extends ThemedCompatActivity {
 
     private View createTaskHistoryListView(TaskVisibleOccurrence entry) {
         TaskOccurrenceRecord record = entry.getHistoryRecord();
-        LinearLayout item = createCardContainer();
+        LinearLayout item = screenViews.createCardContainer();
         item.setPadding(dp(14), dp(12), dp(14), dp(12));
-        item.setBackground(createRoundedBackground(
+        item.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.card_background),
                 getColor(R.color.card_stroke),
                 8
@@ -2934,7 +2890,7 @@ public final class MainActivity extends ThemedCompatActivity {
         titleRow.setOrientation(LinearLayout.HORIZONTAL);
         titleRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
-        TextView title = createText(entry.getTitle(), 16, R.color.text_primary, true);
+        TextView title = screenViews.createText(entry.getTitle(), 16, R.color.text_primary, true);
         title.setMaxLines(2);
         title.setEllipsize(TextUtils.TruncateAt.END);
         titleRow.addView(title, new LinearLayout.LayoutParams(
@@ -2951,7 +2907,7 @@ public final class MainActivity extends ThemedCompatActivity {
         statusParams.setMargins(dp(8), 0, 0, 0);
         titleRow.addView(statusChip, statusParams);
 
-        item.addView(titleRow, fullWidth());
+        item.addView(titleRow, screenViews.fullWidth());
         LocalDateTime due = record.getOccurrenceDueAt();
         item.addView(createMetaLine(
                         R.drawable.ic_clock,
@@ -2970,7 +2926,7 @@ public final class MainActivity extends ThemedCompatActivity {
                 fullWidthWithTopMargin(dp(6))
         );
 
-        TextView hint = createText(getString(R.string.stats_card_history_hint), 12, R.color.text_secondary, false);
+        TextView hint = screenViews.createText(getString(R.string.stats_card_history_hint), 12, R.color.text_secondary, false);
         item.addView(hint, fullWidthWithTopMargin(dp(8)));
         return item;
     }
@@ -3210,11 +3166,11 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private LinearLayout createStatisticsPeriodSelector() {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
 
-        TextView title = createText(getString(R.string.stats_period_title), 16, R.color.text_primary, true);
-        card.addView(title, fullWidth());
+        TextView title = screenViews.createText(getString(R.string.stats_period_title), 16, R.color.text_primary, true);
+        card.addView(title, screenViews.fullWidth());
 
         HorizontalScrollView scroll = new HorizontalScrollView(this);
         scroll.setHorizontalScrollBarEnabled(false);
@@ -3271,10 +3227,10 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private LinearLayout createStatisticsSummaryCard(StatisticsReport report) {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
 
-        card.addView(createText(getString(R.string.stats_section_summary), 16, R.color.text_primary, true), fullWidth());
+        card.addView(screenViews.createText(getString(R.string.stats_section_summary), 16, R.color.text_primary, true), screenViews.fullWidth());
 
         LinearLayout firstRow = new LinearLayout(this);
         firstRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -3347,23 +3303,23 @@ public final class MainActivity extends ThemedCompatActivity {
         inner.setPadding(dp(10), dp(10), dp(10), dp(10));
         inner.setBackground(createStatisticsInnerSurfaceBackground());
 
-        TextView valueView = createText(value, 22, valueColorRes, true);
-        inner.addView(valueView, fullWidth());
+        TextView valueView = screenViews.createText(value, 22, valueColorRes, true);
+        inner.addView(valueView, screenViews.fullWidth());
 
-        TextView labelView = createText(label, 12, R.color.text_primary, true);
+        TextView labelView = screenViews.createText(label, 12, R.color.text_primary, true);
         labelView.setPadding(0, dp(6), 0, 0);
-        inner.addView(labelView, fullWidth());
+        inner.addView(labelView, screenViews.fullWidth());
 
-        TextView hintView = createText(hint, 11, R.color.text_secondary, false);
+        TextView hintView = screenViews.createText(hint, 11, R.color.text_secondary, false);
         hintView.setPadding(0, dp(4), 0, 0);
-        inner.addView(hintView, fullWidth());
+        inner.addView(hintView, screenViews.fullWidth());
         return inner;
     }
 
     private LinearLayout createStatisticsTimelineCard(StatisticsReport report) {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
-        card.addView(createText(getString(R.string.stats_section_timeline), 16, R.color.text_primary, true), fullWidth());
+        card.addView(screenViews.createText(getString(R.string.stats_section_timeline), 16, R.color.text_primary, true), screenViews.fullWidth());
 
         if (report.getTimeline().isEmpty()) {
             card.addView(createStatisticsInlineEmptyBlock(
@@ -3414,9 +3370,9 @@ public final class MainActivity extends ThemedCompatActivity {
         ));
         card.addView(scroll, fullWidthWithTopMargin(dp(12)));
 
-        TextView note = createText(getString(R.string.stats_timeline_note), 11, R.color.text_secondary, false);
+        TextView note = screenViews.createText(getString(R.string.stats_timeline_note), 11, R.color.text_secondary, false);
         note.setPadding(0, dp(10), 0, 0);
-        card.addView(note, fullWidth());
+        card.addView(note, screenViews.fullWidth());
         return card;
     }
 
@@ -3425,7 +3381,7 @@ public final class MainActivity extends ThemedCompatActivity {
         chip.setOrientation(LinearLayout.HORIZONTAL);
         chip.setGravity(android.view.Gravity.CENTER_VERTICAL);
         chip.setPadding(dp(8), 0, dp(8), 0);
-        chip.setBackground(createRoundedBackground(
+        chip.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.chip_background),
                 getColor(R.color.chip_stroke),
                 8
@@ -3433,10 +3389,10 @@ public final class MainActivity extends ThemedCompatActivity {
         RegstarUi.feedback(chip);
 
         View dot = new View(this);
-        dot.setBackground(createCircleBackground(getColor(colorRes)));
+        dot.setBackground(screenViews.createCircleBackground(getColor(colorRes)));
         chip.addView(dot, new LinearLayout.LayoutParams(dp(8), dp(8)));
 
-        TextView text = createText(label, 11, R.color.text_secondary, false);
+        TextView text = screenViews.createText(label, 11, R.color.text_secondary, false);
         LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -3452,12 +3408,12 @@ public final class MainActivity extends ThemedCompatActivity {
         column.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
         column.setPadding(dp(3), 0, dp(3), 0);
 
-        TextView count = createText(String.valueOf(bucket.getTotalCount()), 11, R.color.text_secondary, bucket.getTotalCount() > 0);
+        TextView count = screenViews.createText(String.valueOf(bucket.getTotalCount()), 11, R.color.text_secondary, bucket.getTotalCount() > 0);
         count.setGravity(android.view.Gravity.CENTER);
-        column.addView(count, fullWidth());
+        column.addView(count, screenViews.fullWidth());
 
         FrameLayout barFrame = new FrameLayout(this);
-        barFrame.setBackground(createRoundedBackground(
+        barFrame.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.chip_background),
                 getColor(R.color.chip_stroke),
                 8
@@ -3469,7 +3425,7 @@ public final class MainActivity extends ThemedCompatActivity {
         int total = bucket.getTotalCount();
         if (total <= 0 || maxTotal <= 0) {
             View empty = new View(this);
-            empty.setBackground(createRoundedBackground(getColor(R.color.calendar_indicator_inactive), 0, 6));
+            empty.setBackground(screenViews.createRoundedBackground(getColor(R.color.calendar_indicator_inactive), 0, 6));
             stack.addView(empty, new LinearLayout.LayoutParams(dp(18), dp(6)));
         } else {
             int normalizedHeight = Math.max(dp(8), (int) Math.round((maxHeight * 1d * total) / maxTotal));
@@ -3504,10 +3460,10 @@ public final class MainActivity extends ThemedCompatActivity {
                 maxHeight
         ));
 
-        TextView label = createText(bucket.getLabel(), 11, R.color.text_secondary, false);
+        TextView label = screenViews.createText(bucket.getLabel(), 11, R.color.text_secondary, false);
         label.setGravity(android.view.Gravity.CENTER);
         label.setPadding(0, dp(6), 0, 0);
-        column.addView(label, fullWidth());
+        column.addView(label, screenViews.fullWidth());
 
         column.setOnClickListener(view -> showSnackbar(
                 getString(
@@ -3525,15 +3481,15 @@ public final class MainActivity extends ThemedCompatActivity {
 
     private View createTimelineSegment(int colorRes) {
         View segment = new View(this);
-        segment.setBackground(createRoundedBackground(getColor(colorRes), 0, 6));
+        segment.setBackground(screenViews.createRoundedBackground(getColor(colorRes), 0, 6));
         return segment;
     }
 
     private LinearLayout createStatisticsStatusCard(StatisticsReport report) {
         StatisticsReport.StatusBreakdown breakdown = report.getStatusBreakdown();
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
-        card.addView(createText(getString(R.string.stats_section_status), 16, R.color.text_primary, true), fullWidth());
+        card.addView(screenViews.createText(getString(R.string.stats_section_status), 16, R.color.text_primary, true), screenViews.fullWidth());
 
         card.addView(createStatisticsStatusRow(
                 getString(R.string.stats_status_active),
@@ -3574,12 +3530,12 @@ public final class MainActivity extends ThemedCompatActivity {
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        header.addView(createText(label, 13, R.color.text_primary, true), new LinearLayout.LayoutParams(
+        header.addView(screenViews.createText(label, 13, R.color.text_primary, true), new LinearLayout.LayoutParams(
                 0,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 1
         ));
-        header.addView(createText(
+        header.addView(screenViews.createText(
                 getString(
                         R.string.stats_status_row_value,
                         count,
@@ -3592,11 +3548,11 @@ public final class MainActivity extends ThemedCompatActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
         ));
-        wrapper.addView(header, fullWidth());
+        wrapper.addView(header, screenViews.fullWidth());
 
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setBackground(createRoundedBackground(
+        bar.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.chip_background),
                 getColor(R.color.chip_stroke),
                 8
@@ -3606,7 +3562,7 @@ public final class MainActivity extends ThemedCompatActivity {
         int remainder = Math.max(0, safeTotal - safeCount);
         if (safeCount > 0) {
             View fill = new View(this);
-            fill.setBackground(createRoundedBackground(getColor(colorRes), 0, 8));
+            fill.setBackground(screenViews.createRoundedBackground(getColor(colorRes), 0, 8));
             bar.addView(fill, new LinearLayout.LayoutParams(
                     0,
                     ViewGroup.LayoutParams.MATCH_PARENT,
@@ -3638,14 +3594,14 @@ public final class MainActivity extends ThemedCompatActivity {
             boolean expanded,
             StatisticsBreakdownDimension dimension
     ) {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
-        card.addView(createText(title, 16, R.color.text_primary, true), fullWidth());
+        card.addView(screenViews.createText(title, 16, R.color.text_primary, true), screenViews.fullWidth());
 
         if (rows.isEmpty()) {
-            TextView empty = createText(getString(emptyMessageRes), 13, R.color.text_secondary, false);
+            TextView empty = screenViews.createText(getString(emptyMessageRes), 13, R.color.text_secondary, false);
             empty.setPadding(0, dp(10), 0, 0);
-            card.addView(empty, fullWidth());
+            card.addView(empty, screenViews.fullWidth());
             return card;
         }
 
@@ -3688,12 +3644,12 @@ public final class MainActivity extends ThemedCompatActivity {
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        header.addView(createText(displayBreakdownLabel(row.getLabel(), dimension), 14, R.color.text_primary, true), new LinearLayout.LayoutParams(
+        header.addView(screenViews.createText(displayBreakdownLabel(row.getLabel(), dimension), 14, R.color.text_primary, true), new LinearLayout.LayoutParams(
                 0,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 1
         ));
-        TextView rate = createText(
+        TextView rate = screenViews.createText(
                 row.hasHistoricalResolutionData()
                         ? getString(R.string.stats_breakdown_rate, (int) Math.round(row.getHistoricalCompletionRate() * 100d))
                         : getString(R.string.stats_breakdown_no_rate),
@@ -3705,34 +3661,34 @@ public final class MainActivity extends ThemedCompatActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
         ));
-        item.addView(header, fullWidth());
+        item.addView(header, screenViews.fullWidth());
 
-        TextView current = createText(
+        TextView current = screenViews.createText(
                 getString(R.string.stats_breakdown_current_total, row.getCurrentTotalCount()),
                 12,
                 R.color.text_secondary,
                 false
         );
         current.setPadding(0, dp(6), 0, 0);
-        item.addView(current, fullWidth());
+        item.addView(current, screenViews.fullWidth());
 
-        TextView currentMeta = createText(
+        TextView currentMeta = screenViews.createText(
                 getString(R.string.stats_breakdown_current_meta, row.getCurrentActiveCount(), row.getCurrentOverdueCount()),
                 12,
                 R.color.text_secondary,
                 false
         );
         currentMeta.setPadding(0, dp(4), 0, 0);
-        item.addView(currentMeta, fullWidth());
+        item.addView(currentMeta, screenViews.fullWidth());
 
-        TextView historyMeta = createText(
+        TextView historyMeta = screenViews.createText(
                 getString(R.string.stats_breakdown_history_meta, row.getHistoricalCompletedCount(), row.getHistoricalSkippedCount()),
                 12,
                 R.color.text_secondary,
                 false
         );
         historyMeta.setPadding(0, dp(4), 0, 0);
-        item.addView(historyMeta, fullWidth());
+        item.addView(historyMeta, screenViews.fullWidth());
         return item;
     }
 
@@ -3764,35 +3720,35 @@ public final class MainActivity extends ThemedCompatActivity {
         if (dimension == StatisticsBreakdownDimension.TAG) {
             return TaskGrouping.FALLBACK_TAG_LABEL;
         }
-        return TaskGrouping.FALLBACK_GROUP_LABEL;
+        return TaskGrouping.fallbackGroupLabel();
     }
 
     private LinearLayout createStatisticsInsightsCard(StatisticsReport report) {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
-        card.addView(createText(getString(R.string.stats_section_insights), 16, R.color.text_primary, true), fullWidth());
+        card.addView(screenViews.createText(getString(R.string.stats_section_insights), 16, R.color.text_primary, true), screenViews.fullWidth());
         for (StatisticsInsight insight : report.getInsights()) {
-            TextView line = createText(formatStatisticsInsight(insight), 13, R.color.text_primary, false);
+            TextView line = screenViews.createText(formatStatisticsInsight(insight), 13, R.color.text_primary, false);
             line.setPadding(0, dp(10), 0, 0);
-            card.addView(line, fullWidth());
+            card.addView(line, screenViews.fullWidth());
         }
         return card;
     }
 
     private LinearLayout createStatisticsSubtaskCard(StatisticsReport report) {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
-        card.addView(createText(getString(R.string.stats_section_subtasks), 16, R.color.text_primary, true), fullWidth());
+        card.addView(screenViews.createText(getString(R.string.stats_section_subtasks), 16, R.color.text_primary, true), screenViews.fullWidth());
 
         StatisticsReport.SubtaskSummary summary = report.getSubtaskSummary();
         if (summary.getTotalCount() == 0) {
-            TextView empty = createText(getString(R.string.stats_subtasks_none), 13, R.color.text_secondary, false);
+            TextView empty = screenViews.createText(getString(R.string.stats_subtasks_none), 13, R.color.text_secondary, false);
             empty.setPadding(0, dp(10), 0, 0);
-            card.addView(empty, fullWidth());
+            card.addView(empty, screenViews.fullWidth());
             return card;
         }
 
-        TextView top = createText(
+        TextView top = screenViews.createText(
                 getString(
                         R.string.stats_subtasks_summary,
                         summary.getTotalCount(),
@@ -3804,16 +3760,16 @@ public final class MainActivity extends ThemedCompatActivity {
                 true
         );
         top.setPadding(0, dp(10), 0, 0);
-        card.addView(top, fullWidth());
+        card.addView(top, screenViews.fullWidth());
 
-        TextView progress = createText(
+        TextView progress = screenViews.createText(
                 getString(R.string.stats_subtasks_progress, summary.getAverageParentProgressPercent()),
                 12,
                 R.color.text_secondary,
                 false
         );
         progress.setPadding(0, dp(6), 0, 0);
-        card.addView(progress, fullWidth());
+        card.addView(progress, screenViews.fullWidth());
 
         LinearLayout chips = new LinearLayout(this);
         chips.setOrientation(LinearLayout.HORIZONTAL);
@@ -3832,7 +3788,7 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private LinearLayout createStatisticsEmptyCard(String title, String body) {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
 
         populateStatisticsEmptyTexts(card, title, body);
@@ -3848,14 +3804,14 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private void populateStatisticsEmptyTexts(LinearLayout parent, String title, String body) {
-        TextView titleView = createText(title, 15, R.color.text_primary, true);
+        TextView titleView = screenViews.createText(title, 15, R.color.text_primary, true);
         titleView.setGravity(android.view.Gravity.CENTER);
-        parent.addView(titleView, fullWidth());
+        parent.addView(titleView, screenViews.fullWidth());
 
-        TextView bodyView = createText(body, 13, R.color.text_secondary, false);
+        TextView bodyView = screenViews.createText(body, 13, R.color.text_secondary, false);
         bodyView.setGravity(android.view.Gravity.CENTER);
         bodyView.setPadding(0, dp(6), 0, 0);
-        parent.addView(bodyView, fullWidth());
+        parent.addView(bodyView, screenViews.fullWidth());
     }
 
     private String percentageText(double value) {
@@ -3956,7 +3912,7 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private LinearLayout createCalendarPeriodHeader(Map<LocalDate, List<TaskVisibleOccurrence>> tasksByDate) {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
 
         LinearLayout row = new LinearLayout(this);
@@ -3971,7 +3927,7 @@ public final class MainActivity extends ThemedCompatActivity {
         previous.setOnClickListener(view -> moveCalendarPeriod(-1));
         row.addView(previous, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
-        TextView title = createText(calendarPeriodTitle(),
+        TextView title = screenViews.createText(calendarPeriodTitle(),
                 17,
                 R.color.text_primary,
                 true);
@@ -3989,7 +3945,7 @@ public final class MainActivity extends ThemedCompatActivity {
                         : getString(R.string.main_calendar_next_month));
         next.setOnClickListener(view -> moveCalendarPeriod(1));
         row.addView(next, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        card.addView(row, fullWidth());
+        card.addView(row, screenViews.fullWidth());
 
         int taskCount = periodTaskCount(tasksByDate);
         String periodLabel = calendarMode == CALENDAR_MODE_YEAR
@@ -3997,7 +3953,7 @@ public final class MainActivity extends ThemedCompatActivity {
                 : calendarMode == CALENDAR_MODE_WEEK
                         ? getString(R.string.main_calendar_period_week)
                         : getString(R.string.main_calendar_period_month);
-        TextView meta = createText(taskCount == 0
+        TextView meta = screenViews.createText(taskCount == 0
                         ? getString(R.string.main_calendar_no_tasks_filtered)
                         : taskCount + " " + taskCountWord(taskCount) + " " + periodLabel,
                 13,
@@ -4009,11 +3965,11 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private TextView createMonthNavButton(String text, String description) {
-        TextView button = createText(text, 28, R.color.text_primary, true);
+        TextView button = screenViews.createText(text, 28, R.color.text_primary, true);
         button.setGravity(android.view.Gravity.CENTER);
         button.setContentDescription(description);
         button.setClickable(true);
-        button.setBackground(createRoundedBackground(
+        button.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.secondary_button_background),
                 0,
                 8
@@ -4023,14 +3979,14 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private LinearLayout createCalendarGrid(Map<LocalDate, List<TaskVisibleOccurrence>> tasksByDate) {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(8), dp(8), dp(8), dp(8));
 
         LinearLayout weekdays = new LinearLayout(this);
         weekdays.setOrientation(LinearLayout.HORIZONTAL);
         String[] labels = getResources().getStringArray(R.array.main_weekdays_short_lower);
         for (String label : labels) {
-            TextView text = createText(label, 12, R.color.text_secondary, true);
+            TextView text = screenViews.createText(label, 12, R.color.text_secondary, true);
             text.setGravity(android.view.Gravity.CENTER);
             weekdays.addView(text, new LinearLayout.LayoutParams(
                     0,
@@ -4038,7 +3994,7 @@ public final class MainActivity extends ThemedCompatActivity {
                     1
             ));
         }
-        card.addView(weekdays, fullWidth());
+        card.addView(weekdays, screenViews.fullWidth());
 
         LocalDate firstVisibleDay = firstVisibleCalendarDay(displayedCalendarMonth);
         for (int week = 0; week < 6; week++) {
@@ -4058,14 +4014,14 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private LinearLayout createCalendarWeekGrid(Map<LocalDate, List<TaskVisibleOccurrence>> tasksByDate) {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(8), dp(8), dp(8), dp(8));
 
         LinearLayout weekdays = new LinearLayout(this);
         weekdays.setOrientation(LinearLayout.HORIZONTAL);
         String[] labels = getResources().getStringArray(R.array.main_weekdays_short_lower);
         for (String label : labels) {
-            TextView text = createText(label, 12, R.color.text_secondary, true);
+            TextView text = screenViews.createText(label, 12, R.color.text_secondary, true);
             text.setGravity(android.view.Gravity.CENTER);
             weekdays.addView(text, new LinearLayout.LayoutParams(
                     0,
@@ -4073,7 +4029,7 @@ public final class MainActivity extends ThemedCompatActivity {
                     1
             ));
         }
-        card.addView(weekdays, fullWidth());
+        card.addView(weekdays, screenViews.fullWidth());
 
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -4101,7 +4057,7 @@ public final class MainActivity extends ThemedCompatActivity {
         cell.setGravity(android.view.Gravity.CENTER);
         cell.setClickable(true);
         cell.setPadding(dp(2), dp(4), dp(2), dp(4));
-        cell.setBackground(createRoundedBackground(
+        cell.setBackground(screenViews.createRoundedBackground(
                 getColor(today ? R.color.calendar_today_background : R.color.card_background),
                 selected ? getColor(R.color.chip_selected_stroke) : 0,
                 8
@@ -4109,7 +4065,7 @@ public final class MainActivity extends ThemedCompatActivity {
         cell.setOnClickListener(view -> selectCalendarDate(date));
 
         CalendarTaskSummary summary = summarizeCalendarDayOccurrences(tasksByDate.get(date));
-        TextView dayNumber = createText(String.valueOf(date.getDayOfMonth()),
+        TextView dayNumber = screenViews.createText(String.valueOf(date.getDayOfMonth()),
                 14,
                 inDisplayedMonth || selected ? R.color.text_primary : R.color.text_secondary,
                 selected || today);
@@ -4119,7 +4075,7 @@ public final class MainActivity extends ThemedCompatActivity {
                 dp(24)
         ));
 
-        TextView count = createText(String.valueOf(summary.totalTaskCount),
+        TextView count = screenViews.createText(String.valueOf(summary.totalTaskCount),
                 10,
                 summary.totalTaskCount > 0 ? R.color.text_secondary : R.color.calendar_indicator_inactive,
                 summary.totalTaskCount > 0);
@@ -4149,7 +4105,7 @@ public final class MainActivity extends ThemedCompatActivity {
 
     private void addStatusIndicator(LinearLayout row, boolean active, int activeColor, int leftMargin) {
         View indicator = new View(this);
-        indicator.setBackground(createCircleBackground(getColor(active
+        indicator.setBackground(screenViews.createCircleBackground(getColor(active
                 ? activeColor
                 : R.color.calendar_indicator_inactive)));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(6), dp(6));
@@ -4158,7 +4114,7 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private LinearLayout createSelectedDayTaskList(Map<LocalDate, List<TaskVisibleOccurrence>> tasksByDate) {
-        LinearLayout card = createCardContainer();
+        LinearLayout card = screenViews.createCardContainer();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
 
         LocalDate date = selectedCalendarDate == null ? LocalDate.now() : selectedCalendarDate;
@@ -4171,17 +4127,17 @@ public final class MainActivity extends ThemedCompatActivity {
 
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.VERTICAL);
-        TextView title = createText(capitalize(CALENDAR_DAY_HEADER_FORMAT.format(date)),
+        TextView title = screenViews.createText(capitalize(CALENDAR_DAY_HEADER_FORMAT.format(date)),
                 17,
                 R.color.text_primary,
                 true);
-        header.addView(title, fullWidth());
-        TextView count = createText(dayTasks.size() + " " + taskCountWord(dayTasks.size()),
+        header.addView(title, screenViews.fullWidth());
+        TextView count = screenViews.createText(dayTasks.size() + " " + taskCountWord(dayTasks.size()),
                 13,
                 R.color.text_secondary,
                 false);
         header.addView(count, fullWidthWithTopMargin(dp(3)));
-        card.addView(header, fullWidth());
+        card.addView(header, screenViews.fullWidth());
 
         if (dayTasks.isEmpty()) {
             LinearLayout empty = new LinearLayout(this);
@@ -4189,14 +4145,14 @@ public final class MainActivity extends ThemedCompatActivity {
             empty.setGravity(android.view.Gravity.CENTER);
             empty.setPadding(0, dp(18), 0, dp(10));
 
-            TextView emptyTitle = createText(getString(R.string.main_day_empty_title), 15, R.color.text_primary, true);
+            TextView emptyTitle = screenViews.createText(getString(R.string.main_day_empty_title), 15, R.color.text_primary, true);
             emptyTitle.setGravity(android.view.Gravity.CENTER);
-            empty.addView(emptyTitle, fullWidth());
+            empty.addView(emptyTitle, screenViews.fullWidth());
 
-            TextView emptyBody = createText(getString(R.string.main_day_empty_body), 13, R.color.text_secondary, false);
+            TextView emptyBody = screenViews.createText(getString(R.string.main_day_empty_body), 13, R.color.text_secondary, false);
             emptyBody.setGravity(android.view.Gravity.CENTER);
             empty.addView(emptyBody, fullWidthWithTopMargin(dp(5)));
-            card.addView(empty, fullWidth());
+            card.addView(empty, screenViews.fullWidth());
             return card;
         }
 
@@ -4213,7 +4169,7 @@ public final class MainActivity extends ThemedCompatActivity {
         LinearLayout item = new LinearLayout(this);
         item.setOrientation(LinearLayout.VERTICAL);
         item.setPadding(dp(12), dp(10), dp(12), dp(10));
-        item.setBackground(createRoundedBackground(
+        item.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.card_background),
                 getColor(R.color.card_stroke),
                 8
@@ -4228,11 +4184,11 @@ public final class MainActivity extends ThemedCompatActivity {
         String time = due == null
                 ? getString(R.string.main_no_time)
                 : due.toLocalTime().toString();
-        TextView timeView = createText(time, 13, R.color.text_secondary, true);
+        TextView timeView = screenViews.createText(time, 13, R.color.text_secondary, true);
         timeView.setGravity(android.view.Gravity.CENTER);
         row.addView(timeView, new LinearLayout.LayoutParams(dp(72), ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        TextView title = createText(entry.getTitle(), 15, R.color.text_primary, true);
+        TextView title = screenViews.createText(entry.getTitle(), 15, R.color.text_primary, true);
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
         row.addView(title, new LinearLayout.LayoutParams(
@@ -4240,11 +4196,11 @@ public final class MainActivity extends ThemedCompatActivity {
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 1
         ));
-        item.addView(row, fullWidth());
+        item.addView(row, screenViews.fullWidth());
 
         String meta = calendarHistoryMeta(record);
         if (!meta.isEmpty()) {
-            TextView metaView = createText(meta, 12, R.color.text_secondary, false);
+            TextView metaView = screenViews.createText(meta, 12, R.color.text_secondary, false);
             metaView.setSingleLine(true);
             metaView.setEllipsize(TextUtils.TruncateAt.END);
             item.addView(metaView, fullWidthWithTopMargin(dp(6)));
@@ -4282,7 +4238,7 @@ public final class MainActivity extends ThemedCompatActivity {
         LinearLayout item = new LinearLayout(this);
         item.setOrientation(LinearLayout.VERTICAL);
         item.setPadding(dp(12), dp(10), dp(12), dp(10));
-        item.setBackground(createRoundedBackground(
+        item.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.chip_background),
                 getColor(R.color.chip_stroke),
                 8
@@ -4323,19 +4279,16 @@ public final class MainActivity extends ThemedCompatActivity {
         String time = task.getReminderAt() == null
                 ? getString(R.string.main_no_time)
                 : task.getReminderAt().toLocalTime().toString();
-        TextView timeView = createText(time, 13, R.color.text_secondary, true);
+        TextView timeView = screenViews.createText(time, 13, R.color.text_secondary, true);
         timeView.setGravity(android.view.Gravity.CENTER);
         timeView.setTag(R.id.tag_reminder_quick_tab_swipe, Boolean.TRUE);
         row.addView(timeView, new LinearLayout.LayoutParams(dp(72), ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        TextView title = createText(task.getTitle(), 15, R.color.text_primary, true);
+        TextView title = screenViews.createText(task.getTitle(), 15, R.color.text_primary, true);
         title.setMaxLines(2);
         title.setEllipsize(TextUtils.TruncateAt.END);
         title.setHorizontallyScrolling(false);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            title.setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY);
-            title.setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE);
-        }
+        screenViews.wrapTaskTitle(title);
         row.addView(title, new LinearLayout.LayoutParams(
                 0,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -4349,11 +4302,11 @@ public final class MainActivity extends ThemedCompatActivity {
             row.addView(expandButton, expandParams);
         }
 
-        item.addView(row, fullWidth());
+        item.addView(row, screenViews.fullWidth());
 
         String meta = calendarTaskMeta(task);
         if (!meta.isEmpty()) {
-            TextView metaView = createText(meta, 12, R.color.text_secondary, false);
+            TextView metaView = screenViews.createText(meta, 12, R.color.text_secondary, false);
             metaView.setSingleLine(true);
             metaView.setEllipsize(TextUtils.TruncateAt.END);
             item.addView(metaView, fullWidthWithTopMargin(dp(6)));
@@ -4872,7 +4825,7 @@ public final class MainActivity extends ThemedCompatActivity {
         LinearLayout item = new LinearLayout(this);
         item.setOrientation(LinearLayout.VERTICAL);
         item.setPadding(dp(14), dp(12), dp(14), dp(12));
-        item.setBackground(createCardBackground());
+        item.setBackground(screenViews.createCardBackground());
 
         LinearLayout titleRow = new LinearLayout(this);
         titleRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -4913,14 +4866,6 @@ public final class MainActivity extends ThemedCompatActivity {
         return item;
     }
 
-    private GradientDrawable createCardBackground() {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(getColor(R.color.card_background));
-        drawable.setCornerRadius(dp(8));
-        drawable.setStroke(dp(1), getColor(R.color.card_stroke));
-        return drawable;
-    }
-
     private View createTaskView(ObsidianTask task) {
         FrameLayout wrapper = new FrameLayout(this);
         wrapper.setTag(R.id.tag_task_row_key, task.getTaskKey());
@@ -4932,9 +4877,9 @@ public final class MainActivity extends ThemedCompatActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT
         ));
 
-        LinearLayout item = createCardContainer();
+        LinearLayout item = screenViews.createCardContainer();
         if (selected) {
-            item.setBackground(createRoundedBackground(
+            item.setBackground(screenViews.createRoundedBackground(
                     getColor(R.color.chip_selected_background),
                     getColor(R.color.chip_selected_stroke),
                     8
@@ -4973,14 +4918,11 @@ public final class MainActivity extends ThemedCompatActivity {
         completeParams.setMargins(0, 0, dp(10), 0);
         titleRow.addView(completeButton, completeParams);
 
-        TextView title = createText(task.getTitle(), 16, R.color.text_primary, true);
+        TextView title = screenViews.createText(task.getTitle(), 16, R.color.text_primary, true);
         title.setMaxLines(3);
         title.setEllipsize(TextUtils.TruncateAt.END);
         title.setHorizontallyScrolling(false);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            title.setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY);
-            title.setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE);
-        }
+        screenViews.wrapTaskTitle(title);
         titleRow.addView(title, new LinearLayout.LayoutParams(
                 0,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -5002,7 +4944,7 @@ public final class MainActivity extends ThemedCompatActivity {
             titleRow.addView(expandButton, expandParams);
         }
 
-        item.addView(titleRow, fullWidth());
+        item.addView(titleRow, screenViews.fullWidth());
         item.addView(createMetaLine(
                         R.drawable.ic_clock,
                         task.getReminderAt() == null
@@ -5024,7 +4966,7 @@ public final class MainActivity extends ThemedCompatActivity {
 
         String secondary = formatSecondaryTaskMeta(task);
         if (!secondary.isEmpty()) {
-            TextView secondaryMeta = createText(secondary, 11, R.color.text_secondary, false);
+            TextView secondaryMeta = screenViews.createText(secondary, 11, R.color.text_secondary, false);
             secondaryMeta.setMaxLines(2);
             secondaryMeta.setEllipsize(TextUtils.TruncateAt.END);
             item.addView(secondaryMeta, fullWidthWithTopMargin(dp(8)));
@@ -5053,7 +4995,7 @@ public final class MainActivity extends ThemedCompatActivity {
 
     private FrameLayout createSwipeActionBackground(ObsidianTask task) {
         FrameLayout background = new FrameLayout(this);
-        background.setBackground(createRoundedBackground(
+        background.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.card_background),
                 getColor(R.color.card_stroke),
                 8
@@ -5128,7 +5070,7 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private View createSubtaskSummaryRow(ObsidianTask task) {
-        TextView progress = createText(formatSubtaskProgress(task), 12, R.color.text_secondary, false);
+        TextView progress = screenViews.createText(formatSubtaskProgress(task), 12, R.color.text_secondary, false);
         progress.setSingleLine(true);
         progress.setEllipsize(TextUtils.TruncateAt.END);
         progress.setPadding(0, dp(2), 0, 0);
@@ -5179,7 +5121,7 @@ public final class MainActivity extends ThemedCompatActivity {
         list.setOrientation(LinearLayout.HORIZONTAL);
         list.setPadding(dp(10), dp(2), 0, 0);
         View rail = new View(this);
-        rail.setBackground(createRoundedBackground(
+        rail.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.card_stroke),
                 0,
                 99
@@ -5214,7 +5156,7 @@ public final class MainActivity extends ThemedCompatActivity {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
         row.setPadding(dp(9), dp(7), dp(8), dp(7));
-        row.setBackground(createRoundedBackground(
+        row.setBackground(screenViews.createRoundedBackground(
                 getColor(R.color.background),
                 getColor(R.color.chip_stroke),
                 8
@@ -5242,18 +5184,15 @@ public final class MainActivity extends ThemedCompatActivity {
 
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView title = createText(subtask.getTitle(), 13, R.color.text_primary, true);
+        TextView title = screenViews.createText(subtask.getTitle(), 13, R.color.text_primary, true);
         title.setMaxLines(2);
         title.setEllipsize(TextUtils.TruncateAt.END);
         title.setHorizontallyScrolling(false);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            title.setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY);
-            title.setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE);
-        }
-        texts.addView(title, fullWidth());
+        screenViews.wrapTaskTitle(title);
+        texts.addView(title, screenViews.fullWidth());
         String meta = subtaskMeta(subtask);
         if (!meta.isEmpty()) {
-            TextView metaView = createText(meta, 11, R.color.text_secondary, false);
+            TextView metaView = screenViews.createText(meta, 11, R.color.text_secondary, false);
             metaView.setSingleLine(true);
             metaView.setEllipsize(TextUtils.TruncateAt.END);
             texts.addView(metaView, fullWidthWithTopMargin(dp(1)));
@@ -5296,9 +5235,9 @@ public final class MainActivity extends ThemedCompatActivity {
     }
 
     private TextView createSwipeActionLabel(String text, int backgroundColor, int textColor) {
-        TextView label = createText(text, 13, textColor, true);
+        TextView label = screenViews.createText(text, 13, textColor, true);
         label.setSingleLine(true);
-        label.setBackground(createRoundedBackground(getColor(backgroundColor), 0, 8));
+        label.setBackground(screenViews.createRoundedBackground(getColor(backgroundColor), 0, 8));
         return label;
     }
 
@@ -5532,12 +5471,12 @@ public final class MainActivity extends ThemedCompatActivity {
 
     private TextView createCompletionButton(ObsidianTask task) {
         TaskStatus status = taskStatus(task);
-        TextView button = createText(statusIcon(status), 16, statusIconColor(status), true);
+        TextView button = screenViews.createText(statusIcon(status), 16, statusIconColor(status), true);
         button.setGravity(android.view.Gravity.CENTER);
         button.setContentDescription(isSelectionMode()
                 ? getString(R.string.main_select)
                 : statusIconDescription(status));
-        button.setBackground(createCircleOutlineBackground(
+        button.setBackground(screenViews.createCircleOutlineBackground(
                 getColor(statusIconBackground(status)),
                 getColor(statusIconStroke(status))
         ));
@@ -5639,10 +5578,10 @@ public final class MainActivity extends ThemedCompatActivity {
             label = capitalize(getString(R.string.status_waiting));
         }
 
-        TextView chip = createText(label, 10, textColor, true);
+        TextView chip = screenViews.createText(label, 10, textColor, true);
         chip.setGravity(android.view.Gravity.CENTER);
         chip.setPadding(dp(7), 0, dp(7), 0);
-        chip.setBackground(createRoundedBackground(getColor(background), 0, 8));
+        chip.setBackground(screenViews.createRoundedBackground(getColor(background), 0, 8));
         RegstarUi.feedback(chip);
         return chip;
     }
@@ -5664,7 +5603,7 @@ public final class MainActivity extends ThemedCompatActivity {
         icon.setColorFilter(getColor(R.color.text_secondary));
         row.addView(icon, new LinearLayout.LayoutParams(dp(15), dp(15)));
 
-        TextView textView = createText(value, 12, R.color.text_secondary, false);
+        TextView textView = screenViews.createText(value, 12, R.color.text_secondary, false);
         textView.setMaxLines(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setSingleLine(true);
@@ -6264,7 +6203,7 @@ public final class MainActivity extends ThemedCompatActivity {
         }
         chip.setTextColor(getColor(selected ? R.color.chip_selected_text : R.color.chip_text));
         chip.setTypeface(Typeface.DEFAULT, selected ? Typeface.BOLD : Typeface.NORMAL);
-        chip.setBackground(createRoundedBackground(
+        chip.setBackground(screenViews.createRoundedBackground(
                 getColor(selected ? R.color.chip_selected_background : R.color.chip_background),
                 getColor(selected ? R.color.chip_selected_stroke : R.color.chip_stroke),
                 8
@@ -6272,27 +6211,20 @@ public final class MainActivity extends ThemedCompatActivity {
         RegstarUi.feedback(chip);
     }
 
-    private LinearLayout.LayoutParams fullWidth() {
-        return new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-        );
-    }
-
     private LinearLayout.LayoutParams fullWidthWithBottomMargin() {
-        LinearLayout.LayoutParams params = fullWidth();
+        LinearLayout.LayoutParams params = screenViews.fullWidth();
         params.setMargins(0, 0, 0, dp(12));
         return params;
     }
 
     private LinearLayout.LayoutParams fullWidthWithBottomMargin(int bottomMargin) {
-        LinearLayout.LayoutParams params = fullWidth();
+        LinearLayout.LayoutParams params = screenViews.fullWidth();
         params.setMargins(0, 0, 0, bottomMargin);
         return params;
     }
 
     private LinearLayout.LayoutParams fullWidthWithTopMargin(int topMargin) {
-        LinearLayout.LayoutParams params = fullWidth();
+        LinearLayout.LayoutParams params = screenViews.fullWidth();
         params.setMargins(0, topMargin, 0, 0);
         return params;
     }
@@ -6302,60 +6234,6 @@ public final class MainActivity extends ThemedCompatActivity {
             return "";
         }
         return text.substring(0, 1).toUpperCase(Locale.getDefault()) + text.substring(1);
-    }
-
-    private GradientDrawable createRoundedBackground(int color, int strokeColor, int radiusDp) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(RegstarUi.radius(radiusDp)));
-        if (strokeColor != 0) {
-            drawable.setStroke(dp(1), strokeColor);
-        }
-        return drawable;
-    }
-
-    private GradientDrawable createTopRoundedBackground(int color, int strokeColor, int radiusDp) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        float radius = dp(RegstarUi.radius(radiusDp));
-        drawable.setCornerRadii(new float[]{
-                radius, radius,
-                radius, radius,
-                0f, 0f,
-                0f, 0f
-        });
-        if (strokeColor != 0) {
-            drawable.setStroke(dp(1), strokeColor);
-        }
-        return drawable;
-    }
-
-    private GradientDrawable createRightRoundedBackground(int color, int radiusDp) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        float radius = dp(RegstarUi.radius(radiusDp));
-        drawable.setCornerRadii(new float[]{
-                0f, 0f,
-                radius, radius,
-                radius, radius,
-                0f, 0f
-        });
-        return drawable;
-    }
-
-    private GradientDrawable createCircleBackground(int color) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setShape(GradientDrawable.OVAL);
-        drawable.setColor(color);
-        return drawable;
-    }
-
-    private GradientDrawable createCircleOutlineBackground(int color, int strokeColor) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setShape(GradientDrawable.OVAL);
-        drawable.setColor(color);
-        drawable.setStroke(dp(2), strokeColor);
-        return drawable;
     }
 
     private String compactSourceName(TaskParseResult parseResult) {
@@ -6425,5 +6303,4 @@ public final class MainActivity extends ThemedCompatActivity {
         return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
     }
 }
-
 
