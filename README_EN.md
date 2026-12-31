@@ -4,15 +4,18 @@
 
 # NotifyMark
 
-An Android app for local reminders backed by Markdown tasks: it reads selected notes, schedules notifications, and writes task changes back to the source Markdown.
+Turn Markdown tasks into local Android reminders. NotifyMark reads your notes, sends notifications and saves changes back to the original file.
 
-[![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-0A7EA4?style=for-the-badge&logo=android&logoColor=white)](#requirements)
+[Download APK · v0.11.0-beta.1](https://github.com/Regstar2/notify-mark/releases/download/v0.11.0-beta.1/NotifyMark-v0.11.0-beta.1.apk)
+
+[![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-247E78?style=for-the-badge&logo=android&logoColor=white)](#requirements)
 
 [Русский](README.md) · **English**
 
+[Screenshots](#screenshots) ·
 [Quick start](#quick-start) ·
 [Documentation](#documentation) ·
-[Releases](../../releases) ·
+[Releases](https://github.com/Regstar2/notify-mark/releases) ·
 [Feedback](#feedback)
 
 </div>
@@ -21,22 +24,31 @@ An Android app for local reminders backed by Markdown tasks: it reads selected n
 
 ## About
 
-NotifyMark keeps reminders next to ordinary Markdown tasks and does not require a separate server. A source can be app-owned storage, an individual Markdown document, or a folder selected through the Android Storage Access Framework (SAF).
+Start with the built-in file or select a note or folder using the Android file picker. Mark a task as done from a notification and NotifyMark updates the matching Markdown line. No server is required.
 
-Markdown remains the source of truth: the app parses task lines, shows them in list and calendar views, schedules local reminders, and updates the source line after completion, skip, or editing.
+## Screenshots
+
+Select a screenshot to view it at full resolution.
+
+| Tasks | Calendar | Task editor |
+|:---:|:---:|:---:|
+| [![Active tasks and due dates, light theme](docs/assets/screenshots/tasks.png)](docs/assets/screenshots/tasks.png) | [![Monthly calendar, light theme](docs/assets/screenshots/calendar.png)](docs/assets/screenshots/calendar.png) | [![Setting a weekly reminder, light theme](docs/assets/screenshots/editor.png)](docs/assets/screenshots/editor.png) |
+| [![Active tasks and due dates, dark theme](docs/assets/screenshots/tasks-dark.png)](docs/assets/screenshots/tasks-dark.png) | [![Weekly schedule, dark theme](docs/assets/screenshots/week-dark.png)](docs/assets/screenshots/week-dark.png) | [![Setting a weekly reminder, dark theme](docs/assets/screenshots/editor-dark.png)](docs/assets/screenshots/editor-dark.png) |
+
+*NotifyMark v0.11.0-beta.1 on Android 10 with sample Markdown tasks. The app interface is in Russian.*
 
 ## Project status
 
 | Area | Status |
 |---|---|
 | Main Android client | **Beta** |
-| First public version | Published as `v0.10.1-beta.1` (October 3, 2026); signed APK and SHA-256 are available in GitHub Releases |
+| Current version | [v0.11.0-beta.1](https://github.com/Regstar2/notify-mark/releases/tag/v0.11.0-beta.1) |
 | Native NotifyMark format | Implemented |
 | Obsidian Tasks compatibility | Partial, with documented limitations |
 | Release pipeline | Signed APK, security audit, signature verification, and SHA-256 are automated |
 | UI language | Russian; English UI localization is not part of this beta |
 
-Beta does not mean confirmed stability. The release workflow runs CI and release checks when publishing; this README does not confirm a separate manual installation test of the published APK on a device.
+Back up important notes before connecting them. This beta writes changes directly to your files.
 
 ## Features
 
@@ -62,7 +74,7 @@ adb install -r ".\app\build\outputs\apk\debug\app-debug.apk"
 
 After launch, use app-owned storage or connect a Markdown file/folder and grant the required Android permissions.
 
-For normal installation, use the signed APK from [GitHub Releases](../../releases/tag/v0.11.0-beta.1), not a debug build.
+For normal installation, use the signed APK from [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.11.0-beta.1), not a debug build.
 
 ## Requirements
 
@@ -79,7 +91,7 @@ Building from source requires JDK 17 and Android SDK 35.
 
 To install the published `v0.11.0-beta.1`:
 
-1. Open [GitHub Releases](../../releases/tag/v0.11.0-beta.1).
+1. Open [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.11.0-beta.1).
 2. Download `NotifyMark-v0.11.0-beta.1.apk` and `NotifyMark-v0.11.0-beta.1.apk.sha256`.
 3. Verify the APK SHA-256 against the published checksum file.
 4. Allow APK installation from the selected source if Android requests it.
