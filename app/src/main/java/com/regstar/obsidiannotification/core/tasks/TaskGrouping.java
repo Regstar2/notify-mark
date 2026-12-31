@@ -49,6 +49,14 @@ public final class TaskGrouping {
         }
     }
 
+    public static String fallbackGroupLabel() {
+        return "en".equals(java.util.Locale.getDefault().getLanguage()) ? "No group" : FALLBACK_GROUP_LABEL;
+    }
+
+    public static String fallbackTagLabel() {
+        return "en".equals(java.util.Locale.getDefault().getLanguage()) ? "No tag" : FALLBACK_TAG_LABEL;
+    }
+
     private TaskGrouping() {
     }
 
@@ -222,17 +230,17 @@ public final class TaskGrouping {
 
         if (UserPreferences.GROUPING_GROUP.equals(mode)) {
             if (group.isEmpty()) {
-                return new Bucket(FALLBACK_GROUP_KEY, FALLBACK_GROUP_LABEL);
+                return new Bucket(FALLBACK_GROUP_KEY, fallbackGroupLabel());
             }
             return new Bucket(group, group);
         }
         if (UserPreferences.GROUPING_TAG.equals(mode)) {
             if (tags.isEmpty()) {
-                return new Bucket(FALLBACK_TAG_KEY, FALLBACK_TAG_LABEL);
+                return new Bucket(FALLBACK_TAG_KEY, fallbackTagLabel());
             }
             String tag = normalizeTag(tags.get(0));
             if (tag.isEmpty()) {
-                return new Bucket(FALLBACK_TAG_KEY, FALLBACK_TAG_LABEL);
+                return new Bucket(FALLBACK_TAG_KEY, fallbackTagLabel());
             }
             return new Bucket(tag, tag);
         }
@@ -254,18 +262,18 @@ public final class TaskGrouping {
     private static Bucket explicitGroupBucket(ObsidianTask task) {
         String group = normalizeGroup(task.getGroup());
         if (group.isEmpty()) {
-            return new Bucket(FALLBACK_GROUP_KEY, FALLBACK_GROUP_LABEL);
+            return new Bucket(FALLBACK_GROUP_KEY, fallbackGroupLabel());
         }
         return new Bucket(group, group);
     }
 
     private static Bucket tagBucket(ObsidianTask task) {
         if (task.getTags().isEmpty()) {
-            return new Bucket(FALLBACK_TAG_KEY, FALLBACK_TAG_LABEL);
+            return new Bucket(FALLBACK_TAG_KEY, fallbackTagLabel());
         }
         String tag = normalizeTag(task.getTags().get(0));
         if (tag.isEmpty()) {
-            return new Bucket(FALLBACK_TAG_KEY, FALLBACK_TAG_LABEL);
+            return new Bucket(FALLBACK_TAG_KEY, fallbackTagLabel());
         }
         return new Bucket(tag, tag);
     }

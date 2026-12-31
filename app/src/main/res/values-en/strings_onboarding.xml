@@ -1,0 +1,13 @@
+<resources>
+  <string name="onboarding_subtitle">Choose where to store and read Markdown tasks.</string>
+  <string name="onboarding_internal_title">Built-in storage</string>
+  <string name="onboarding_internal_body">Keep Markdown files inside the app. Start without choosing a folder.</string>
+  <string name="onboarding_internal_cta">Quick start</string>
+  <string name="onboarding_external_title">External Markdown files</string>
+  <string name="onboarding_external_body">Choose files and folders with the Android file picker. Works with Syncthing, other sync tools and local Markdown files.</string>
+  <string name="onboarding_external_cta">Connect folder</string>
+  <string name="onboarding_note">You can switch storage in settings. Switching does not move your tasks.</string>
+  <string name="onboarding_internal_prepare_error">Could not set up built-in storage</string>
+  <string name="onboarding_internal_prepare_error_prefix">Could not set up built-in storage: %1$s</string>
+  <string name="onboarding_internal_prepare_fallback">check access to app storage</string>
+</resources>

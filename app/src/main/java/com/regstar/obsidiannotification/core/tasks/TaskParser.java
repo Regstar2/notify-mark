@@ -191,7 +191,7 @@ public final class TaskParser {
             String displayTitle = title.isEmpty() ? titleBody : title;
             displayTitle = displayTitle.replaceAll("\\s{2,}", " ").trim();
             if (displayTitle.isEmpty()) {
-                displayTitle = "\u0417\u0430\u0434\u0430\u0447\u0430 \u0431\u0435\u0437 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f";
+                displayTitle = "en".equals(java.util.Locale.getDefault().getLanguage()) ? "Untitled task" : "Задача без названия";
             }
 
             TaskSyntaxStyle syntaxStyle = detectSyntaxStyle(body, format, obsidian);

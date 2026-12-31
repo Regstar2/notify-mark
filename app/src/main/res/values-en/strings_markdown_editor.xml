@@ -1,0 +1,26 @@
+<resources>
+  <string name="markdown_editor_open_error">Could not open Markdown file</string>
+  <string name="markdown_editor_hint">Editing the entire Markdown file. The task line is highlighted on opening.</string>
+  <string name="markdown_editor_title">Markdown file</string>
+  <string name="markdown_editor_source_unavailable">Source unavailable</string>
+  <string name="markdown_editor_file_closed">No file open</string>
+  <string name="markdown_editor_check_source_access">Check access to the source</string>
+  <string name="markdown_editor_full_markdown_line">Full Markdown, line %1$d</string>
+  <string name="markdown_editor_open_error_prefix">Could not open Markdown file: %1$s</string>
+  <string name="markdown_editor_insert_due">Insert @due(...)</string>
+  <string name="markdown_editor_insert_repeat">Insert @repeat(15m)</string>
+  <string name="markdown_editor_insert_repeat_until_done">Insert @repeatUntilDone(15m)</string>
+  <string name="markdown_editor_insert_tag">Insert @tag(work)</string>
+  <string name="markdown_editor_insert_priority">Insert @priority(medium)</string>
+  <string name="markdown_editor_insert_group">Insert @group(default)</string>
+  <string name="markdown_editor_saved">Markdown saved</string>
+  <string name="markdown_editor_save_failed">Could not save Markdown file</string>
+  <string name="markdown_editor_conflict_title">File changed</string>
+  <string name="markdown_editor_conflict_message">The file changed after you opened the editor.</string>
+  <string name="markdown_editor_conflict_prompt">Overwrite it with the editor contents?</string>
+  <string name="markdown_editor_dirty">unsaved</string>
+  <string name="markdown_editor_clean">saved</string>
+  <string name="markdown_editor_discard_title">Discard changes?</string>
+  <string name="markdown_editor_discard_message">Your Markdown changes will be lost.</string>
+  <string name="markdown_editor_not_selected">not selected</string>
+</resources>

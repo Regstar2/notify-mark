@@ -1,0 +1,24 @@
+<resources>
+  <string name="about_back">Back</string>
+  <string name="about_hero_subtitle">Local reminders from your Markdown notes</string>
+  <string name="about_section_what_title">About NotifyMark</string>
+  <string name="about_section_what_body">NotifyMark reads tasks from selected files and folders and shows Android reminders when they are due. You can manage tasks on your phone and keep using your note editor.</string>
+  <string name="about_section_features_title">Features</string>
+  <string name="about_feature_read_markdown">Read tasks from Markdown files</string>
+  <string name="about_feature_sources">Use one file, multiple files or folders</string>
+  <string name="about_feature_notifications">Get local Android notifications</string>
+  <string name="about_feature_repeat">Repeat tasks or reminders until completion</string>
+  <string name="about_feature_editing">Edit tasks and manage subtasks</string>
+  <string name="about_section_privacy_title">Data and privacy</string>
+  <string name="about_section_privacy_body">Your tasks stay in the Markdown files you select. NotifyMark uses local Android notifications and requires no cloud service.</string>
+  <string name="about_section_tech_title">Technical details</string>
+  <string name="about_info_version">App version</string>
+  <string name="about_info_storage_mode">Source mode</string>
+  <string name="about_info_theme">Theme</string>
+  <string name="about_theme_dark">Dark</string>
+  <string name="about_theme_light">Light</string>
+  <string name="about_theme_system">System</string>
+  <string name="about_info_syntax">Task format</string>
+  <string name="about_info_syntax_value">@due(...) @repeat(...) @repeatUntilDone(...) @grace(...) @tag(...) @priority(...) @group(...)</string>
+  <string name="about_info_auto_skip">Auto-skip is an app setting. Tasks can be skipped after the due time, grace period and delay. See Help.</string>
+</resources>

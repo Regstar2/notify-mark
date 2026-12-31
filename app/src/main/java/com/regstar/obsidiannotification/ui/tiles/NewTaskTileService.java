@@ -24,7 +24,13 @@ public final class NewTaskTileService extends TileService {
             );
             startActivityAndCollapse(pendingIntent);
         } else {
-            startActivityAndCollapse(launchIntent);
+            launchBeforeAndroid14(launchIntent);
         }
+    }
+
+    // The PendingIntent overload is available only on API 34 and newer.
+    @android.annotation.SuppressLint("StartActivityAndCollapseDeprecated")
+    private void launchBeforeAndroid14(Intent intent) {
+        startActivityAndCollapse(intent);
     }
 }

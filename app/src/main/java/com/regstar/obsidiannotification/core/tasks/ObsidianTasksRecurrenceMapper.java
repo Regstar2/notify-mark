@@ -21,7 +21,9 @@ final class ObsidianTasksRecurrenceMapper {
     private static final Pattern EVERY_WEEK_WHEN_DONE =
             Pattern.compile("(?i)^every\\s+week\\s+when\\s+done$");
     private static final Pattern EVERY_WEEK_ON =
-            Pattern.compile("(?i)^every\\s+week\\s+on\\s+(.+)$");
+            Pattern.compile("(?i)^every (?:(\\d+) )?weeks? on (.+)$");
+    private static final Pattern MONTHLY =
+            Pattern.compile("(?i)^every (?:(\\d+) )?months?(?: on (?:the )?(last day|\\d{1,2}(?:st|nd|rd|th)?))?$");
 
     private ObsidianTasksRecurrenceMapper() {
     }
@@ -79,13 +81,30 @@ final class ObsidianTasksRecurrenceMapper {
         }
 
         Matcher weekOn = EVERY_WEEK_ON.matcher(compact);
-        if (weekOn.find()) {
-            DayOfWeek day = parseDayName(weekOn.group(1));
-            if (day == null) {
-                markUnsupported(unsupportedFlag);
-                return null;
+        if (weekOn.matches()) {
+            int weeks = weekOn.group(1) == null ? 1 : parsePositiveInt(weekOn.group(1));
+            EnumSet<DayOfWeek> days = EnumSet.noneOf(DayOfWeek.class);
+            for (String part : weekOn.group(2).split("(?i) *, *(?:and )?| and ", -1)) {
+                DayOfWeek day = parseDayName(part);
+                if (day == null) {
+                    markUnsupported(unsupportedFlag);
+                    return null;
+                }
+                days.add(day);
             }
-            return RepeatRule.weekly(1, EnumSet.of(day));
+            if (weeks > 0) return RepeatRule.weekly(weeks, days);
+        }
+
+        Matcher monthly = MONTHLY.matcher(compact);
+        if (monthly.matches()) {
+            int months = monthly.group(1) == null ? 1 : parsePositiveInt(monthly.group(1));
+            String selector = monthly.group(2);
+            if (months > 0) {
+                if (selector == null) return RepeatRule.interval(months, RepeatRule.Unit.MONTHS);
+                if (selector.equalsIgnoreCase("last day")) return RepeatRule.monthlyLastDay(months);
+                int day = parsePositiveInt(selector.replaceAll("[a-zA-Z]", ""));
+                if (day >= 1 && day <= 31) return RepeatRule.monthly(months, day);
+            }
         }
 
         markUnsupported(unsupportedFlag);
@@ -126,35 +145,9 @@ final class ObsidianTasksRecurrenceMapper {
     }
 
     private static DayOfWeek parseDayName(String raw) {
-        if (raw == null) {
-            return null;
-        }
-        String token = raw.trim();
-        int cut = token.indexOf(',');
-        if (cut >= 0) {
-            token = token.substring(0, cut).trim();
-        }
-        String v = token.toLowerCase(Locale.ROOT);
-        if (v.startsWith("mon")) {
-            return DayOfWeek.MONDAY;
-        }
-        if (v.startsWith("tue")) {
-            return DayOfWeek.TUESDAY;
-        }
-        if (v.startsWith("wed")) {
-            return DayOfWeek.WEDNESDAY;
-        }
-        if (v.startsWith("thu")) {
-            return DayOfWeek.THURSDAY;
-        }
-        if (v.startsWith("fri")) {
-            return DayOfWeek.FRIDAY;
-        }
-        if (v.startsWith("sat")) {
-            return DayOfWeek.SATURDAY;
-        }
-        if (v.startsWith("sun")) {
-            return DayOfWeek.SUNDAY;
+        String name = raw.trim().toUpperCase(Locale.ROOT);
+        for (DayOfWeek day : DayOfWeek.values()) {
+            if (day.name().equals(name) || day.name().substring(0, 3).equals(name)) return day;
         }
         return null;
     }

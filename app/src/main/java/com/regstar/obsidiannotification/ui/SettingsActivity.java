@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class SettingsActivity extends ThemedActivity {
+    private final SettingsViews screenViews = new SettingsViews(this);
     private static final String EXTRA_SECTION = "section";
     private static final String SECTION_BASIC = "basic";
     private static final String SECTION_SOURCES = "sources";
@@ -149,10 +150,10 @@ public final class SettingsActivity extends ThemedActivity {
         row.setPadding(0, 0, 0, dp(12));
 
         if (back) {
-            Button backButton = createSmallButton("‹");
+            Button backButton = screenViews.createSmallButton("‹");
             backButton.setTextSize(24);
             backButton.setOnClickListener(view -> finish());
-            LinearLayout.LayoutParams backParams = new LinearLayout.LayoutParams(dp(44), dp(42));
+            LinearLayout.LayoutParams backParams = new LinearLayout.LayoutParams(dp(48), dp(48));
             backParams.setMargins(0, 0, dp(8), 0);
             row.addView(backButton, backParams);
         }
@@ -168,42 +169,42 @@ public final class SettingsActivity extends ThemedActivity {
                 1
         ));
 
-        root.addView(row, fullWidth());
+        root.addView(row, screenViews.fullWidth());
     }
 
     private void addSettingsIndex(LinearLayout root) {
-        root.addView(createActionCard(
+        root.addView(screenViews.createActionCard(
                 getString(R.string.settings_section_basic_title),
                 getString(R.string.settings_section_basic_subtitle),
                 () -> openSection(SECTION_BASIC)
         ), fullWidthWithBottomMargin());
-        root.addView(createActionCard(
+        root.addView(screenViews.createActionCard(
                 getString(R.string.settings_section_sources_title),
                 getString(R.string.settings_section_sources_subtitle),
                 () -> openSection(SECTION_SOURCES)
         ), fullWidthWithBottomMargin());
-        root.addView(createActionCard(
+        root.addView(screenViews.createActionCard(
                 getString(R.string.settings_section_notifications_title),
                 getString(R.string.settings_section_notifications_subtitle),
                 () -> openSection(SECTION_NOTIFICATIONS)
         ), fullWidthWithBottomMargin());
-        root.addView(createActionCard(
+        root.addView(screenViews.createActionCard(
                 getString(R.string.settings_section_format_title),
                 getString(R.string.settings_section_format_subtitle),
                 () -> openSection(SECTION_FORMAT)
         ), fullWidthWithBottomMargin());
-        root.addView(createActionCard(
+        root.addView(screenViews.createActionCard(
                 getString(R.string.settings_section_scan_title),
                 getString(R.string.settings_section_scan_subtitle),
                 () -> openSection(SECTION_SCAN)
         ), fullWidthWithBottomMargin());
-        root.addView(createActionCard(
+        root.addView(screenViews.createActionCard(
                 getString(R.string.settings_section_advanced_title),
                 getString(R.string.settings_section_advanced_subtitle),
                 () -> openSection(SECTION_ADVANCED)
         ), fullWidthWithBottomMargin());
 
-        Button closeButton = createButton(getString(R.string.settings_close));
+        Button closeButton = screenViews.createButton(getString(R.string.settings_close));
         closeButton.setOnClickListener(view -> finish());
         root.addView(closeButton, fullWidthWithBottomMargin());
     }
@@ -222,7 +223,7 @@ public final class SettingsActivity extends ThemedActivity {
         } else if (SECTION_ADVANCED.equals(section)) {
             addAdvancedSettings(root);
         } else {
-        root.addView(createDescription(getString(R.string.settings_section_not_found)), fullWidthWithBottomMargin());
+        root.addView(screenViews.createDescription(getString(R.string.settings_section_not_found)), fullWidthWithBottomMargin());
         }
     }
 
@@ -255,27 +256,27 @@ public final class SettingsActivity extends ThemedActivity {
     }
 
     private void addBasicSettings(LinearLayout root) {
-        root.addView(createDescription(
+        root.addView(screenViews.createDescription(
                 getString(R.string.settings_basic_description)
         ), fullWidthWithBottomMargin());
 
-        root.addView(createSubsectionLabel(getString(R.string.settings_open_mode_title)), fullWidth());
+        root.addView(screenViews.createSubsectionLabel(getString(R.string.settings_open_mode_title)), screenViews.fullWidth());
         String mode = EditPreferences.getEditMode(this);
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_edit_mode_ui_title),
                 getString(R.string.settings_edit_mode_ui_subtitle),
                 EditPreferences.MODE_UI.equals(mode),
                 () -> setEditMode(EditPreferences.MODE_UI)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_edit_mode_markdown_title),
                 getString(R.string.settings_edit_mode_markdown_subtitle),
                 EditPreferences.MODE_MARKDOWN.equals(mode),
                 () -> setEditMode(EditPreferences.MODE_MARKDOWN)
         ), fullWidthWithBottomMargin());
 
-        root.addView(createSubsectionLabel(getString(R.string.settings_main_screen_title)), fullWidth());
-        activeFilterButton = createButton("");
+        root.addView(screenViews.createSubsectionLabel(getString(R.string.settings_main_screen_title)), screenViews.fullWidth());
+        activeFilterButton = screenViews.createButton("");
         activeFilterButton.setOnClickListener(view -> {
             UserPreferences.setActiveOnly(this, !UserPreferences.isActiveOnly(this));
             updateActiveFilterButton();
@@ -283,7 +284,7 @@ public final class SettingsActivity extends ThemedActivity {
         updateActiveFilterButton();
         root.addView(activeFilterButton, fullWidthWithBottomMargin());
 
-        showSourceOnMainCheckbox = createCheckBox(
+        showSourceOnMainCheckbox = screenViews.createCheckBox(
                 getString(R.string.settings_show_source_on_main),
                 UserPreferences.shouldShowSourceOnMain(this)
         );
@@ -296,55 +297,55 @@ public final class SettingsActivity extends ThemedActivity {
                 getString(R.string.settings_private_marker_title),
                 UserPreferences.getPrivateMarker(this)
         );
-        root.addView(createDescription(
+        root.addView(screenViews.createDescription(
                 getString(R.string.settings_private_marker_description)
         ), fullWidthWithBottomMargin());
-        Button savePrivateMarkerButton = createButton(getString(R.string.settings_save_private_marker));
+        Button savePrivateMarkerButton = screenViews.createButton(getString(R.string.settings_save_private_marker));
         savePrivateMarkerButton.setOnClickListener(view -> savePrivateMarker());
         root.addView(savePrivateMarkerButton, fullWidthWithBottomMargin());
 
-        root.addView(createSubsectionLabel(getString(R.string.settings_grouping_title)), fullWidth());
+        root.addView(screenViews.createSubsectionLabel(getString(R.string.settings_grouping_title)), screenViews.fullWidth());
         String groupingMode = UserPreferences.getGroupingMode(this);
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_grouping_smart_title),
                 getString(R.string.settings_grouping_smart_subtitle),
                 UserPreferences.GROUPING_SMART.equals(groupingMode),
                 () -> setGroupingMode(UserPreferences.GROUPING_SMART)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_grouping_group_title),
                 getString(R.string.settings_grouping_group_subtitle),
                 UserPreferences.GROUPING_GROUP.equals(groupingMode),
                 () -> setGroupingMode(UserPreferences.GROUPING_GROUP)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_grouping_tag_title),
                 getString(R.string.settings_grouping_tag_subtitle),
                 UserPreferences.GROUPING_TAG.equals(groupingMode),
                 () -> setGroupingMode(UserPreferences.GROUPING_TAG)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_grouping_file_title),
                 getString(R.string.settings_grouping_file_subtitle),
                 UserPreferences.GROUPING_FILE.equals(groupingMode),
                 () -> setGroupingMode(UserPreferences.GROUPING_FILE)
         ), fullWidthWithBottomMargin());
 
-        root.addView(createSubsectionLabel(getString(R.string.settings_theme_title)), fullWidth());
+        root.addView(screenViews.createSubsectionLabel(getString(R.string.settings_theme_title)), screenViews.fullWidth());
         String themeMode = ThemePreferences.getThemeMode(this);
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_theme_system_title),
                 getString(R.string.settings_theme_system_subtitle),
                 ThemePreferences.MODE_SYSTEM.equals(themeMode),
                 () -> setThemeMode(ThemePreferences.MODE_SYSTEM)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_theme_light_title),
                 getString(R.string.settings_theme_light_subtitle),
                 ThemePreferences.MODE_LIGHT.equals(themeMode),
                 () -> setThemeMode(ThemePreferences.MODE_LIGHT)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_theme_dark_title),
                 getString(R.string.settings_theme_dark_subtitle),
                 ThemePreferences.MODE_DARK.equals(themeMode),
@@ -359,36 +360,36 @@ public final class SettingsActivity extends ThemedActivity {
         String externalSubtitle = hasExternalSources
                 ? getString(R.string.settings_external_current_source, compactName(NoteStore.externalSourceLabel(this)))
                 : getString(R.string.storage_external_description_long);
-        root.addView(createDescription(
+        root.addView(screenViews.createDescription(
                 getString(R.string.settings_sources_description)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.storage_internal_label),
                 getString(R.string.storage_internal_description_long),
                 internalSelected,
                 this::switchToInternalStorage
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.storage_external_label),
                 externalSubtitle,
                 !internalSelected,
                 this::activateOrSelectExternalStorage
         ), fullWidthWithBottomMargin());
-        root.addView(createActionCard(
+        root.addView(screenViews.createActionCard(
                 getString(R.string.settings_manage_external_sources),
                 getString(R.string.settings_manage_external_sources_subtitle),
                 this::openSourceManagement
         ), fullWidthWithBottomMargin());
-        root.addView(createDescription(
+        root.addView(screenViews.createDescription(
                 getString(R.string.settings_source_switch_hint)
         ), fullWidthWithBottomMargin());
     }
 
     private void addNotificationSettings(LinearLayout root) {
-        root.addView(createDescription(
+        root.addView(screenViews.createDescription(
                 getString(R.string.settings_notifications_description)
         ), fullWidthWithBottomMargin());
-        root.addView(createActionCard(
+        root.addView(screenViews.createActionCard(
                 getString(R.string.settings_exact_alarms_title),
                 ReminderScheduler.canScheduleExactAlarms(this)
                         ? getString(R.string.settings_exact_alarms_enabled)
@@ -396,12 +397,12 @@ public final class SettingsActivity extends ThemedActivity {
                 this::requestExactAlarmPermission
         ), fullWidthWithBottomMargin());
         addNotificationActionSettings(root);
-        root.addView(createActionCard(
+        root.addView(screenViews.createActionCard(
                 getString(R.string.settings_reschedule_all),
                 getString(R.string.settings_reschedule_all_subtitle),
                 this::rescheduleAll
         ), fullWidthWithBottomMargin());
-        root.addView(createActionCard(
+        root.addView(screenViews.createActionCard(
                 getString(R.string.settings_test_notification),
                 getString(R.string.settings_test_notification_subtitle),
                 this::sendTestNotification
@@ -409,18 +410,18 @@ public final class SettingsActivity extends ThemedActivity {
     }
 
     private void addAdvancedSettings(LinearLayout root) {
-        LinearLayout summaryCard = createSettingsCard();
+        LinearLayout summaryCard = screenViews.createSettingsCard();
         TextView summaryTitle = new TextView(this);
         summaryTitle.setText(getString(R.string.settings_state_title));
         RegstarUi.type(summaryTitle, 14);
         summaryTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         summaryTitle.setTextColor(getColor(R.color.text_primary));
-        summaryCard.addView(summaryTitle, fullWidth());
+        summaryCard.addView(summaryTitle, screenViews.fullWidth());
         statusText = new TextView(this);
         RegstarUi.type(statusText, 14);
         statusText.setTextColor(getColor(R.color.text_secondary));
         statusText.setPadding(0, dp(6), 0, 0);
-        summaryCard.addView(statusText, fullWidth());
+        summaryCard.addView(statusText, screenViews.fullWidth());
         root.addView(summaryCard, fullWidthWithBottomMargin());
         addDebugSettings(root);
     }
@@ -431,31 +432,31 @@ public final class SettingsActivity extends ThemedActivity {
         RegstarUi.type(editTitle, 20);
         editTitle.setTextColor(getColor(R.color.text_primary));
         editTitle.setPadding(0, dp(12), 0, dp(6));
-        root.addView(editTitle, fullWidth());
+        root.addView(editTitle, screenViews.fullWidth());
 
         TextView editDescription = new TextView(this);
         editDescription.setText(getString(R.string.settings_behavior_description));
         RegstarUi.type(editDescription, 14);
         editDescription.setTextColor(getColor(R.color.text_secondary));
         editDescription.setPadding(0, 0, 0, dp(8));
-        root.addView(editDescription, fullWidth());
+        root.addView(editDescription, screenViews.fullWidth());
 
-        root.addView(createSubsectionLabel(getString(R.string.settings_open_mode_title)), fullWidth());
+        root.addView(screenViews.createSubsectionLabel(getString(R.string.settings_open_mode_title)), screenViews.fullWidth());
         String mode = EditPreferences.getEditMode(this);
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_edit_mode_ui_title),
                 getString(R.string.settings_edit_mode_ui_subtitle),
                 EditPreferences.MODE_UI.equals(mode),
                 () -> setEditMode(EditPreferences.MODE_UI)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_edit_mode_markdown_title),
                 getString(R.string.settings_edit_mode_markdown_subtitle),
                 EditPreferences.MODE_MARKDOWN.equals(mode),
                 () -> setEditMode(EditPreferences.MODE_MARKDOWN)
         ), fullWidthWithBottomMargin());
 
-        activeFilterButton = createButton("");
+        activeFilterButton = screenViews.createButton("");
         activeFilterButton.setOnClickListener(view -> {
             UserPreferences.setActiveOnly(this, !UserPreferences.isActiveOnly(this));
             updateActiveFilterButton();
@@ -464,27 +465,27 @@ public final class SettingsActivity extends ThemedActivity {
         updateActiveFilterButton();
         root.addView(activeFilterButton, fullWidthWithBottomMargin());
 
-        root.addView(createSubsectionLabel(getString(R.string.settings_main_grouping_title)), fullWidth());
+        root.addView(screenViews.createSubsectionLabel(getString(R.string.settings_main_grouping_title)), screenViews.fullWidth());
         String groupingMode = UserPreferences.getGroupingMode(this);
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_grouping_smart_title),
                 getString(R.string.settings_grouping_smart_subtitle),
                 UserPreferences.GROUPING_SMART.equals(groupingMode),
                 () -> setGroupingMode(UserPreferences.GROUPING_SMART)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_grouping_group_title),
                 getString(R.string.settings_grouping_group_subtitle),
                 UserPreferences.GROUPING_GROUP.equals(groupingMode),
                 () -> setGroupingMode(UserPreferences.GROUPING_GROUP)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_grouping_tag_title),
                 getString(R.string.settings_grouping_tag_subtitle),
                 UserPreferences.GROUPING_TAG.equals(groupingMode),
                 () -> setGroupingMode(UserPreferences.GROUPING_TAG)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_grouping_file_title),
                 getString(R.string.settings_grouping_file_subtitle),
                 UserPreferences.GROUPING_FILE.equals(groupingMode),
@@ -498,29 +499,29 @@ public final class SettingsActivity extends ThemedActivity {
         RegstarUi.type(appearanceTitle, 20);
         appearanceTitle.setTextColor(getColor(R.color.text_primary));
         appearanceTitle.setPadding(0, dp(12), 0, dp(6));
-        root.addView(appearanceTitle, fullWidth());
+        root.addView(appearanceTitle, screenViews.fullWidth());
 
         TextView appearanceDescription = new TextView(this);
         appearanceDescription.setText(getString(R.string.settings_appearance_description));
         RegstarUi.type(appearanceDescription, 14);
         appearanceDescription.setTextColor(getColor(R.color.text_secondary));
         appearanceDescription.setPadding(0, 0, 0, dp(8));
-        root.addView(appearanceDescription, fullWidth());
+        root.addView(appearanceDescription, screenViews.fullWidth());
 
         String themeMode = ThemePreferences.getThemeMode(this);
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_theme_system_title),
                 getString(R.string.settings_theme_system_subtitle),
                 ThemePreferences.MODE_SYSTEM.equals(themeMode),
                 () -> setThemeMode(ThemePreferences.MODE_SYSTEM)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_theme_light_title),
                 getString(R.string.settings_theme_light_subtitle),
                 ThemePreferences.MODE_LIGHT.equals(themeMode),
                 () -> setThemeMode(ThemePreferences.MODE_LIGHT)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_theme_dark_title),
                 getString(R.string.settings_theme_dark_subtitle),
                 ThemePreferences.MODE_DARK.equals(themeMode),
@@ -534,7 +535,7 @@ public final class SettingsActivity extends ThemedActivity {
         RegstarUi.type(formatTitle, 20);
         formatTitle.setTextColor(getColor(R.color.text_primary));
         formatTitle.setPadding(0, dp(12), 0, dp(6));
-        root.addView(formatTitle, fullWidth());
+        root.addView(formatTitle, screenViews.fullWidth());
 
         TaskFormatCompatibilityMode compat = TaskFormatSettings.load(this).getCompatibilityMode();
         TextView compatTitle = new TextView(this);
@@ -542,28 +543,28 @@ public final class SettingsActivity extends ThemedActivity {
         RegstarUi.type(compatTitle, 16);
         compatTitle.setTextColor(getColor(R.color.text_primary));
         compatTitle.setPadding(0, dp(4), 0, dp(4));
-        root.addView(compatTitle, fullWidth());
+        root.addView(compatTitle, screenViews.fullWidth());
 
         TextView compatDescription = new TextView(this);
         compatDescription.setText(getString(R.string.settings_task_compat_description));
         RegstarUi.type(compatDescription, 14);
         compatDescription.setTextColor(getColor(R.color.text_secondary));
         compatDescription.setPadding(0, 0, 0, dp(8));
-        root.addView(compatDescription, fullWidth());
+        root.addView(compatDescription, screenViews.fullWidth());
 
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_task_compat_native_title),
                 getString(R.string.settings_task_compat_native_subtitle),
                 compat == TaskFormatCompatibilityMode.NATIVE,
                 () -> setTaskCompatibilityMode(TaskFormatCompatibilityMode.NATIVE)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_task_compat_obsidian_title),
                 getString(R.string.settings_task_compat_obsidian_subtitle),
                 compat == TaskFormatCompatibilityMode.OBSIDIAN_TASKS,
                 () -> setTaskCompatibilityMode(TaskFormatCompatibilityMode.OBSIDIAN_TASKS)
         ), fullWidthWithBottomMargin());
-        root.addView(createChoiceCard(
+        root.addView(screenViews.createChoiceCard(
                 getString(R.string.settings_task_compat_auto_title),
                 getString(R.string.settings_task_compat_auto_subtitle),
                 compat == TaskFormatCompatibilityMode.AUTO_MIXED,
@@ -586,11 +587,11 @@ public final class SettingsActivity extends ThemedActivity {
         );
         groupKeywordInput = addKeywordInput(root, getString(R.string.settings_group_keyword), settings.getGroupKeyword());
 
-        Button saveFormatButton = createButton(getString(R.string.settings_save));
+        Button saveFormatButton = screenViews.createButton(getString(R.string.settings_save));
         saveFormatButton.setOnClickListener(view -> saveFormatSettings());
         root.addView(saveFormatButton, fullWidthWithBottomMargin());
 
-        Button resetFormatButton = createButton(getString(R.string.settings_reset));
+        Button resetFormatButton = screenViews.createButton(getString(R.string.settings_reset));
         resetFormatButton.setOnClickListener(view -> resetFormatSettings());
         root.addView(resetFormatButton, fullWidthWithBottomMargin());
     }
@@ -600,7 +601,7 @@ public final class SettingsActivity extends ThemedActivity {
         labelView.setText(label);
         RegstarUi.type(labelView, 14);
         labelView.setTextColor(getColor(R.color.text_secondary));
-        root.addView(labelView, fullWidth());
+        root.addView(labelView, screenViews.fullWidth());
 
         EditText input = new EditText(this);
         input.setSingleLine(true);
@@ -617,7 +618,7 @@ public final class SettingsActivity extends ThemedActivity {
         RegstarUi.type(scanTitle, 20);
         scanTitle.setTextColor(getColor(R.color.text_primary));
         scanTitle.setPadding(0, dp(12), 0, dp(6));
-        root.addView(scanTitle, fullWidth());
+        root.addView(scanTitle, screenViews.fullWidth());
 
         NoteScanSettings settings = NoteScanSettings.load(this);
         includePatternsInput = addKeywordInput(
@@ -637,11 +638,11 @@ public final class SettingsActivity extends ThemedActivity {
         );
         maxFilesInput.setInputType(InputType.TYPE_CLASS_NUMBER);
 
-        Button saveScanButton = createButton(getString(R.string.settings_scan_save));
+        Button saveScanButton = screenViews.createButton(getString(R.string.settings_scan_save));
         saveScanButton.setOnClickListener(view -> saveScanSettings());
         root.addView(saveScanButton, fullWidthWithBottomMargin());
 
-        Button resetScanButton = createButton(getString(R.string.settings_scan_reset));
+        Button resetScanButton = screenViews.createButton(getString(R.string.settings_scan_reset));
         resetScanButton.setOnClickListener(view -> resetScanSettings());
         root.addView(resetScanButton, fullWidthWithBottomMargin());
     }
@@ -652,7 +653,7 @@ public final class SettingsActivity extends ThemedActivity {
         RegstarUi.type(actionTitle, 20);
         actionTitle.setTextColor(getColor(R.color.text_primary));
         actionTitle.setPadding(0, dp(12), 0, dp(6));
-        root.addView(actionTitle, fullWidth());
+        root.addView(actionTitle, screenViews.fullWidth());
 
         snoozeMinutesInput = addKeywordInput(
                 root,
@@ -706,7 +707,7 @@ public final class SettingsActivity extends ThemedActivity {
         recordSnoozeCountCheckbox.setChecked(ActionPreferences.shouldRecordSnoozeCount(this));
         root.addView(recordSnoozeCountCheckbox, fullWidthWithBottomMargin());
 
-        Button saveActionSettingsButton = createButton(getString(R.string.settings_save_notification_actions));
+        Button saveActionSettingsButton = screenViews.createButton(getString(R.string.settings_save_notification_actions));
         saveActionSettingsButton.setOnClickListener(view -> saveActionSettings());
         root.addView(saveActionSettingsButton, fullWidthWithBottomMargin());
     }
@@ -717,16 +718,16 @@ public final class SettingsActivity extends ThemedActivity {
         RegstarUi.type(debugTitle, 20);
         debugTitle.setTextColor(getColor(R.color.text_primary));
         debugTitle.setPadding(0, dp(12), 0, dp(6));
-        root.addView(debugTitle, fullWidth());
+        root.addView(debugTitle, screenViews.fullWidth());
 
         TextView debugDescription = new TextView(this);
         debugDescription.setText(getString(R.string.settings_debug_description));
         RegstarUi.type(debugDescription, 14);
         debugDescription.setTextColor(getColor(R.color.text_secondary));
         debugDescription.setPadding(0, 0, 0, dp(8));
-        root.addView(debugDescription, fullWidth());
+        root.addView(debugDescription, screenViews.fullWidth());
 
-        Button debugActionsButton = createButton(getString(R.string.settings_open_debug_actions));
+        Button debugActionsButton = screenViews.createButton(getString(R.string.settings_open_debug_actions));
         debugActionsButton.setOnClickListener(view -> showDebugActions());
         root.addView(debugActionsButton, fullWidthWithBottomMargin());
     }
@@ -1173,178 +1174,7 @@ public final class SettingsActivity extends ThemedActivity {
         title.setTextColor(getColor(R.color.text_primary));
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         title.setPadding(0, dp(12), 0, dp(6));
-        root.addView(title, fullWidth());
-    }
-
-    private TextView createSubsectionLabel(String text) {
-        TextView label = new TextView(this);
-        label.setText(text);
-        RegstarUi.type(label, 14);
-        label.setTextColor(getColor(R.color.text_secondary));
-        label.setPadding(0, 0, 0, dp(6));
-        return label;
-    }
-
-    private LinearLayout createSettingsCard() {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(16), dp(16), dp(16), dp(16));
-        card.setBackground(createRoundedBackground(
-                getColor(R.color.card_background),
-                getColor(R.color.card_stroke),
-                8
-        ));
-        return card;
-    }
-
-    private LinearLayout createActionCard(String title, String subtitle, Runnable action) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        card.setPadding(dp(16), dp(16), dp(16), dp(16));
-        card.setBackground(createRoundedBackground(
-                getColor(R.color.card_background),
-                getColor(R.color.card_stroke),
-                8
-        ));
-        card.setOnClickListener(view -> action.run());
-
-        LinearLayout textColumn = new LinearLayout(this);
-        textColumn.setOrientation(LinearLayout.VERTICAL);
-
-        TextView titleView = new TextView(this);
-        titleView.setText(title);
-        RegstarUi.type(titleView, 14);
-        titleView.setTextColor(getColor(R.color.text_primary));
-        titleView.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        textColumn.addView(titleView, fullWidth());
-
-        TextView subtitleView = new TextView(this);
-        subtitleView.setText(subtitle);
-        RegstarUi.type(subtitleView, 14);
-        subtitleView.setTextColor(getColor(R.color.text_secondary));
-        subtitleView.setPadding(0, dp(3), 0, 0);
-        textColumn.addView(subtitleView, fullWidth());
-
-        card.addView(textColumn, new LinearLayout.LayoutParams(
-                0,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                1
-        ));
-
-        TextView chevron = new TextView(this);
-        chevron.setText("›");
-        chevron.setTextSize(24);
-        chevron.setTextColor(getColor(R.color.text_secondary));
-        chevron.setGravity(android.view.Gravity.CENTER);
-        LinearLayout.LayoutParams chevronParams = new LinearLayout.LayoutParams(dp(32), dp(42));
-        chevronParams.setMargins(dp(8), 0, 0, 0);
-        card.addView(chevron, chevronParams);
-        return card;
-    }
-
-    private LinearLayout createChoiceCard(
-            String title,
-            String subtitle,
-            boolean selected,
-            Runnable action
-    ) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        card.setPadding(dp(16), dp(16), dp(16), dp(16));
-        card.setBackground(createRoundedBackground(
-                getColor(selected ? R.color.chip_selected_background : R.color.card_background),
-                getColor(selected ? R.color.chip_selected_stroke : R.color.card_stroke),
-                8
-        ));
-        card.setOnClickListener(view -> action.run());
-
-        LinearLayout textColumn = new LinearLayout(this);
-        textColumn.setOrientation(LinearLayout.VERTICAL);
-
-        TextView titleView = new TextView(this);
-        titleView.setText(title);
-        RegstarUi.type(titleView, 14);
-        titleView.setTypeface(Typeface.DEFAULT, selected ? Typeface.BOLD : Typeface.NORMAL);
-        titleView.setTextColor(getColor(R.color.text_primary));
-        textColumn.addView(titleView, fullWidth());
-
-        TextView subtitleView = new TextView(this);
-        subtitleView.setText(subtitle);
-        RegstarUi.type(subtitleView, 14);
-        subtitleView.setTextColor(getColor(R.color.text_secondary));
-        subtitleView.setPadding(0, dp(3), 0, 0);
-        textColumn.addView(subtitleView, fullWidth());
-
-        card.addView(textColumn, new LinearLayout.LayoutParams(
-                0,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                1
-        ));
-
-        TextView state = new TextView(this);
-        state.setText(selected ? getString(R.string.common_active) : "");
-        RegstarUi.type(state, 12);
-        state.setTextColor(getColor(R.color.chip_selected_text));
-        state.setPadding(dp(10), 0, 0, 0);
-        card.addView(state, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-        ));
-        return card;
-    }
-
-    private Button createButton(String text) {
-        Button button = new Button(this);
-        button.setText(text);
-        button.setAllCaps(false);
-        button.setTextColor(getColor(R.color.secondary_button_text));
-        button.setTypeface(Typeface.DEFAULT, Typeface.NORMAL);
-        button.setBackground(createRoundedBackground(
-                getColor(R.color.secondary_button_background),
-                getColor(R.color.card_stroke),
-                8
-        ));
-        RegstarUi.feedback(button);
-        return button;
-    }
-
-    private Button createSmallButton(String text) {
-        Button button = createButton(text);
-        button.setMinHeight(0);
-        button.setMinWidth(0);
-        button.setMinimumWidth(0);
-        button.setPadding(0, 0, 0, 0);
-        return button;
-    }
-
-    private TextView createDescription(String text) {
-        TextView description = new TextView(this);
-        description.setText(text);
-        RegstarUi.type(description, 14);
-        description.setTextColor(getColor(R.color.text_secondary));
-        description.setPadding(0, 0, 0, dp(2));
-        return description;
-    }
-
-    private CheckBox createCheckBox(String text, boolean checked) {
-        CheckBox checkBox = new CheckBox(this);
-        checkBox.setText(text);
-        RegstarUi.type(checkBox, 14);
-        checkBox.setTextColor(getColor(R.color.text_secondary));
-        checkBox.setChecked(checked);
-        return checkBox;
-    }
-
-    private GradientDrawable createRoundedBackground(int color, int strokeColor, int radiusDp) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(RegstarUi.radius(radiusDp)));
-        if (strokeColor != 0) {
-            drawable.setStroke(dp(1), strokeColor);
-        }
-        return drawable;
+        root.addView(title, screenViews.fullWidth());
     }
 
     private String compactName(String rawName) {
@@ -1376,15 +1206,8 @@ public final class SettingsActivity extends ThemedActivity {
         return value.isEmpty() ? rawName : value;
     }
 
-    private LinearLayout.LayoutParams fullWidth() {
-        return new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-        );
-    }
-
     private LinearLayout.LayoutParams fullWidthWithBottomMargin() {
-        LinearLayout.LayoutParams params = fullWidth();
+        LinearLayout.LayoutParams params = screenViews.fullWidth();
         params.setMargins(0, 0, 0, dp(10));
         return params;
     }

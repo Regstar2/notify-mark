@@ -26,6 +26,10 @@
 
 ## Releases
 
+- [v0.12.0-beta.1 — Русский](releases/v0.12.0-beta.1.md)
+- [v0.12.0-beta.1 — English](releases/v0.12.0-beta.1_EN.md)
+- [Аудит интерфейса](ui-audit-0.12.md)
+
 - [Release notes index](releases/.README.md)
 - [v0.11.0-beta.1 — Русский](releases/v0.11.0-beta.1.md)
 - [v0.11.0-beta.1 — English](releases/v0.11.0-beta.1_EN.md)
@@ -35,7 +39,9 @@
 
 `docs/versions/` хранит implementation-oriented историю отдельных версий и функций. Она дополняет, но не заменяет пользовательские release notes.
 
-Текущий baseline:
+Текущая версия — [v0.12.0-beta.1](releases/v0.12.0-beta.1.md).
+
+История разработки
 
 - [v0.10.1-beta.1](versions/v0.10.1-beta.1.md)
 - [v0.10.0 — Obsidian Tasks compatibility](versions/v0.10.0-obsidian-tasks-plugin-compatibility.md)

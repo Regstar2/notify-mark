@@ -35,19 +35,17 @@ public final class FeedbackActivity extends ThemedCompatActivity {
 
         root.addView(createTopBar(), fullWidth());
         root.addView(createIntroCard(), fullWidthWithTopMargin(dp(10)));
-        root.addView(createChannelCard(
-                getString(R.string.feedback_email_title),
-                getString(R.string.feedback_email_subtitle),
-                FeedbackConfig.EMAIL_ENABLED
-                        ? FeedbackConfig.SUPPORT_EMAIL
-                        : getString(R.string.feedback_channel_unavailable),
-                FeedbackConfig.EMAIL_ENABLED,
-                this::openEmailFeedback
-        ), fullWidthWithTopMargin(dp(10)));
+        if (FeedbackConfig.EMAIL_ENABLED) {
+            root.addView(createChannelCard(
+                    getString(R.string.feedback_email_title),
+                    getString(R.string.feedback_email_subtitle),
+                    FeedbackConfig.SUPPORT_EMAIL, true, this::openEmailFeedback
+            ), fullWidthWithTopMargin(dp(10)));
+        }
         root.addView(createChannelCard(
                 getString(R.string.feedback_github_issues_title),
                 getString(R.string.feedback_github_issues_subtitle),
-                getString(R.string.feedback_channel_unavailable),
+                null,
                 FeedbackConfig.GITHUB_ISSUES_ENABLED,
                 () -> {
                     if (FeedbackConfig.GITHUB_ISSUES_ENABLED) {
@@ -60,7 +58,7 @@ public final class FeedbackActivity extends ThemedCompatActivity {
         root.addView(createChannelCard(
                 getString(R.string.feedback_bug_title),
                 getString(R.string.feedback_bug_subtitle),
-                getString(R.string.feedback_channel_unavailable),
+                null,
                 FeedbackConfig.GITHUB_ISSUES_ENABLED,
                 () -> {
                     if (FeedbackConfig.GITHUB_ISSUES_ENABLED) {
@@ -73,7 +71,7 @@ public final class FeedbackActivity extends ThemedCompatActivity {
         root.addView(createChannelCard(
                 getString(R.string.feedback_feature_title),
                 getString(R.string.feedback_feature_subtitle),
-                getString(R.string.feedback_channel_unavailable),
+                null,
                 FeedbackConfig.GITHUB_ISSUES_ENABLED,
                 () -> {
                     if (FeedbackConfig.GITHUB_ISSUES_ENABLED) {

@@ -2,12 +2,14 @@
     <style name="AppTheme" parent="@style/Theme.Material3.DayNight.NoActionBar">
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:windowBackground">@color/background</item>
-        <item name="android:colorAccent">@color/accent</item>
         <item name="colorPrimary">@color/accent</item>
         <item name="colorSecondary">@color/accent</item>
         <item name="colorOnPrimary">@color/primary_button_text</item>
         <item name="colorOnSecondary">@color/primary_button_text</item>
         <item name="colorSurface">@color/card_background</item>
+        <item name="colorSurfaceContainerHigh">@color/card_background</item>
+        <item name="colorSurfaceContainer">@color/card_background</item>
+        <item name="android:colorAccent">@color/accent</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="colorError">@color/error_text</item>
@@ -20,12 +22,14 @@
     <style name="AppThemeLight" parent="@style/Theme.Material3.Light.NoActionBar">
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:windowBackground">@color/background</item>
-        <item name="android:colorAccent">@color/accent</item>
         <item name="colorPrimary">@color/accent</item>
         <item name="colorSecondary">@color/accent</item>
         <item name="colorOnPrimary">@color/primary_button_text</item>
         <item name="colorOnSecondary">@color/primary_button_text</item>
         <item name="colorSurface">@color/card_background</item>
+        <item name="colorSurfaceContainerHigh">@color/card_background</item>
+        <item name="colorSurfaceContainer">@color/card_background</item>
+        <item name="android:colorAccent">@color/accent</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="colorError">@color/error_text</item>
@@ -38,12 +42,14 @@
     <style name="AppThemeDark" parent="@style/Theme.Material3.Dark.NoActionBar">
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:windowBackground">@color/background</item>
-        <item name="android:colorAccent">@color/accent</item>
         <item name="colorPrimary">@color/accent</item>
         <item name="colorSecondary">@color/accent</item>
         <item name="colorOnPrimary">@color/primary_button_text</item>
         <item name="colorOnSecondary">@color/primary_button_text</item>
         <item name="colorSurface">@color/card_background</item>
+        <item name="colorSurfaceContainerHigh">@color/card_background</item>
+        <item name="colorSurfaceContainer">@color/card_background</item>
+        <item name="android:colorAccent">@color/accent</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="colorError">@color/error_text</item>
@@ -58,12 +64,14 @@
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">true</item>
-        <item name="android:colorAccent">@color/accent</item>
         <item name="colorPrimary">@color/accent</item>
         <item name="colorSecondary">@color/accent</item>
         <item name="colorOnPrimary">@color/primary_button_text</item>
         <item name="colorOnSecondary">@color/primary_button_text</item>
         <item name="colorSurface">@color/card_background</item>
+        <item name="colorSurfaceContainerHigh">@color/card_background</item>
+        <item name="colorSurfaceContainer">@color/card_background</item>
+        <item name="android:colorAccent">@color/accent</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="colorError">@color/error_text</item>
@@ -80,12 +88,14 @@
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">true</item>
-        <item name="android:colorAccent">@color/accent</item>
         <item name="colorPrimary">@color/accent</item>
         <item name="colorSecondary">@color/accent</item>
         <item name="colorOnPrimary">@color/primary_button_text</item>
         <item name="colorOnSecondary">@color/primary_button_text</item>
         <item name="colorSurface">@color/card_background</item>
+        <item name="colorSurfaceContainerHigh">@color/card_background</item>
+        <item name="colorSurfaceContainer">@color/card_background</item>
+        <item name="android:colorAccent">@color/accent</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="colorError">@color/error_text</item>
@@ -106,6 +116,9 @@
         <item name="colorOnPrimary">@color/primary_button_text</item>
         <item name="colorOnSecondary">@color/primary_button_text</item>
         <item name="colorSurface">@color/card_background</item>
+        <item name="colorSurfaceContainerHigh">@color/card_background</item>
+        <item name="colorSurfaceContainer">@color/card_background</item>
+        <item name="android:colorAccent">@color/accent</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="colorError">@color/error_text</item>
