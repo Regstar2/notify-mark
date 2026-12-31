@@ -26,6 +26,8 @@
 
 ## Releases
 
+- [v0.12.0-beta.2 — Русский](releases/v0.12.0-beta.2.md)
+- [v0.12.0-beta.2 — English](releases/v0.12.0-beta.2_EN.md)
 - [v0.12.0-beta.1 — Русский](releases/v0.12.0-beta.1.md)
 - [v0.12.0-beta.1 — English](releases/v0.12.0-beta.1_EN.md)
 - [Аудит интерфейса](ui-audit-0.12.md)
@@ -39,7 +41,7 @@
 
 `docs/versions/` хранит implementation-oriented историю отдельных версий и функций. Она дополняет, но не заменяет пользовательские release notes.
 
-Текущая версия — [v0.12.0-beta.1](releases/v0.12.0-beta.1.md).
+Текущая версия — [v0.12.0-beta.2](releases/v0.12.0-beta.2.md).
 
 История разработки
 

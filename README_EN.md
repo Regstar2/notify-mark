@@ -6,7 +6,7 @@
 
 Turn Markdown tasks into local Android reminders. NotifyMark reads your notes, sends notifications and saves changes back to the original file.
 
-[Download APK · v0.12.0-beta.1](https://github.com/Regstar2/notify-mark/releases/download/v0.12.0-beta.1/NotifyMark-v0.12.0-beta.1.apk)
+[Download APK · v0.12.0-beta.2](https://github.com/Regstar2/notify-mark/releases/download/v0.12.0-beta.2/NotifyMark-v0.12.0-beta.2.apk)
 
 [![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-247E78?style=for-the-badge&logo=android&logoColor=white)](#requirements)
 
@@ -42,7 +42,7 @@ Select a screenshot to view it at full resolution.
 | Area | Status |
 |---|---|
 | Main Android client | **Beta** |
-| Current version | [v0.12.0-beta.1](https://github.com/Regstar2/notify-mark/releases/tag/v0.12.0-beta.1) |
+| Current version | [v0.12.0-beta.2](https://github.com/Regstar2/notify-mark/releases/tag/v0.12.0-beta.2) |
 | Native NotifyMark format | Implemented |
 | Obsidian Tasks compatibility | Partial, with documented limitations |
 | Release pipeline | Signed APK, security audit, signature verification, and SHA-256 are automated |
@@ -76,7 +76,7 @@ adb install -r ".\app\build\outputs\apk\debug\app-debug.apk"
 
 After launch, use app-owned storage or connect a Markdown file/folder and grant the required Android permissions.
 
-For normal installation, use the signed APK from [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.12.0-beta.1), not a debug build.
+For normal installation, use the signed APK from [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.12.0-beta.2), not a debug build.
 
 ## Requirements
 
@@ -91,10 +91,10 @@ Building from source requires JDK 17 and Android SDK 35.
 
 ### Public beta
 
-To install the published `v0.12.0-beta.1`:
+To install the published `v0.12.0-beta.2`:
 
-1. Open [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.12.0-beta.1).
-2. Download `NotifyMark-v0.12.0-beta.1.apk` and `NotifyMark-v0.12.0-beta.1.apk.sha256`.
+1. Open [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.12.0-beta.2).
+2. Download `NotifyMark-v0.12.0-beta.2.apk` and `NotifyMark-v0.12.0-beta.2.apk.sha256`.
 3. Verify the APK SHA-256 against the published checksum file.
 4. Allow APK installation from the selected source if Android requests it.
 5. Install the APK and open NotifyMark.
@@ -102,8 +102,8 @@ To install the published `v0.12.0-beta.1`:
 PowerShell checksum verification:
 
 ```powershell
-$Expected = ((Get-Content ".\NotifyMark-v0.12.0-beta.1.apk.sha256" -Raw).Trim() -split "\s+")[0]
-$Actual = (Get-FileHash ".\NotifyMark-v0.12.0-beta.1.apk" -Algorithm SHA256).Hash
+$Expected = ((Get-Content ".\NotifyMark-v0.12.0-beta.2.apk.sha256" -Raw).Trim() -split "\s+")[0]
+$Actual = (Get-FileHash ".\NotifyMark-v0.12.0-beta.2.apk" -Algorithm SHA256).Hash
 $Actual.ToLowerInvariant() -eq $Expected.ToLowerInvariant()
 ```
 
@@ -208,7 +208,7 @@ The script builds the debug APK, runs unit tests, and executes the security audi
 | Notification system | [docs/notification-system.md](docs/notification-system.md) |
 | Obsidian Tasks compatibility | [docs/versions/v0.10.0-obsidian-tasks-plugin-compatibility.md](docs/versions/v0.10.0-obsidian-tasks-plugin-compatibility.md) |
 | APK signing and publishing | [docs/release-signing.md](docs/release-signing.md) |
-| `v0.12.0-beta.1` release notes | [docs/releases/v0.12.0-beta.1_EN.md](docs/releases/v0.12.0-beta.1_EN.md) |
+| `v0.12.0-beta.2` release notes | [docs/releases/v0.12.0-beta.2_EN.md](docs/releases/v0.12.0-beta.2_EN.md) |
 | Change history | [CHANGELOG.md](CHANGELOG.md) |
 | Roadmap | [docs/roadmap.md](docs/roadmap.md) |
 

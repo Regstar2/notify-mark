@@ -1,6 +1,6 @@
 # NotifyMark roadmap
 
-## Current beta · v0.12.0-beta.1 (28)
+## Current beta · v0.12.0-beta.2 (29)
 
 - Russian and English resources with a test for matching keys and formatting arguments.
 - Multi-day weekly schedules, monthly intervals, numbered days and the last day of the month in Obsidian Tasks.
