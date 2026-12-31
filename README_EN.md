@@ -62,7 +62,7 @@ adb install -r ".\app\build\outputs\apk\debug\app-debug.apk"
 
 After launch, use app-owned storage or connect a Markdown file/folder and grant the required Android permissions.
 
-For normal installation, use the signed APK from [GitHub Releases](../../releases/tag/v0.10.1-beta.1), not a debug build.
+For normal installation, use the signed APK from [GitHub Releases](../../releases/tag/v0.11.0-beta.1), not a debug build.
 
 ## Requirements
 
@@ -77,10 +77,10 @@ Building from source requires JDK 17 and Android SDK 35.
 
 ### Public beta
 
-To install the published `v0.10.1-beta.1`:
+To install the published `v0.11.0-beta.1`:
 
-1. Open [GitHub Releases](../../releases/tag/v0.10.1-beta.1).
-2. Download `NotifyMark-v0.10.1-beta.1.apk` and `NotifyMark-v0.10.1-beta.1.apk.sha256`.
+1. Open [GitHub Releases](../../releases/tag/v0.11.0-beta.1).
+2. Download `NotifyMark-v0.11.0-beta.1.apk` and `NotifyMark-v0.11.0-beta.1.apk.sha256`.
 3. Verify the APK SHA-256 against the published checksum file.
 4. Allow APK installation from the selected source if Android requests it.
 5. Install the APK and open NotifyMark.
@@ -88,8 +88,8 @@ To install the published `v0.10.1-beta.1`:
 PowerShell checksum verification:
 
 ```powershell
-$Expected = ((Get-Content ".\NotifyMark-v0.10.1-beta.1.apk.sha256" -Raw).Trim() -split "\s+")[0]
-$Actual = (Get-FileHash ".\NotifyMark-v0.10.1-beta.1.apk" -Algorithm SHA256).Hash
+$Expected = ((Get-Content ".\NotifyMark-v0.11.0-beta.1.apk.sha256" -Raw).Trim() -split "\s+")[0]
+$Actual = (Get-FileHash ".\NotifyMark-v0.11.0-beta.1.apk" -Algorithm SHA256).Hash
 $Actual.ToLowerInvariant() -eq $Expected.ToLowerInvariant()
 ```
 
@@ -184,7 +184,7 @@ The script builds the debug APK, runs unit tests, and executes the security audi
 | Notification system | [docs/notification-system.md](docs/notification-system.md) |
 | Obsidian Tasks compatibility | [docs/versions/v0.10.0-obsidian-tasks-plugin-compatibility.md](docs/versions/v0.10.0-obsidian-tasks-plugin-compatibility.md) |
 | APK signing and publishing | [docs/release-signing.md](docs/release-signing.md) |
-| `v0.10.1-beta.1` release notes | [docs/releases/v0.10.1-beta.1_EN.md](docs/releases/v0.10.1-beta.1_EN.md) |
+| `v0.11.0-beta.1` release notes | [docs/releases/v0.11.0-beta.1_EN.md](docs/releases/v0.11.0-beta.1_EN.md) |
 | Change history | [CHANGELOG.md](CHANGELOG.md) |
 | Roadmap | [docs/roadmap.md](docs/roadmap.md) |
 
@@ -207,7 +207,7 @@ Do not attach private notes in full. Remove personal data and unrelated Markdown
 - external-file behavior depends on SAF and the selected document provider;
 - reminder timing depends on Android permissions and background restrictions;
 - `applicationId` remains `com.regstar.obsidiannotification` to preserve Android application identity;
-- the app UI in `v0.10.1-beta.1` is Russian-only; the English README and release notes do not imply an English-localized UI.
+- the app UI in `v0.11.0-beta.1` is Russian-only; the English README and release notes do not imply an English-localized UI.
 
 ## License
 

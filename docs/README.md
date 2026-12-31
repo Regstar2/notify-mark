@@ -27,8 +27,8 @@
 ## Releases
 
 - [Release notes index](releases/.README.md)
-- [v0.10.1-beta.1 — Русский](releases/v0.10.1-beta.1.md)
-- [v0.10.1-beta.1 — English](releases/v0.10.1-beta.1_EN.md)
+- [v0.11.0-beta.1 — Русский](releases/v0.11.0-beta.1.md)
+- [v0.11.0-beta.1 — English](releases/v0.11.0-beta.1_EN.md)
 - [CHANGELOG](../CHANGELOG.md)
 
 ## Version notes
