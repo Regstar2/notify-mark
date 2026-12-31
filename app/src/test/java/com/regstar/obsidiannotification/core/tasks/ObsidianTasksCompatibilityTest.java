@@ -258,8 +258,17 @@ public final class ObsidianTasksCompatibilityTest {
     @Test
     public void displayTitle_onlyMetadataUsesFallback() {
         String md = "- [ ] \u23F0 2026-05-21";
-        TaskParseResult r = TaskParser.parseDocument(md, LocalDate.of(2026, 5, 1), "t.md", auto());
-        assertEquals("\u0417\u0430\u0434\u0430\u0447\u0430 \u0431\u0435\u0437 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f", r.getTasks().get(0).getTitle());
+        java.util.Locale original = java.util.Locale.getDefault();
+        try {
+            java.util.Locale.setDefault(new java.util.Locale("ru"));
+            assertEquals("Задача без названия", TaskParser.parseDocument(md, LocalDate.of(2026, 5, 1),
+                    "t.md", auto()).getTasks().get(0).getTitle());
+            java.util.Locale.setDefault(java.util.Locale.ENGLISH);
+            assertEquals("Untitled task", TaskParser.parseDocument(md, LocalDate.of(2026, 5, 1),
+                    "t.md", auto()).getTasks().get(0).getTitle());
+        } finally {
+            java.util.Locale.setDefault(original);
+        }
     }
 
     @Test public void recurrenceRoundTripWithTrailingTags() {

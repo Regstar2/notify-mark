@@ -31,7 +31,7 @@ public final class TaskGroupingTest {
         );
 
         assertEquals(TaskGrouping.FALLBACK_GROUP_KEY, bucket.getKey());
-        assertEquals(TaskGrouping.FALLBACK_GROUP_LABEL, bucket.getLabel());
+        assertEquals(expectedGroup(), bucket.getLabel());
     }
 
     @Test
@@ -45,7 +45,7 @@ public final class TaskGroupingTest {
         );
 
         assertEquals(TaskGrouping.FALLBACK_TAG_KEY, bucket.getKey());
-        assertEquals(TaskGrouping.FALLBACK_TAG_LABEL, bucket.getLabel());
+        assertEquals(expectedTag(), bucket.getLabel());
     }
 
     @Test
@@ -114,11 +114,32 @@ public final class TaskGroupingTest {
 
         assertEquals(2, buckets.size());
         assertEquals("personal", buckets.get(0).getLabel());
-        assertEquals(TaskGrouping.FALLBACK_TAG_LABEL, buckets.get(1).getLabel());
+        assertEquals(expectedTag(), buckets.get(1).getLabel());
         assertFalse(buckets.get(1).getKey().isEmpty());
     }
 
     private ObsidianTask parseSingle(String markdown) {
         return TaskParser.parse(markdown, DEFAULT_DATE).get(0);
+    }
+
+    private String expectedGroup() {
+        return "en".equals(java.util.Locale.getDefault().getLanguage()) ? "No group" : "Без группы";
+    }
+
+    private String expectedTag() {
+        return "en".equals(java.util.Locale.getDefault().getLanguage()) ? "No tag" : "Без тега";
+    }
+
+    @Test public void groupLabelsFollowLocaleWithoutChangingKeys() {
+        java.util.Locale original = java.util.Locale.getDefault();
+        try {
+            for (String language : new String[]{"ru", "en"}) {
+                java.util.Locale.setDefault(new java.util.Locale(language));
+                bucketFor_groupModeWithoutGroup_usesFallbackBucket();
+                bucketFor_tagModeWithoutTags_usesFallbackBucket();
+            }
+        } finally {
+            java.util.Locale.setDefault(original);
+        }
     }
 }
