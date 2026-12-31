@@ -4,15 +4,18 @@
 
 # NotifyMark
 
-Android-приложение для локальных напоминаний по задачам в Markdown: читает выбранные заметки, планирует уведомления и записывает изменения обратно в исходный Markdown.
+Напоминания для Android прямо из Markdown. NotifyMark читает задачи из заметок, присылает уведомления и сохраняет изменения в исходном файле.
 
-[![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-0A7EA4?style=for-the-badge&logo=android&logoColor=white)](#требования)
+[Скачать APK · v0.11.0-beta.1](https://github.com/Regstar2/notify-mark/releases/download/v0.11.0-beta.1/NotifyMark-v0.11.0-beta.1.apk)
+
+[![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-247E78?style=for-the-badge&logo=android&logoColor=white)](#требования)
 
 **Русский** · [English](README_EN.md)
 
+[Скриншоты](#скриншоты) ·
 [Быстрый старт](#быстрый-старт) ·
 [Документация](#документация) ·
-[Релизы](../../releases) ·
+[Релизы](https://github.com/Regstar2/notify-mark/releases) ·
 [Обратная связь](#обратная-связь)
 
 </div>
@@ -21,22 +24,31 @@ Android-приложение для локальных напоминаний п
 
 ## О проекте
 
-NotifyMark хранит напоминания рядом с обычными Markdown-задачами и не требует отдельного сервера. Источником может быть встроенный файл приложения, отдельный Markdown-документ или папка, выбранная через Android Storage Access Framework (SAF).
+Начните со встроенного файла или подключите отдельную заметку либо папку через системный диалог Android. Отметьте задачу выполненной в уведомлении, и NotifyMark обновит соответствующую строку Markdown. Для работы не нужен сервер.
 
-Markdown остаётся источником истины: приложение разбирает строки задач, показывает их в списке и календаре, планирует локальные напоминания и обновляет исходную строку после выполнения, пропуска или редактирования.
+## Скриншоты
+
+Нажмите на снимок, чтобы открыть его в полном размере.
+
+| Задачи | Календарь | Редактор задачи |
+|:---:|:---:|:---:|
+| [![Активные задачи со сроками, светлая тема](docs/assets/screenshots/tasks.png)](docs/assets/screenshots/tasks.png) | [![Календарь на месяц, светлая тема](docs/assets/screenshots/calendar.png)](docs/assets/screenshots/calendar.png) | [![Настройка еженедельного повтора, светлая тема](docs/assets/screenshots/editor.png)](docs/assets/screenshots/editor.png) |
+| [![Активные задачи со сроками, тёмная тема](docs/assets/screenshots/tasks-dark.png)](docs/assets/screenshots/tasks-dark.png) | [![Расписание на неделю, тёмная тема](docs/assets/screenshots/week-dark.png)](docs/assets/screenshots/week-dark.png) | [![Настройка еженедельного повтора, тёмная тема](docs/assets/screenshots/editor-dark.png)](docs/assets/screenshots/editor-dark.png) |
+
+*NotifyMark v0.11.0-beta.1 на Android 10. Задачи взяты из демонстрационного Markdown-файла.*
 
 ## Статус проекта
 
 | Область | Статус |
 |---|---|
 | Основной Android-клиент | **Beta** |
-| Первая публичная версия | Опубликована `v0.10.1-beta.1` (3 октября 2026 года); подписанный APK и SHA-256 доступны в GitHub Releases |
+| Текущая версия | [v0.11.0-beta.1](https://github.com/Regstar2/notify-mark/releases/tag/v0.11.0-beta.1) |
 | Нативный формат NotifyMark | Реализован |
 | Совместимость с Obsidian Tasks | Частичная, ограничения задокументированы |
 | Release pipeline | Подписанный APK, security audit, проверка подписи и SHA-256 автоматизированы |
 | Язык интерфейса | Русский; английская локализация UI не входит в эту beta |
 
-Beta не означает подтверждённую стабильность. При публикации релиза workflow выполняет CI и release-проверки; отдельное подтверждение ручной установки опубликованного APK на устройство в README не приводится.
+Перед подключением важных заметок сохраните резервную копию. Приложение находится в бета-тестировании и записывает изменения в исходные файлы.
 
 ## Возможности
 
@@ -62,7 +74,7 @@ adb install -r ".\app\build\outputs\apk\debug\app-debug.apk"
 
 После запуска выберите встроенное хранилище либо подключите Markdown-файл/папку и выдайте необходимые Android-разрешения.
 
-Для обычной установки используйте подписанный APK из [GitHub Releases](../../releases/tag/v0.11.0-beta.1), а не debug-сборку.
+Для обычной установки используйте подписанный APK из [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.11.0-beta.1), а не debug-сборку.
 
 ## Требования
 
@@ -79,7 +91,7 @@ adb install -r ".\app\build\outputs\apk\debug\app-debug.apk"
 
 Для установки опубликованного `v0.11.0-beta.1`:
 
-1. Откройте [GitHub Releases](../../releases/tag/v0.11.0-beta.1).
+1. Откройте [GitHub Releases](https://github.com/Regstar2/notify-mark/releases/tag/v0.11.0-beta.1).
 2. Скачайте `NotifyMark-v0.11.0-beta.1.apk` и файл `NotifyMark-v0.11.0-beta.1.apk.sha256`.
 3. Проверьте SHA-256 APK по опубликованному checksum-файлу.
 4. Разрешите установку APK из выбранного источника, если Android запросит это.
